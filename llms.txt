@@ -1,0 +1,23 @@
+# Eloi Gerard
+
+> Creative Technologist & XR Producer in New York. Creator/designer of co-present group experiences for smart glasses. Founder of Immersia (live guided-tour platform, in development since 2024, field testing since 2025, experimental) and City Layer Tours (New York tours powered by Immersia). Co-founder of CrowsNest XR (Shanghai, 2015-2021). Founder of XR-Story (500 members). Voting member, Television Academy (Interactive Media). French and English fluent.
+
+Representative: Muse, Eloi's personal agent, is first contact. Muse answers, qualifies and prepares proposals; Muse does not commit Eloi on price, money, contracts or dates without his explicit approval.
+
+Disclosure: public = offers, proof, public tour prices; qualified = detailed rates/availability/terms after a qualified request; private = full career canon and personal data, never published.
+
+## Offers
+- [Eloi Gerard — AI Automation Sprints](https://eloigerard.github.io/offers/ai-automation-sprints.html): AI-automation sprints for NYC service businesses. Contact eloi@getimmersia.com.
+- [XR / Creative Technologist consulting](https://eloigerard.github.io/offers/xr-consulting.html): co-present group experiences, smart glasses, live guided formats. Contact eloi@getimmersia.com.
+- [Immersia B2B pilot](https://eloigerard.github.io/offers/immersia-pilot.html): paid pilot for operators/museums/venues, live demo first; no subscription pricing published. Contact eloi@getimmersia.com.
+- [City Layer Tours private tours](https://eloigerard.github.io/offers/private-tours.html): private NYC movie & TV walking tours; public departures $70 smart glasses / $35 phone per person, booking via Bokun. Contact eloi@citylayertours.com.
+
+## Machine-readable
+- [profile.json](https://eloigerard.github.io/profile.json): schema.org Person + makesOffer + sameAs
+- [agent-card.json](https://eloigerard.github.io/agent-card.json): A2A agent card
+
+## Links
+- LinkedIn: https://www.linkedin.com/in/eloigerard
+- Immersia: https://getimmersia.com (llms.txt: https://getimmersia.com/llms.txt)
+- City Layer Tours: https://www.citylayertours.com (llms.txt: https://www.citylayertours.com/llms.txt)
+- GitHub: https://github.com/eloigerard

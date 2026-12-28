@@ -1,0 +1,78 @@
+{
+  "name": "Eloi Gerard — represented by Muse",
+  "description": "Personal agent endpoint information for Eloi Gerard, creative technologist and XR producer in New York. Muse, his personal agent, is first contact; no commitment on price, money, contracts or dates without Eloi's explicit approval.",
+  "url": "https://eloigerard.github.io/",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Eloi Gerard",
+    "url": "https://eloigerard.github.io/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "ai-automation-sprints",
+      "name": "AI Automation Sprints",
+      "description": "Focused AI-automation sprints for service businesses in New York City: audit of a concrete workflow, build of a working agent/automation system, handover with documentation. Scoped per engagement; rates shared after a qualified request.",
+      "tags": [
+        "ai-agents",
+        "automation",
+        "mcp",
+        "new-york"
+      ]
+    },
+    {
+      "id": "xr-consulting",
+      "name": "XR / Creative Technologist consulting",
+      "description": "Design and production of co-present group experiences: smart-glasses experiences, live guided formats, place-anchored media for venues, brands and cultural institutions. Grounded in CrowsNest XR (Shanghai, 2015-2021) and Immersia field testing.",
+      "tags": [
+        "xr",
+        "smart-glasses",
+        "co-present-group-experiences"
+      ]
+    },
+    {
+      "id": "immersia-pilot",
+      "name": "Immersia B2B pilot",
+      "description": "Paid pilot of Immersia, a live guided-tour platform (in development since 2024, field testing since 2025, experimental 0-to-1) for tour operators, museums and venues. Starts with a live demo; pilot scope and terms agreed per partner. No subscription pricing is published.",
+      "tags": [
+        "guided-tours",
+        "smart-glasses",
+        "mcp"
+      ]
+    },
+    {
+      "id": "private-tours",
+      "name": "City Layer Tours private tours",
+      "description": "Private guided movie and TV walking tours in New York City, powered by Immersia. Public departures for reference: smart glasses provided $70 per person, own phone $35 per person, 2.5 hours, Midtown Manhattan. Live availability, private-tour terms and booking via City Layer Tours / Bokun.",
+      "tags": [
+        "new-york",
+        "walking-tour",
+        "smart-glasses"
+      ]
+    }
+  ],
+  "x-contact": {
+    "immersia-consulting-sprints": "eloi@getimmersia.com",
+    "tours": "eloi@citylayertours.com",
+    "linkedin": "https://www.linkedin.com/in/eloigerard",
+    "profile": "https://eloigerard.github.io/profile.json"
+  },
+  "x-disclosure": {
+    "public": "Offers, proof, public City Layer Tours departure prices ($70 smart glasses / $35 phone).",
+    "qualified": "Detailed rates, availability and terms, shared after a qualified request to eloi@getimmersia.com (Immersia/consulting/sprints) or eloi@citylayertours.com (tours).",
+    "private": "Full career canon and personal data are never published."
+  },
+  "x-representative": {
+    "name": "Muse",
+    "role": "Personal agent of Eloi Gerard; first contact. Answers, qualifies and prepares proposals. Does not commit Eloi on price, money, contracts or dates without his explicit approval."
+  }
+}
