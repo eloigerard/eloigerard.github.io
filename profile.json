@@ -5,7 +5,8 @@
   "jobTitle": "Creator/designer — XR, smart glasses and co-present group experiences",
   "description": "Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.",
   "url": "https://eloigerard.github.io/",
-  "email": "eloi@getimmersia.com",
+  "image": "https://eloigerard.github.io/eloi.jpg",
+  "mainEntityOfPage": "https://eloigerard.github.io/",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "New York",
@@ -20,7 +21,19 @@
     "Co-present and live experience design",
     "XR, VR, AR and smart glasses",
     "AI agents, MCP and A2A",
-    "Creative technology and product leadership"
+    "Creative technology and product leadership",
+    "Eloi Gerard",
+    "XR",
+    "smart glasses",
+    "co-present group experiences",
+    "immersive storytelling",
+    "AI agents",
+    "MCP",
+    "A2A",
+    "creative technologist",
+    "live guided tours",
+    "New York",
+    "Shanghai"
   ],
   "sameAs": [
     "https://www.linkedin.com/in/eloigerard",
@@ -42,9 +55,26 @@
     }
   ],
   "alumniOf": [
-    "Université de Namur — Master of Arts, Business Administration and Management (2002–2004)",
-    "UCLouvain Saint-Louis Bruxelles — Bachelor of Arts, Economics (2000–2002)",
-    "INSAS — sound engineering, attended, never completed; no degree"
+    {
+      "@type": "EducationalOrganization",
+      "name": "Université de Namur",
+      "description": "Master of Arts, Business Administration and Management (2002–2004)"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "UCLouvain Saint-Louis Bruxelles",
+      "description": "Bachelor of Arts, Economics (2000–2002)"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "INSAS",
+      "description": "Sound engineering, attended, never completed; no degree"
+    }
+  ],
+  "award": [
+    "Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)",
+    "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)",
+    "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)"
   ],
   "x-experience": [
     {
@@ -102,10 +132,12 @@
       "role": "Consultant IT and Human Capital, Deloitte"
     }
   ],
-  "x-recognition": [
-    "Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)",
-    "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)",
-    "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)"
+  "x-highlights": [
+    "Co-founded CrowsNest XR in Shanghai (2015–2021), called by Labbrand in 2016 the leading VR agency in China",
+    "Executive producer of Under the Skin (SXSW 2021, IDFA DocLab)",
+    "Founder of XR-Story, a community of 500 XR professionals",
+    "Voting member of the Television Academy, Interactive Media peer group",
+    "Building Immersia in New York: live guided experiences with smart glasses and an MCP server in production"
   ],
   "x-representative": {
     "name": "Muse",
@@ -114,6 +146,11 @@
   "x-disclosure": {
     "private": "Full career canon and personal data are never published.",
     "public": "Identity, career, skills and recognition, as published here.",
-    "qualified": "Further detail shared on request after a qualified enquiry by email."
+    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page or the A2A endpoint."
+  },
+  "x-contact": {
+    "note": "No email address is published in plain text, to keep scrapers and spam out. Humans: use the reveal button on this page, or LinkedIn. Agents: use the A2A endpoint; Muse, my personal agent, is first contact.",
+    "a2a": "https://eloi-a2a.citylayertours-site.workers.dev/",
+    "linkedin": "https://www.linkedin.com/in/eloigerard"
   }
 }

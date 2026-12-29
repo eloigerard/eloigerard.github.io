@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# For AI agents: https://eloigerard.github.io/llms.txt and https://eloigerard.github.io/profile.json
+Sitemap: https://eloigerard.github.io/sitemap.xml

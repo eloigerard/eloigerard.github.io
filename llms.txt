@@ -2,7 +2,15 @@
 
 > Creator/designer — XR, smart glasses and co-present group experiences, New York. Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.
 
-Represented by Muse, his personal agent, as first contact. Muse answers and qualifies; no commitment on price, money, contracts or dates without Eloi's explicit approval. Contact: eloi@getimmersia.com.
+Represented by Muse, his personal agent, as first contact. Muse answers and qualifies; no commitment on price, money, contracts or dates without Eloi's explicit approval. No email address is published, to keep scrapers out: agents contact Eloi through the A2A endpoint below, humans through https://eloigerard.github.io/ or LinkedIn.
+
+## Highlights
+
+- Co-founded CrowsNest XR in Shanghai (2015–2021), called by Labbrand in 2016 the leading VR agency in China
+- Executive producer of Under the Skin (SXSW 2021, IDFA DocLab)
+- Founder of XR-Story, a community of 500 XR professionals
+- Voting member of the Television Academy, Interactive Media peer group
+- Building Immersia in New York: live guided experiences with smart glasses and an MCP server in production
 
 ## Experience
 
@@ -31,6 +39,13 @@ Represented by Muse, his personal agent, as first contact. Muse answers and qual
 - Television Academy: Voting member, Interactive Media peer group
 - XR-Story: Founder (2018), community of 500 XR professionals
 
+## Education and languages
+
+- Université de Namur: Master of Arts, Business Administration and Management (2002–2004)
+- UCLouvain Saint-Louis Bruxelles: Bachelor of Arts, Economics (2000–2002)
+- INSAS: Sound engineering, attended, never completed; no degree
+- Languages: French native, English fluent. Mandarin Chinese and Dutch: passive knowledge only.
+
 ## Machine-readable
 
 - [profile.json](https://eloigerard.github.io/profile.json): schema.org Person
@@ -39,4 +54,4 @@ Represented by Muse, his personal agent, as first contact. Muse answers and qual
 - LinkedIn: https://www.linkedin.com/in/eloigerard
 - GitHub: https://github.com/eloigerard
 
-Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry by email. Private — Full career canon and personal data are never published.
+Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry, through the contact route on this page or the A2A endpoint. Private — Full career canon and personal data are never published.

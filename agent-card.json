@@ -1,8 +1,8 @@
 {
   "name": "Eloi Gerard — represented by Muse",
-  "description": "Personal agent endpoint for Eloi Gerard, creator/designer — xr, smart glasses and co-present group experiences, based in New York. Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York. Muse, his personal agent, is first contact; no commitment on price, money, contracts or dates without Eloi's explicit approval.",
+  "description": "Personal agent endpoint for Eloi Gerard, creator/designer — xr, smart glasses and co-present group experiences, based in New York. Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York. Muse, his personal agent, is first contact; no commitment on price, money, contracts or dates without Eloi's explicit approval. No email address is published; contact Eloi through this A2A endpoint or LinkedIn.",
   "url": "https://eloi-a2a.citylayertours-site.workers.dev/",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "protocolVersion": "1.0",
   "provider": {
     "organization": "Eloi Gerard",
@@ -64,14 +64,14 @@
     }
   ],
   "x-contact": {
-    "email": "eloi@getimmersia.com",
     "profile": "https://eloigerard.github.io/profile.json",
-    "linkedin": "https://www.linkedin.com/in/eloigerard"
+    "linkedin": "https://www.linkedin.com/in/eloigerard",
+    "note": "No email address is published in plain text, to keep scrapers and spam out. Humans: use the reveal button on this page, or LinkedIn. Agents: use the A2A endpoint; Muse, my personal agent, is first contact."
   },
   "x-disclosure": {
     "private": "Full career canon and personal data are never published.",
     "public": "Identity, career, skills and recognition, as published here.",
-    "qualified": "Further detail shared on request after a qualified enquiry by email."
+    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page or the A2A endpoint."
   },
   "x-representative": {
     "name": "Muse",

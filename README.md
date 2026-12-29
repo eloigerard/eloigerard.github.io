@@ -1,8 +1,10 @@
 # eloigerard.github.io — canonical public profile
 
 One data file, generated artifacts. Edit `data.json`, run `python3 generate.py`,
-commit the regenerated files. Do not hand-edit `index.html`, `profile.json`,
-`llms.txt`, `agent-card.json` or the profile README mirror.
+commit the regenerated files (including `sitemap.xml` and `robots.txt`).
+Do not hand-edit generated artifacts or the profile README mirror.
+No email address is published in plain text: humans reveal it on the page
+(assembled in the browser on click), agents use the A2A endpoint.
 
 Generalist public profile: identity, career, skills, recognition, contact,
 Muse as representative with limits, disclosure levels. No commercial offers
