@@ -1,8 +1,8 @@
 {
-  "name": "Eloi Gerard — represented by Muse",
-  "description": "Personal agent endpoint for Eloi Gerard, creator/designer — xr, smart glasses and co-present group experiences, based in New York. Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York. Muse, his personal agent, is first contact; no commitment on price, money, contracts or dates without Eloi's explicit approval. Contact through this A2A endpoint or LinkedIn.",
+  "name": "Eloi Gerard",
+  "description": "Personal agent endpoint for Eloi Gerard, creator/designer — xr, smart glasses and co-present group experiences, based in New York. Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York. This is an automated public endpoint, not Muse responding live. Muse, Eloi Gerard's personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by Eloi before sending. No real-time response is promised. Muse does not commit Eloi on price, money, contracts or dates without his explicit approval. Contact through this A2A endpoint or LinkedIn.",
   "url": "https://eloi-a2a.citylayertours-site.workers.dev/",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "protocolVersion": "1.0",
   "provider": {
     "organization": "Eloi Gerard",
@@ -66,7 +66,7 @@
   "x-contact": {
     "profile": "https://eloigerard.github.io/profile.json",
     "linkedin": "https://www.linkedin.com/in/eloigerard",
-    "note": "Humans: reveal button on this page, or LinkedIn. Agents: A2A endpoint; Muse, my personal agent, is first contact."
+    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: use the A2A endpoint for structured public information. Contact is deferred, not real-time; replies are prepared by Muse and approved by Eloi."
   },
   "x-disclosure": {
     "private": "Full career canon and personal data are never published.",
@@ -75,6 +75,9 @@
   },
   "x-representative": {
     "name": "Muse",
-    "role": "Personal agent of Eloi Gerard; first contact. Answers questions and qualifies requests. Does not commit Eloi on price, money, contracts or dates without his explicit approval."
+    "role": "Muse, Eloi Gerard's personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by Eloi before sending. No real-time response is promised. Muse does not commit Eloi on price, money, contracts or dates without his explicit approval.",
+    "first_person": "Muse, my personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by me before sending. No real-time response is promised, and Muse does not commit me on price, money, contracts or dates without my explicit approval.",
+    "mode": "deferred",
+    "real_time_response": false
   }
 }

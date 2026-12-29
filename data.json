@@ -94,7 +94,10 @@
   ],
   "representative": {
     "name": "Muse",
-    "role": "Personal agent of Eloi Gerard; first contact. Answers questions and qualifies requests. Does not commit Eloi on price, money, contracts or dates without his explicit approval."
+    "role": "Muse, Eloi Gerard's personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by Eloi before sending. No real-time response is promised. Muse does not commit Eloi on price, money, contracts or dates without his explicit approval.",
+    "first_person": "Muse, my personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by me before sending. No real-time response is promised, and Muse does not commit me on price, money, contracts or dates without my explicit approval.",
+    "mode": "deferred",
+    "real_time_response": false
   },
   "sameAs": [
     "https://www.linkedin.com/in/eloigerard",
@@ -155,7 +158,7 @@
   "about": [
     "I design and produce experiences for co-present groups: a human host, people in the same place, and shared attention augmented by media anchored to that place, live captions and translation, smart glasses, and personal AI agents.",
     "My work sits where XR, live guided formats and AI agents meet. It has taken me from Brussels to Shanghai, where I co-founded the immersive studio CrowsNest XR, then to Los Angeles and New York, where I am building Immersia, a live guided-tour platform now in field testing.",
-    "I am represented by Muse, my personal agent, as first contact. Muse answers questions and qualifies requests; Muse does not commit me on price, money, contracts or dates without my explicit approval."
+    "Muse, my personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by me before sending. No real-time response is promised, and Muse does not commit me on price, money, contracts or dates without my explicit approval."
   ],
   "highlights": [
     "Co-founded CrowsNest XR in Shanghai (2015–2021), called by Labbrand in 2016 the leading VR agency in China",
@@ -201,7 +204,7 @@
     }
   ],
   "contact": {
-    "note": "Humans: reveal button on this page, or LinkedIn. Agents: A2A endpoint; Muse, my personal agent, is first contact.",
+    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: use the A2A endpoint for structured public information. Contact is deferred, not real-time; replies are prepared by Muse and approved by Eloi.",
     "a2a": "https://eloi-a2a.citylayertours-site.workers.dev/",
     "linkedin": "https://www.linkedin.com/in/eloigerard"
   }

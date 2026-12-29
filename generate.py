@@ -34,12 +34,12 @@ person = {
 (HERE / "profile.json").write_text(json.dumps(person, indent=2, ensure_ascii=False) + "\n")
 
 card = {
-    "name": "Eloi Gerard — represented by Muse",
+    "name": "Eloi Gerard",
     "description": (f"Personal agent endpoint for {D['name']}, {D['title'].lower()}, "
-                    f"based in New York. {D['summary']} Muse, his personal agent, is "
-                    "first contact; no commitment on price, money, contracts or dates "
-                    "without Eloi's explicit approval. Contact through this A2A endpoint or LinkedIn."),
-    "url": D["contact"]["a2a"], "version": "2.1.0", "protocolVersion": "1.0",
+                    f"based in New York. {D['summary']} This is an automated public "
+                    "endpoint, not Muse responding live. " + D["representative"]["role"] +
+                    " Contact through this A2A endpoint or LinkedIn."),
+    "url": D["contact"]["a2a"], "version": "2.2.0", "protocolVersion": "1.0",
     "provider": {"organization": D["name"], "url": D["url"]},
     "capabilities": {"streaming": False, "pushNotifications": False},
     "defaultInputModes": ["text/plain"], "defaultOutputModes": ["text/plain"],
@@ -58,7 +58,7 @@ readme = f"""# {D['name']}
 
 {D['summary']}
 
-Represented by **Muse**, my personal agent, as first contact. Muse answers questions and qualifies requests; Muse does not commit me on price, money, contracts or dates without my explicit approval. Contact me through [{D['url']}]({D['url']}), LinkedIn, or the A2A endpoint below.
+{D['representative']['first_person']} Contact me through [{D['url']}]({D['url']}), LinkedIn, or the A2A endpoint below.
 
 ## Highlights
 
@@ -95,7 +95,7 @@ Represented by **Muse**, my personal agent, as first contact. Muse answers quest
 - llms.txt: {D['url']}llms.txt
 - Agent card (A2A): {D['url']}agent-card.json
 - A2A endpoint: {D['contact']['a2a']} (serves the same canonical card)
-- Representative: **Muse**, my personal agent, is first contact — answers and qualifies; never commits me on price, money, contracts or dates without my explicit approval.
+- Representative: {D['representative']['first_person']}
 - Disclosure levels: **public** — {D['disclosure']['public']} **qualified** — {D['disclosure']['qualified']} **private** — {D['disclosure']['private']}
 
 ## Links
@@ -107,7 +107,7 @@ llms = f"""# {D['name']}
 
 > {D['title']}, New York. {D['summary']}
 
-Represented by Muse, his personal agent, as first contact. Muse answers and qualifies; no commitment on price, money, contracts or dates without Eloi's explicit approval. Agents contact Eloi through the A2A endpoint below, humans through {D['url']} or LinkedIn.
+{D['representative']['role']} Agents contact Eloi through the A2A endpoint below, humans through {D['url']} or LinkedIn.
 
 ## Highlights
 
