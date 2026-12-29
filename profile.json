@@ -149,7 +149,7 @@
     "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page or the A2A endpoint."
   },
   "x-contact": {
-    "note": "No email address is published in plain text, to keep scrapers and spam out. Humans: use the reveal button on this page, or LinkedIn. Agents: use the A2A endpoint; Muse, my personal agent, is first contact.",
+    "note": "Humans: reveal button on this page, or LinkedIn. Agents: A2A endpoint; Muse, my personal agent, is first contact.",
     "a2a": "https://eloi-a2a.citylayertours-site.workers.dev/",
     "linkedin": "https://www.linkedin.com/in/eloigerard"
   }

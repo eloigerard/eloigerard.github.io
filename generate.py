@@ -38,8 +38,7 @@ card = {
     "description": (f"Personal agent endpoint for {D['name']}, {D['title'].lower()}, "
                     f"based in New York. {D['summary']} Muse, his personal agent, is "
                     "first contact; no commitment on price, money, contracts or dates "
-                    "without Eloi's explicit approval. No email address is published; "
-                    "contact Eloi through this A2A endpoint or LinkedIn."),
+                    "without Eloi's explicit approval. Contact through this A2A endpoint or LinkedIn."),
     "url": D["contact"]["a2a"], "version": "2.1.0", "protocolVersion": "1.0",
     "provider": {"organization": D["name"], "url": D["url"]},
     "capabilities": {"streaming": False, "pushNotifications": False},
@@ -59,7 +58,7 @@ readme = f"""# {D['name']}
 
 {D['summary']}
 
-Represented by **Muse**, my personal agent, as first contact. Muse answers questions and qualifies requests; Muse does not commit me on price, money, contracts or dates without my explicit approval. No email address is published here, to keep scrapers out: contact me through [{D['url']}]({D['url']}), LinkedIn, or the A2A endpoint below.
+Represented by **Muse**, my personal agent, as first contact. Muse answers questions and qualifies requests; Muse does not commit me on price, money, contracts or dates without my explicit approval. Contact me through [{D['url']}]({D['url']}), LinkedIn, or the A2A endpoint below.
 
 ## Highlights
 
@@ -108,7 +107,7 @@ llms = f"""# {D['name']}
 
 > {D['title']}, New York. {D['summary']}
 
-Represented by Muse, his personal agent, as first contact. Muse answers and qualifies; no commitment on price, money, contracts or dates without Eloi's explicit approval. No email address is published, to keep scrapers out: agents contact Eloi through the A2A endpoint below, humans through {D['url']} or LinkedIn.
+Represented by Muse, his personal agent, as first contact. Muse answers and qualifies; no commitment on price, money, contracts or dates without Eloi's explicit approval. Agents contact Eloi through the A2A endpoint below, humans through {D['url']} or LinkedIn.
 
 ## Highlights
 
@@ -235,18 +234,6 @@ footer{{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);co
 <p class="lede">{E(D['headline'])}</p>
 {about_html}
 
-<section aria-labelledby="contact">
-<h2 id="contact">Contact</h2>
-<p>No email address is published on this page in plain text — that is how
-scrapers harvest addresses for spam. If you are human, reveal it here; it is
-assembled in your browser only when you click.</p>
-<p><button type="button" id="reveal">Show my email address</button>
-<span id="addr" aria-live="polite"></span></p>
-<noscript><p>JavaScript is off: reach me through
-<a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a>.</p></noscript>
-<p class="muted">Agents: use the A2A endpoint below. Muse, my personal agent,
-is first contact and qualifies requests.</p>
-</section>
 
 <section aria-labelledby="highlights">
 <h2 id="highlights">Highlights</h2>
@@ -289,6 +276,14 @@ is first contact and qualifies requests.</p>
 """ + "\n".join(f"<li><strong>{E(e['name'])}</strong> — {E(e['detail'])}</li>" for e in D["education"]) + f"""
 </ul>
 <p><strong>Languages.</strong> {E(D['languages'])}</p>
+</section>
+
+<section aria-labelledby="contact">
+<h2 id="contact">Contact</h2>
+<p><button type="button" id="reveal">Show my email address</button>
+<span id="addr" aria-live="polite"></span></p>
+<noscript><p><a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a></p></noscript>
+<p class="muted">Agents: <a href="{D['contact']['a2a']}">A2A endpoint</a>.</p>
 </section>
 
 <section aria-labelledby="links">
