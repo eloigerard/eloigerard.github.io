@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Eloi Gerard",
-  "jobTitle": "Founder of Immersia - Creator & Designer of co-present group experiences",
-  "description": "Founder of Immersia, creator and designer of co-present group experiences. Immersia is a live guided-tour platform (in development since 2024, field testing since 2025, experimental) syncing slides, film clips and narration to every guest in real time, with smart-glasses early access and an MCP that lets an authorized AI assistant prepare and edit tours. Co-founder of CrowsNest XR (Shanghai, 2015-2021, with Rob Ellis). Founder of XR-Story (500 members). Voting member, Television Academy (Interactive Media).",
+  "jobTitle": "Creator/designer — XR, smart glasses and co-present group experiences",
+  "description": "Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.",
   "url": "https://eloigerard.github.io/",
   "email": "eloi@getimmersia.com",
   "address": {
@@ -17,19 +17,17 @@
     "en"
   ],
   "knowsAbout": [
-    "Immersia live guided-tour platform",
-    "co-present group experiences",
-    "smart glasses",
-    "MCP (Model Context Protocol)",
-    "XR production",
-    "immersive storytelling",
-    "AI agents",
-    "AI automation"
+    "Co-present and live experience design",
+    "XR, VR, AR and smart glasses",
+    "AI agents, MCP and A2A",
+    "Creative technology and product leadership"
   ],
   "sameAs": [
     "https://www.linkedin.com/in/eloigerard",
     "https://github.com/eloigerard",
-    "https://getimmersia.com"
+    "https://getimmersia.com",
+    "https://agents.ml/eloi",
+    "https://www.join39.org/@eloi.json"
   ],
   "memberOf": [
     {
@@ -40,60 +38,82 @@
     {
       "@type": "Organization",
       "name": "XR-Story",
-      "description": "Founder; 500-member XR professional community"
+      "description": "Founder (2018), community of 500 XR professionals"
     }
   ],
-  "makesOffer": [
+  "alumniOf": [
+    "Université de Namur — Master of Arts, Business Administration and Management (2002–2004)",
+    "UCLouvain Saint-Louis Bruxelles — Bachelor of Arts, Economics (2000–2002)",
+    "INSAS — sound engineering, attended, never completed; no degree"
+  ],
+  "x-experience": [
     {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Immersia B2B pilot",
-        "description": "Paid pilot of Immersia, the live guided-tour platform founded by Eloi Gerard (in development since 2024, field testing since 2025, experimental 0-to-1), for tour operators, museums and venues. Live demo first; smart-glasses early access and an MCP for authorized AI assistants included in the pilot scope. No subscription pricing is published; pilot terms and rates on request.",
-        "areaServed": "International",
-        "url": "https://eloigerard.github.io/offers/immersia-pilot.html"
-      },
-      "seller": {
-        "@type": "Person",
-        "name": "Eloi Gerard"
-      }
+      "detail": "Live guided-tour platform for co-present group experiences, in development since 2024, field testing since 2025, experimental (0→1). A guide syncs slides, film clips and narration to every guest in real time; smart-glasses early access; an MCP server in production lets an authorized AI assistant list, read, search and edit tours. Android app on Google Play, Meta Horizon app, PWA; iOS in testing. City Layer Tours is the New York field brand inside Immersia.",
+      "period": "2024–present",
+      "place": "New York",
+      "role": "Founder and creator/designer, Immersia"
     },
     {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "XR / Creative Technologist consulting",
-        "description": "Design and production of co-present group experiences: smart-glasses experiences, live guided formats, place-anchored media for venues, brands and cultural institutions. Grounded in CrowsNest XR (Shanghai, 2015-2021) and Immersia field testing. Rates on request.",
-        "areaServed": "New York / international",
-        "url": "https://eloigerard.github.io/offers/xr-consulting.html"
-      },
-      "seller": {
-        "@type": "Person",
-        "name": "Eloi Gerard"
-      }
+      "detail": "Published VR titles on Meta Quest (Pipe Dream Co, Arabian Heroes, Andy's World — Best Experience Design, FIVARS Los Angeles 2021); testing, marketing and storytelling consulting.",
+      "period": "2021–2024",
+      "place": "Los Angeles",
+      "role": "VR publishing and consulting"
     },
     {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Eloi Gerard - AI Automation Sprints",
-        "description": "Focused AI-automation sprints for service businesses in New York City: audit of a concrete workflow, build of a working agent/automation system, handover with documentation. Scoped per engagement; rates on request.",
-        "areaServed": "New York City",
-        "url": "https://eloigerard.github.io/offers/ai-automation-sprints.html"
-      },
-      "seller": {
-        "@type": "Person",
-        "name": "Eloi Gerard"
-      }
+      "detail": "Co-founded with Rob Ellis. Immersive studio called by Labbrand in 2016 the leading VR agency in China. Campaigns for Peugeot Citroën, Thomas Cook, Hyatt, Club Med, Miele, Logitech and Milliken. Executive producer of Under the Skin (SXSW 2021, IDFA DocLab). Speaker at TechCrunch Disrupt, Sandbox and VRCORE.",
+      "period": "2015–2021",
+      "place": "Shanghai",
+      "role": "Co-founder, Creative Technologist and Executive Producer, CrowsNest XR"
+    },
+    {
+      "detail": "Led the Asia-Pacific expansion of a global immersive-technology studio.",
+      "period": "2015",
+      "place": "Shanghai",
+      "role": "Chief Operating Officer APAC, Happy Finish"
+    },
+    {
+      "detail": "E-commerce venture for 3D-printed products from sustainable materials.",
+      "period": "2014–2015",
+      "place": "Hong Kong",
+      "role": "Founder, Made in My Street"
+    },
+    {
+      "detail": "Joined as COO, then Interim CEO for one year, team of 20. Clients included Google, Porsche, Adidas, Hilton, Pepsi and Evisu.",
+      "period": "2012–2014",
+      "place": "Shanghai",
+      "role": "COO, then Interim CEO, Must Ltd"
+    },
+    {
+      "detail": "Audiovisual and branded-entertainment production; feature Cannibal premiered at Raindance, nominated Best Debut Feature.",
+      "period": "2008–2012",
+      "place": "Brussels",
+      "role": "Founder and Executive Producer, Plot Point Prod."
+    },
+    {
+      "detail": "Banking-industry consulting: internet strategies and roadmaps.",
+      "period": "2008",
+      "place": "Brussels",
+      "role": "Consultant, Accenture"
+    },
+    {
+      "detail": "Project management, strategy and design; collaboration system for Bridgestone Europe (3,000 employees); post-merger SAP Portal integration, team of 10.",
+      "period": "2004–2008",
+      "place": "Brussels",
+      "role": "Consultant IT and Human Capital, Deloitte"
     }
+  ],
+  "x-recognition": [
+    "Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)",
+    "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)",
+    "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)"
   ],
   "x-representative": {
     "name": "Muse",
-    "role": "Personal agent of Eloi Gerard; first contact. Answers, qualifies and prepares proposals. Does not commit Eloi on price, money, contracts or dates without his explicit approval."
+    "role": "Personal agent of Eloi Gerard; first contact. Answers questions and qualifies requests. Does not commit Eloi on price, money, contracts or dates without his explicit approval."
   },
   "x-disclosure": {
-    "public": "Offers and proof.",
-    "qualified": "Rates, availability and terms, shared on request after a qualified enquiry to eloi@getimmersia.com.",
-    "private": "Full career canon and personal data are never published."
+    "private": "Full career canon and personal data are never published.",
+    "public": "Identity, career, skills and recognition, as published here.",
+    "qualified": "Further detail shared on request after a qualified enquiry by email."
   }
 }

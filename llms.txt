@@ -1,23 +1,42 @@
 # Eloi Gerard
 
-> Founder of Immersia - creator/designer of co-present group experiences for smart glasses, in New York. Founder of Immersia, creator and designer of co-present group experiences. Immersia is a live guided-tour platform (in development since 2024, field testing since 2025, experimental) syncing slides, film clips and narration to every guest in real time, with smart-glasses early access and an MCP that lets an authorized AI assistant prepare and edit tours. Co-founder of CrowsNest XR (Shanghai, 2015-2021, with Rob Ellis). Founder of XR-Story (500 members). Voting member, Television Academy (Interactive Media). French and English fluent.
+> Creator/designer — XR, smart glasses and co-present group experiences, New York. Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.
 
-City Layer Tours is the New York field/demo brand inside Immersia, where the platform is tested with real guests; it is not a separate offer on this profile.
+Represented by Muse, his personal agent, as first contact. Muse answers and qualifies; no commitment on price, money, contracts or dates without Eloi's explicit approval. Contact: eloi@getimmersia.com.
 
-Representative: Muse, Eloi's personal agent, is first contact. Muse answers, qualifies and prepares proposals; Muse does not commit Eloi on price, money, contracts or dates without his explicit approval.
+## Experience
 
-Disclosure: public = offers and proof; qualified = rates/availability/terms on request after a qualified enquiry; private = full career canon and personal data, never published.
+- Founder and creator/designer, Immersia — New York (2024–present): Live guided-tour platform for co-present group experiences, in development since 2024, field testing since 2025, experimental (0→1). A guide syncs slides, film clips and narration to every guest in real time; smart-glasses early access; an MCP server in production lets an authorized AI assistant list, read, search and edit tours. Android app on Google Play, Meta Horizon app, PWA; iOS in testing. City Layer Tours is the New York field brand inside Immersia.
+- VR publishing and consulting — Los Angeles (2021–2024): Published VR titles on Meta Quest (Pipe Dream Co, Arabian Heroes, Andy's World — Best Experience Design, FIVARS Los Angeles 2021); testing, marketing and storytelling consulting.
+- Co-founder, Creative Technologist and Executive Producer, CrowsNest XR — Shanghai (2015–2021): Co-founded with Rob Ellis. Immersive studio called by Labbrand in 2016 the leading VR agency in China. Campaigns for Peugeot Citroën, Thomas Cook, Hyatt, Club Med, Miele, Logitech and Milliken. Executive producer of Under the Skin (SXSW 2021, IDFA DocLab). Speaker at TechCrunch Disrupt, Sandbox and VRCORE.
+- Chief Operating Officer APAC, Happy Finish — Shanghai (2015): Led the Asia-Pacific expansion of a global immersive-technology studio.
+- Founder, Made in My Street — Hong Kong (2014–2015): E-commerce venture for 3D-printed products from sustainable materials.
+- COO, then Interim CEO, Must Ltd — Shanghai (2012–2014): Joined as COO, then Interim CEO for one year, team of 20. Clients included Google, Porsche, Adidas, Hilton, Pepsi and Evisu.
+- Founder and Executive Producer, Plot Point Prod. — Brussels (2008–2012): Audiovisual and branded-entertainment production; feature Cannibal premiered at Raindance, nominated Best Debut Feature.
+- Consultant, Accenture — Brussels (2008): Banking-industry consulting: internet strategies and roadmaps.
+- Consultant IT and Human Capital, Deloitte — Brussels (2004–2008): Project management, strategy and design; collaboration system for Bridgestone Europe (3,000 employees); post-merger SAP Portal integration, team of 10.
 
-## Offers
-- [Immersia B2B pilot](https://eloigerard.github.io/offers/immersia-pilot.html): Paid pilot of Immersia, the live guided-tour platform founded by Eloi Gerard (in development since 2024, field testing since 2025, experimental 0-to-1), for tour operators, museums and venues. Live demo first; smart-glasses early access and an MCP for authorized AI assistants included in the pilot scope. No subscription pricing is published; pilot terms and rates on request. Contact eloi@getimmersia.com.
-- [XR / Creative Technologist consulting](https://eloigerard.github.io/offers/xr-consulting.html): Design and production of co-present group experiences: smart-glasses experiences, live guided formats, place-anchored media for venues, brands and cultural institutions. Grounded in CrowsNest XR (Shanghai, 2015-2021) and Immersia field testing. Rates on request. Contact eloi@getimmersia.com.
-- [Eloi Gerard - AI Automation Sprints](https://eloigerard.github.io/offers/ai-automation-sprints.html): Focused AI-automation sprints for service businesses in New York City: audit of a concrete workflow, build of a working agent/automation system, handover with documentation. Scoped per engagement; rates on request. Contact eloi@getimmersia.com.
+## Skills
+
+- Co-present and live experience design: Live guided formats and group experiences, place-anchored media, immersive storytelling, live captions and AI translation, human-hosted experiences augmented by personal agents.
+- XR, VR, AR and smart glasses: Smart-glasses experience design, Unity, Unreal Engine, WebXR, real-time 3D, 360 video, projection mapping, 3D scanning.
+- AI agents, MCP and A2A: Design of agent interfaces for live experiences, MCP (Model Context Protocol) and A2A integration, generative AI APIs, speech and AI translation, generative prototyping.
+- Creative technology and product leadership: Creative coding in Python, TypeScript and WebGL; product strategy and roadmapping; cross-functional team leadership; international market entry across China, APAC, Europe and the US.
+
+## Recognition and affiliations
+
+- Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)
+- Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)
+- Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)
+- Television Academy: Voting member, Interactive Media peer group
+- XR-Story: Founder (2018), community of 500 XR professionals
 
 ## Machine-readable
-- [profile.json](https://eloigerard.github.io/profile.json): schema.org Person + makesOffer + sameAs
-- [agent-card.json](https://eloigerard.github.io/agent-card.json): A2A agent card
 
-## Links
+- [profile.json](https://eloigerard.github.io/profile.json): schema.org Person
+- [agent-card.json](https://eloigerard.github.io/agent-card.json): A2A agent card (canonical; the A2A endpoint serves this same card)
+- A2A endpoint: https://eloi-a2a.citylayertours-site.workers.dev/
 - LinkedIn: https://www.linkedin.com/in/eloigerard
-- Immersia: https://getimmersia.com (llms.txt: https://getimmersia.com/llms.txt)
 - GitHub: https://github.com/eloigerard
+
+Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry by email. Private — Full career canon and personal data are never published.
