@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Eloi Gerard",
-  "jobTitle": "Creative Technologist & XR Producer",
-  "description": "Creator and designer of co-present group experiences for smart glasses. Founder of Immersia (live guided-tour platform, in development since 2024, field testing since 2025) and City Layer Tours (New York). Co-founder of CrowsNest XR (Shanghai, 2015-2021). Founder of XR-Story (500 members). Voting member, Television Academy (Interactive Media).",
+  "jobTitle": "Founder of Immersia - Creator & Designer of co-present group experiences",
+  "description": "Founder of Immersia, creator and designer of co-present group experiences. Immersia is a live guided-tour platform (in development since 2024, field testing since 2025, experimental) syncing slides, film clips and narration to every guest in real time, with smart-glasses early access and an MCP that lets an authorized AI assistant prepare and edit tours. Co-founder of CrowsNest XR (Shanghai, 2015-2021, with Rob Ellis). Founder of XR-Story (500 members). Voting member, Television Academy (Interactive Media).",
   "url": "https://eloigerard.github.io/",
   "email": "eloi@getimmersia.com",
   "address": {
@@ -17,20 +17,19 @@
     "en"
   ],
   "knowsAbout": [
-    "smart glasses",
+    "Immersia live guided-tour platform",
     "co-present group experiences",
-    "live guided tours",
-    "XR production",
-    "AI agents",
+    "smart glasses",
     "MCP (Model Context Protocol)",
-    "AI automation",
-    "immersive storytelling"
+    "XR production",
+    "immersive storytelling",
+    "AI agents",
+    "AI automation"
   ],
   "sameAs": [
     "https://www.linkedin.com/in/eloigerard",
     "https://github.com/eloigerard",
-    "https://getimmersia.com",
-    "https://www.citylayertours.com"
+    "https://getimmersia.com"
   ],
   "memberOf": [
     {
@@ -49,36 +48,8 @@
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
-        "name": "Eloi Gerard — AI Automation Sprints",
-        "description": "Focused AI-automation sprints for service businesses in New York City: audit of a concrete workflow, build of a working agent/automation system, handover with documentation. Scoped per engagement; rates shared after a qualified request.",
-        "areaServed": "New York City",
-        "url": "https://eloigerard.github.io/offers/ai-automation-sprints.html"
-      },
-      "seller": {
-        "@type": "Person",
-        "name": "Eloi Gerard"
-      }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "XR / Creative Technologist consulting",
-        "description": "Design and production of co-present group experiences: smart-glasses experiences, live guided formats, place-anchored media for venues, brands and cultural institutions. Grounded in CrowsNest XR (Shanghai, 2015-2021) and Immersia field testing.",
-        "areaServed": "New York / international",
-        "url": "https://eloigerard.github.io/offers/xr-consulting.html"
-      },
-      "seller": {
-        "@type": "Person",
-        "name": "Eloi Gerard"
-      }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
         "name": "Immersia B2B pilot",
-        "description": "Paid pilot of Immersia, a live guided-tour platform (in development since 2024, field testing since 2025, experimental 0-to-1) for tour operators, museums and venues. Starts with a live demo; pilot scope and terms agreed per partner. No subscription pricing is published.",
+        "description": "Paid pilot of Immersia, the live guided-tour platform founded by Eloi Gerard (in development since 2024, field testing since 2025, experimental 0-to-1), for tour operators, museums and venues. Live demo first; smart-glasses early access and an MCP for authorized AI assistants included in the pilot scope. No subscription pricing is published; pilot terms and rates on request.",
         "areaServed": "International",
         "url": "https://eloigerard.github.io/offers/immersia-pilot.html"
       },
@@ -91,10 +62,24 @@
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
-        "name": "City Layer Tours private tours",
-        "description": "Private guided movie and TV walking tours in New York City, powered by Immersia. Public departures for reference: smart glasses provided $70 per person, own phone $35 per person, 2.5 hours, Midtown Manhattan. Live availability, private-tour terms and booking via City Layer Tours / Bokun.",
+        "name": "XR / Creative Technologist consulting",
+        "description": "Design and production of co-present group experiences: smart-glasses experiences, live guided formats, place-anchored media for venues, brands and cultural institutions. Grounded in CrowsNest XR (Shanghai, 2015-2021) and Immersia field testing. Rates on request.",
+        "areaServed": "New York / international",
+        "url": "https://eloigerard.github.io/offers/xr-consulting.html"
+      },
+      "seller": {
+        "@type": "Person",
+        "name": "Eloi Gerard"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Eloi Gerard - AI Automation Sprints",
+        "description": "Focused AI-automation sprints for service businesses in New York City: audit of a concrete workflow, build of a working agent/automation system, handover with documentation. Scoped per engagement; rates on request.",
         "areaServed": "New York City",
-        "url": "https://eloigerard.github.io/offers/private-tours.html"
+        "url": "https://eloigerard.github.io/offers/ai-automation-sprints.html"
       },
       "seller": {
         "@type": "Person",
@@ -107,8 +92,8 @@
     "role": "Personal agent of Eloi Gerard; first contact. Answers, qualifies and prepares proposals. Does not commit Eloi on price, money, contracts or dates without his explicit approval."
   },
   "x-disclosure": {
-    "public": "Offers, proof, public City Layer Tours departure prices ($70 smart glasses / $35 phone).",
-    "qualified": "Detailed rates, availability and terms, shared after a qualified request to eloi@getimmersia.com (Immersia/consulting/sprints) or eloi@citylayertours.com (tours).",
+    "public": "Offers and proof.",
+    "qualified": "Rates, availability and terms, shared on request after a qualified enquiry to eloi@getimmersia.com.",
     "private": "Full career canon and personal data are never published."
   }
 }
