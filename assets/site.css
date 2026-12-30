@@ -167,11 +167,13 @@ background:var(--color-line)}
 padding:0;border:var(--border-width) solid var(--color-line);border-radius:var(--radius-panel);
 background:radial-gradient(120% 90% at 70% 20%,color-mix(in oklab,var(--color-panel),var(--color-accent) 8%),var(--color-bg))}
 .room-canvas{position:absolute;inset:0;z-index:0}
-.room-canvas canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+.room-canvas canvas{display:block;width:100%!important;height:100%!important;touch-action:none;filter:sepia(0.2) saturate(1.0) contrast(1.08) brightness(1.0);}
 .room-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
-background:linear-gradient(90deg,color-mix(in oklab,var(--color-bg),transparent 26%) 0%,transparent 62%)}
+background:radial-gradient(120% 120% at 50% 40%,transparent 55%,color-mix(in oklab,var(--color-bg),transparent 12%) 100%),
+linear-gradient(90deg,color-mix(in oklab,var(--color-bg),transparent 22%) 0%,transparent 60%)}
 .room-copy{position:relative;z-index:2;padding:var(--space-3xl) var(--space-2xl);max-width:var(--layout-measure)}
 .room-copy h1{max-width:12ch}
+.room-copy h1,.room-copy .lede{text-shadow:0 1px 16px color-mix(in oklab,var(--color-bg),transparent 22%),0 1px 3px color-mix(in oklab,var(--color-bg),transparent 40%)}
 .room-hint{font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-muted);
 letter-spacing:var(--tracking-meta);text-transform:uppercase;margin-top:var(--space-lg)}
 .room-stations{position:absolute;inset:0;z-index:3;pointer-events:none}

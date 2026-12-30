@@ -62,33 +62,44 @@ const sec=document.getElementById('hero-room');
 const host=document.getElementById('room-canvas');
 const wrap=document.getElementById('room-stations');
 const hint=document.getElementById('room-hint');
-const CFG={"url": "https://huggingface.co/cakewalk/splat-data/resolve/main/plush.splat", "camera": {"position": [0, 0.35, 2.1], "target": [0, 0, 0], "radius": 2.1}, "anchors": [{"id": "immersia", "x": 0, "y": 0.95, "z": 0.1}, {"id": "anna", "x": 1.05, "y": 0.15, "z": 0.35}, {"id": "bhutan", "x": -1.05, "y": 0.1, "z": 0.45}, {"id": "drift-king", "x": 0.65, "y": -0.7, "z": 0.75}, {"id": "under-the-skin", "x": -0.6, "y": -0.55, "z": 0.7}]};
+const CFG={"url": "assets/room-room.splat", "anchors": [{"id": "immersia", "ox": 0.1, "oy": 0.6, "oz": 0.55}, {"id": "anna", "ox": 0.55, "oy": 0.35, "oz": 0.35}, {"id": "bhutan", "ox": -0.5, "oy": 0.42, "oz": 0.45}, {"id": "drift-king", "ox": 0.35, "oy": 0.12, "oz": 0.72}, {"id": "under-the-skin", "ox": -0.3, "oy": 0.52, "oz": 0.62}], "lookDir": [0.5, 0.0, 1], "insideFrac": 0.5};
+const V=(x,y,z)=>new SPLAT.Vector3(x,y,z);
 function fail(){ if(sec) sec.classList.add('room-failed'); }
 let okgl=false; try{ const c=document.createElement('canvas'); okgl=!!(window.WebGL2RenderingContext && c.getContext('webgl2')); }catch(e){ okgl=false; }
 if(!okgl){ fail(); } else { boot(); }
 async function boot(){
-  let renderer,scene,camera,controls;
+  let renderer,scene,camera,controls,splat;
   try{
     renderer=new SPLAT.WebGLRenderer();
     host.appendChild(renderer.canvas);
     scene=new SPLAT.Scene();
     camera=new SPLAT.Camera();
-    camera.position=new SPLAT.Vector3(CFG.camera.position[0],CFG.camera.position[1],CFG.camera.position[2]);
-    controls=new SPLAT.OrbitControls(camera,renderer.canvas);
-    controls.setCameraTarget(new SPLAT.Vector3(CFG.camera.target[0],CFG.camera.target[1],CFG.camera.target[2]));
   }catch(e){ fail(); return; }
   function size(){ const r=host.getBoundingClientRect(); if(r.width&&r.height){ renderer.setSize(r.width,r.height); camera.data.setSize(r.width,r.height);} }
   size(); addEventListener('resize',size);
-  try{ await SPLAT.Loader.LoadAsync(CFG.url,scene,function(p){ if(hint) hint.textContent='Loading the room… '+Math.round(p*100)+'%'; }); }
+  if(hint) hint.textContent='Loading the room…';
+  try{ splat=await SPLAT.Loader.LoadAsync(CFG.url,scene,function(p){ if(hint) hint.textContent='Loading the room… '+Math.round(p*100)+'%'; }); }
   catch(e){ fail(); return; }
+  let center,half;
+  try{ const b=splat.bounds; center=b.center(); const sz=b.size(); half=V(Math.abs(sz.x)/2,Math.abs(sz.y)/2,Math.abs(sz.z)/2); }
+  catch(e){ center=V(0,0,0); half=V(3,1.5,3); }
+  const ld=CFG.lookDir||[0.55,-0.04,1]; const f=V(ld[0],ld[1],ld[2]).normalize();
+  const hd=Math.min(half.x,half.z); const frac=CFG.insideFrac||0.42;
+  let camPos=center.clone().add(f.clone().multiply(-frac*hd));
+  let tgt=center.clone().add(f.clone().multiply(frac*hd));
+  if(CFG.camera && CFG.camera.position){ const p=CFG.camera.position; camPos=V(p[0],p[1],p[2]); }
+  if(CFG.camera && CFG.camera.target){ const t=CFG.camera.target; tgt=V(t[0],t[1],t[2]); }
+  camera.position=camPos;
+  controls=new SPLAT.OrbitControls(camera,renderer.canvas);
+  controls.setCameraTarget(tgt);
   if(hint) hint.textContent='Drag to look around · scroll to move in';
   const els=Array.prototype.slice.call(wrap.querySelectorAll('.station'));
-  const tgt=new SPLAT.Vector3(CFG.camera.target[0],CFG.camera.target[1],CFG.camera.target[2]);
-  const UP=new SPLAT.Vector3(0,1,0);
-  function project(a){
+  const UP=V(0,1,0);
+  const anchors=CFG.anchors.map(a=>center.clone().add(V(a.ox*half.x,a.oy*half.y,a.oz*half.z)));
+  function project(p){
     const pos=camera.position;
     const fwd=tgt.clone().subtract(pos).normalize();
-    const rel=new SPLAT.Vector3(a.x,a.y,a.z).subtract(pos);
+    const rel=p.clone().subtract(pos);
     const zc=rel.dot(fwd);
     if(zc<=0.05) return null;
     const right=fwd.clone().cross(UP).normalize();
@@ -100,7 +111,7 @@ async function boot(){
     controls.update();
     renderer.render(scene,camera);
     const r=host.getBoundingClientRect();
-    for(var i=0;i<els.length;i++){ const a=CFG.anchors[i]; if(!a) continue;
+    for(var i=0;i<els.length;i++){ const a=anchors[i]; if(!a) continue;
       const s=project(a);
       if(s && s.x>-60 && s.x<r.width+60 && s.y>-60 && s.y<r.height+60){ els[i].style.left=s.x+'px'; els[i].style.top=s.y+'px'; els[i].classList.add('on'); }
       else els[i].classList.remove('on');

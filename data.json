@@ -14,16 +14,17 @@
   "splat": {
     "enabled": true,
     "lib": "https://esm.sh/gsplat@1.2.9",
-    "url": "https://huggingface.co/cakewalk/splat-data/resolve/main/plush.splat",
-    "note": "SPIKE demo asset. Swap url for a real captured place (e.g. a City Layer NYC corner) and tune camera + anchors. Lighter alt: plush (this); richer place: cakewalk/splat-data train.splat (~33MB).",
-    "camera": { "position": [0, 0.35, 2.1], "target": [0, 0, 0], "radius": 2.1 },
-    "autoRotate": true,
+    "url": "assets/room-room.splat",
+    "note": "SPIKE. Interior = Deep Blending 'counter' (warm bar/restaurant interior), voxel-decimated 33MB -> ~3.7MB, self-hosted in assets/ (no CORS). Camera auto-frames INSIDE the splat bounds (robust to any scene). Swap url for a real captured interior (historic NY/LA theatre); tune lookDir + insideFrac + anchors (normalized offsets).",
+    "lookDir": [0.5, 0.0, 1],
+    "insideFrac": 0.5,
+    "grade": { "sepia": 0.2, "saturate": 1.0, "contrast": 1.08, "brightness": 1.0 },
     "anchors": {
-      "immersia": [0, 0.95, 0.1],
-      "anna": [1.05, 0.15, 0.35],
-      "bhutan": [-1.05, 0.1, 0.45],
-      "drift-king": [0.65, -0.7, 0.75],
-      "under-the-skin": [-0.6, -0.55, 0.7]
+      "immersia": [0.1, 0.6, 0.55],
+      "anna": [0.55, 0.35, 0.35],
+      "bhutan": [-0.5, 0.42, 0.45],
+      "drift-king": [0.35, 0.12, 0.72],
+      "under-the-skin": [-0.3, 0.52, 0.62]
     }
   },
   "affiliations": [
