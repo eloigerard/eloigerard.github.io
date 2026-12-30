@@ -297,6 +297,22 @@
       "semibold": "600"
     }
   },
+  "site": {
+    "nav": [
+      {
+        "label": "Work",
+        "href": "work/"
+      },
+      {
+        "label": "CV",
+        "href": "cv/"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ]
+  },
   "portfolio": {
     "title": "Selected work",
     "headline": "Designing for shared attention.",

@@ -2,7 +2,8 @@
 """Generate every public artifact from data.json — the single source.
 Outputs: index.html, profile.json, llms.txt, agent-card.json,
 README-profile.md, sitemap.xml, robots.txt, work/index.html,
-work/immersia/index.html, portfolio.json, work.md,
+work/immersia/index.html, cv/index.html, profile/index.html (alias),
+portfolio.json, work.md,
 assets/site.css, design-tokens.json.
 Generalist public profile, no offers, no prices, no plain-text email
 (Eloi, 2026-12-29). The contact address is assembled in the browser
@@ -34,44 +35,52 @@ COMPONENT_CSS = """
 *{box-sizing:border-box}
 body{margin:0;background:var(--color-bg);color:var(--color-text);
 font:var(--text-base)/var(--leading-body) var(--font-serif);-webkit-font-smoothing:antialiased}
-main{margin:0 auto;padding:var(--space-2xl) var(--layout-gutter) var(--space-4xl)}
-body.page-home main{max-width:var(--layout-reading);padding-top:var(--space-3xl)}
-body.page-work main{max-width:var(--layout-wide)}
+main{max-width:var(--layout-wide);margin:0 auto;padding:var(--space-2xl) var(--layout-gutter) var(--space-4xl)}
 h1,h2,h3,.sans{font-family:var(--font-sans);line-height:var(--leading-heading)}
-h1{font-size:var(--text-title);margin:var(--space-xs) 0}
-body.page-work h1{font-size:var(--text-display);line-height:var(--leading-display);
-letter-spacing:var(--tracking-tight);max-width:12ch;margin:0 0 var(--space-lg)}
-h2{font-size:var(--text-h2);margin:var(--space-3xl) 0 1rem;padding-top:var(--space-xl);
-border-top:var(--border-width) solid var(--color-line);letter-spacing:var(--tracking-normal)}
+h1{font-size:var(--text-display);line-height:var(--leading-display);
+letter-spacing:var(--tracking-tight);max-width:14ch;margin:0 0 var(--space-lg)}
+h2{font-size:var(--text-h2);margin:0 0 1rem;letter-spacing:var(--tracking-normal)}
 h3{font-size:var(--text-h3);margin:0 0 var(--space-xs)}
 a{color:var(--color-accent)}
 a:focus-visible,button:focus-visible{outline:var(--border-focus) solid var(--color-accent);outline-offset:2px}
-.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
 font-family:var(--font-sans);font-size:var(--text-small);
-padding-bottom:var(--space-lg);border-bottom:var(--border-width) solid var(--color-line);
-margin-bottom:var(--space-2xl)}
-body.page-work .top{margin-bottom:0}
-.top a{color:var(--color-text);text-decoration:none}.top a:hover{color:var(--color-accent)}
+padding-bottom:var(--space-lg);border-bottom:var(--border-width) solid var(--color-line)}
+.top .brand{font-weight:var(--weight-bold);font-size:1rem}
+.top nav{display:flex;gap:var(--space-xl);flex-wrap:wrap}
+.top a{color:var(--color-text);text-decoration:none}
+.top a:hover{color:var(--color-accent)}
+.top a[aria-current="page"]{color:var(--color-accent);font-weight:var(--weight-bold);
+border-bottom:2px solid var(--color-accent);padding-bottom:.15rem}
+.page-hero{padding:var(--space-3xl) 0 var(--space-2xl)}
 .eyebrow{font-family:var(--font-sans);letter-spacing:var(--tracking-wide);text-transform:uppercase;
-font-size:var(--text-eyebrow);color:var(--color-accent);font-weight:var(--weight-bold);
-margin:var(--space-3xl) 0 1rem}
+font-size:var(--text-eyebrow);color:var(--color-accent);font-weight:var(--weight-bold);margin:0 0 1rem}
 .lede{font-size:var(--text-lede);max-width:var(--layout-measure);margin:0 0 1rem}
-body.page-home .lede{margin-top:2rem}
 .note,.muted{color:var(--color-muted)}.note{max-width:var(--layout-measure)}
-.role{font-family:var(--font-sans);font-weight:var(--weight-semibold);color:var(--color-accent);margin:var(--space-xs) 0}
-body.page-work .role{color:var(--color-text)}
+.measure{max-width:var(--layout-measure)}
+.role{font-family:var(--font-sans);font-weight:var(--weight-semibold);margin:var(--space-xs) 0}
 .place{color:var(--color-muted);margin:0}
-.hero{display:flex;gap:var(--space-xl);align-items:center;flex-wrap:wrap}
-.hero img{width:var(--layout-avatar);height:var(--layout-avatar);border-radius:var(--radius-round);
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:var(--space-2xl);align-items:center}
+.hero-grid img{width:var(--layout-avatar);height:var(--layout-avatar);border-radius:var(--radius-round);
 object-fit:cover;border:var(--border-focus) solid var(--color-line)}
-ul.plain{list-style:none;padding:0}ul.plain li{margin:var(--space-sm) 0}
-.timeline{list-style:none;padding:0}.timeline li{display:flex;gap:1.5rem;margin:1.6rem 0}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:var(--space-xl);
+font-family:var(--font-sans);font-size:var(--text-small)}
+.cta a,.cta button{border:var(--border-width) solid var(--color-accent);border-radius:var(--radius-pill);
+padding:.6rem 1.3rem;text-decoration:none}
+.cta a.primary{background:var(--color-accent);color:var(--color-on-accent);font-weight:var(--weight-bold)}
+.cta button{background:transparent;color:var(--color-accent);cursor:pointer;font:inherit}
+section.block{margin-top:var(--space-4xl)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
+border-top:var(--border-width) solid var(--color-line);padding-top:var(--space-xl);margin-bottom:1rem}
+.section-head h2{margin:0}
+.section-head a{font-family:var(--font-sans);font-size:var(--text-small);text-decoration:none}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{margin:var(--space-sm) 0}
+.timeline{list-style:none;padding:0;margin:0}.timeline li{display:flex;gap:1.5rem;margin:1.6rem 0}
 .when{flex:0 0 var(--layout-when);color:var(--color-muted);font-family:var(--font-sans);font-size:.9rem}
 .when span{display:block}
 .timeline p,.card p{margin:var(--space-xs) 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--layout-card-min-lg),1fr));gap:1rem}
-body.page-work .grid{grid-template-columns:repeat(auto-fit,minmax(var(--layout-card-min),1fr));
-margin:var(--space-lg) 0 var(--space-2xl)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--layout-card-min),1fr));
+gap:1rem;margin:var(--space-lg) 0}
 .card{background:var(--color-surface);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-card);padding:1.15rem var(--space-lg)}
 .card h3{margin:0 0 var(--space-sm)}.card p{margin:0}
@@ -79,15 +88,12 @@ button{font:inherit;font-family:var(--font-sans);background:var(--color-accent);
 color:var(--color-on-accent);border:0;border-radius:var(--radius-pill);
 padding:.6rem 1.3rem;cursor:pointer}
 code{font-size:.92em}
-.worklist,.index{list-style:none;padding:0;margin:0;border-top:var(--border-width) solid var(--color-line)}
-.index{margin-top:var(--space-3xl)}
-.worklist li,.index li{border-bottom:var(--border-width) solid var(--color-line)}
-.worklist a,.index a{display:grid;grid-template-columns:2.5rem 1fr auto;gap:1rem;
-color:var(--color-text);text-decoration:none}
-.worklist a{padding:var(--space-md) 0}
-.index a{grid-template-columns:3.5rem 1fr auto;align-items:baseline;padding:1.1rem 0}
-.worklist a:hover strong,.index a:hover .t{color:var(--color-accent)}
-.wn,.wy,.index .n{color:var(--color-muted);font-family:var(--font-sans);font-size:.9rem}
+.index{list-style:none;padding:0;margin:0;border-top:var(--border-width) solid var(--color-line)}
+.index li{border-bottom:var(--border-width) solid var(--color-line)}
+.index a{display:grid;grid-template-columns:3.5rem 1fr auto;gap:1rem;align-items:baseline;
+padding:1.1rem 0;color:var(--color-text);text-decoration:none}
+.index a:hover .t{color:var(--color-accent)}
+.index .n{color:var(--color-muted);font-family:var(--font-sans);font-size:.9rem}
 .index .t{font-family:var(--font-sans);font-weight:var(--weight-bold);font-size:var(--text-index)}
 .index .s{color:var(--color-muted)}
 .project{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:center;
@@ -95,15 +101,14 @@ padding:4rem 0;border-bottom:var(--border-width) solid var(--color-line)}
 .project:nth-child(even) figure{order:2}
 figure{margin:0;background:var(--color-panel);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-panel);padding:1.5rem;color:var(--color-accent)}
-figure.hero-figure{margin-top:var(--space-2xl)}
+figure.hero-figure{margin-bottom:var(--space-2xl)}
 figure svg{width:100%;height:auto;display:block}
 figure text{font-family:var(--font-sans);font-size:11px;letter-spacing:.14em;fill:var(--color-muted)}
 figcaption{font-family:var(--font-sans);font-size:var(--text-caption);
 color:var(--color-muted);margin-top:1rem}
 .meta{font-family:var(--font-sans);font-size:.88rem;color:var(--color-muted);
 letter-spacing:var(--tracking-meta);text-transform:uppercase}
-.project h2{font-size:var(--text-h2-lg);margin:var(--space-sm) 0 var(--space-xs);
-padding-top:0;border-top:0;letter-spacing:-.015em}
+.project h2{font-size:var(--text-h2-lg);margin:var(--space-sm) 0 var(--space-xs);letter-spacing:-.015em}
 .subtitle{font-size:var(--text-subtitle);color:var(--color-accent);margin:0 0 1rem;font-style:italic}
 .facts{list-style:none;padding:0;margin:1rem 0}
 .facts li{padding:var(--space-sm) 0 var(--space-sm) 1.2rem;position:relative;
@@ -113,16 +118,23 @@ border-top:var(--border-width) solid var(--color-line)}
 border-radius:var(--radius-card);padding:.9rem 1.1rem}
 .links{font-family:var(--font-sans);font-size:.95rem}.links a{margin-right:var(--space-lg)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);margin:var(--space-2xl) 0}
-.cols h2,.block h2{font-size:1.4rem;margin:0 0 .6rem;padding-top:0;border-top:0}
+.cols h2{font-size:1.4rem;margin:0 0 .6rem}
+.contact-band{margin-top:var(--space-4xl);border-top:var(--border-width) solid var(--color-line);
+padding-top:var(--space-xl)}
 footer{margin-top:var(--space-3xl);padding-top:1.5rem;
-border-top:var(--border-width) solid var(--color-line);color:var(--color-muted);font-size:.95rem}
-@media(max-width:760px){.project,.cols{grid-template-columns:1fr}
+border-top:var(--border-width) solid var(--color-line);color:var(--color-muted);font-size:.95rem;
+display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer nav{display:flex;gap:var(--space-lg);flex-wrap:wrap;font-family:var(--font-sans);font-size:var(--text-small)}
+footer a{color:var(--color-muted)}footer a:hover{color:var(--color-accent)}
+@media(max-width:760px){.project,.cols,.hero-grid{grid-template-columns:1fr}
 .project:nth-child(even) figure{order:0}
 .index a{grid-template-columns:2.5rem 1fr}.index .s{display:none}}
-@media(max-width:560px){.timeline li{flex-direction:column;gap:var(--space-xs)}
-.when{flex:none}body.page-home h1{font-size:2.1rem}}
+@media(max-width:560px){.timeline li{flex-direction:column;gap:var(--space-xs)}.when{flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.top,.cta,.contact-band,footer{display:none}body{background:#fff;color:#000}
+main{max-width:none;padding:0}h1{font-size:2.2rem}a{color:#000;text-decoration:none}}
 """
+
 
 (HERE / "assets").mkdir(exist_ok=True)
 (HERE / "assets" / "site.css").write_text(
@@ -142,6 +154,85 @@ tokens = {"$description": DSN["name"] + " v" + DSN["version"]
           "radius": _dtc(DSN["radius"], "dimension"), "layout": _dtc(DSN["layout"], "dimension"),
           "border": _dtc(DSN["border"], "dimension")}
 (HERE / "design-tokens.json").write_text(json.dumps(tokens, indent=2, ensure_ascii=False) + "\n")
+
+
+# ---------- Shared chrome (identical on every page) ----------
+def site_header(prefix, current):
+    links = []
+    for item in D["site"]["nav"]:
+        href = item["href"] if item["href"].startswith("#") else prefix + item["href"]
+        cur = ' aria-current="page"' if item["label"].lower() == current else ""
+        links.append(f'<a href="{href}"{cur}>{E(item["label"])}</a>')
+    return (f'<header class="top"><a class="brand" href="{prefix or "./"}">{E(D["name"])}</a>'
+            f'<nav aria-label="Site">{"".join(links)}</nav></header>')
+
+def site_footer(prefix):
+    return f"""<section class="contact-band" id="contact" aria-labelledby="contact-title">
+<p class="eyebrow">Contact</p>
+<h2 id="contact-title">Work with me, or write to my agent.</h2>
+<p class="measure">{E(D['representative']['role'])}</p>
+<p><button type="button" id="reveal">Show my email address</button>
+<span id="addr" aria-live="polite"></span></p>
+<noscript><p><a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a></p></noscript>
+<p class="muted">LinkedIn: <a href="{E(D['contact']['linkedin'])}" rel="me noopener">eloigerard</a> ·
+Agents: <a href="{D['contact']['a2a']}">A2A endpoint</a>.</p>
+</section>
+<footer>
+<span>{E(D['name'])} · New York · Brussels → Shanghai → Los Angeles → New York</span>
+<nav aria-label="Footer">
+<a href="{prefix}work/">Work</a><a href="{prefix}cv/">CV</a>
+<a href="{prefix}profile.json"><code>profile.json</code></a>
+<a href="{prefix}llms.txt"><code>llms.txt</code></a>
+<a href="{prefix}design-tokens.json"><code>design-tokens.json</code></a>
+</nav>
+</footer>
+</main>
+<script>
+document.getElementById('reveal').addEventListener('click', function () {{
+  var parts = ['moc', 'aisremmiteg', 'iole'];
+  var addr = parts.map(function (p) {{ return p.split('').reverse().join(''); }})
+                  .reverse().join('.').replace('.', '@');
+  var a = document.createElement('a');
+  a.href = 'mai' + 'lto:' + addr;
+  a.textContent = addr;
+  var slot = document.getElementById('addr');
+  slot.textContent = ' ';
+  slot.appendChild(a);
+  this.remove();
+}});
+</script>
+</body>
+</html>
+"""
+
+def page_head(title, desc, canonical, prefix, ld_obj, og_type="website"):
+    ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta name="author" content="{E(D['name'])}">
+<link rel="canonical" href="{canonical}">
+<link rel="icon" href="{prefix}eloi.jpg" type="image/jpeg">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{IMG}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/json" href="{D['url']}profile.json" title="Machine-readable profile (schema.org Person)">
+<link rel="alternate" type="application/json" href="{D['url']}portfolio.json" title="Machine-readable portfolio">
+<link rel="alternate" type="text/plain" href="{D['url']}llms.txt" title="llms.txt for AI agents">
+<link rel="alternate" type="application/json" href="{D['url']}design-tokens.json" title="Design tokens">
+<script type="application/ld+json">{ld}</script>
+<link rel="stylesheet" href="{prefix}assets/site.css">
+</head>
+<body>
+<main>
+"""
 
 person = {
     "@context": "https://schema.org", "@type": "Person",
@@ -163,6 +254,7 @@ person = {
                                   "period": p["period"], "role": p["role"],
                                   "url": D["url"] + "work/#" + p["id"]}
                                  for p in D["portfolio"]["projects"]]},
+    "x-pages": {"home": D["url"], "work": D["url"] + "work/", "cv": D["url"] + "cv/"},
     "x-experience": D["experience"], "x-highlights": D["highlights"],
     "x-representative": D["representative"], "x-disclosure": D["disclosure"],
     "x-contact": D["contact"],
@@ -256,6 +348,8 @@ llms = f"""# {D['name']}
 
 """ + "\n".join(f"- {p['title']} — {p['subtitle']} ({p['period']}, {p['role']}): {p['summary']} {D['url']}work/#{p['id']}" for p in D["portfolio"]["projects"]) + f"""
 
+Pages: home {D['url']} · portfolio {D['url']}work/ · CV {D['url']}cv/
+
 Portfolio: {D['url']}work/ · portfolio.json: {D['url']}portfolio.json · work.md: {D['url']}work.md
 
 Design system: one token set for every page (data.json "design"), rendered as {D['url']}assets/site.css; machine-readable tokens: {D['url']}design-tokens.json
@@ -297,6 +391,7 @@ Disclosure: public — {D['disclosure']['public']} Qualified — {D['disclosure'
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     f"<url><loc>{D['url']}</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n"
+    f"<url><loc>{D['url']}cv/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>\n"
     f"<url><loc>{D['url']}work/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>\n"
     f"<url><loc>{D['url']}work/immersia/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n"
     "</urlset>\n")
@@ -323,158 +418,122 @@ work_teaser = "\n".join(
     for p in D["portfolio"]["projects"])
 ld = json.dumps(person, ensure_ascii=False).replace("</", "<\\/")
 
-index = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(D['name'])} — {E(D['title'])}</title>
-<meta name="description" content="{E(DESC)}">
-<meta name="keywords" content="{E(', '.join(D['keywords']))}">
-<meta name="author" content="{E(D['name'])}">
-<link rel="canonical" href="{D['url']}">
-<link rel="icon" href="eloi.jpg" type="image/jpeg">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="{E(D['name'])} — {E(D['title'])}">
-<meta property="og:description" content="{E(DESC)}">
-<meta property="og:url" content="{D['url']}">
-<meta property="og:image" content="{IMG}">
-<meta property="profile:first_name" content="Eloi">
-<meta property="profile:last_name" content="Gerard">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{E(D['name'])} — {E(D['title'])}">
-<meta name="twitter:description" content="{E(DESC)}">
-<meta name="twitter:image" content="{IMG}">
-<link rel="alternate" type="application/json" href="profile.json" title="Machine-readable profile (schema.org Person)">
-<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt for AI agents">
-<link rel="alternate" type="application/json" href="design-tokens.json" title="Design tokens">
-<script type="application/ld+json">{ld}</script>
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body class="page-home">
-<main>
-<nav class="top" aria-label="Site">
-<a href="./"><strong>{E(D['name'])}</strong></a>
-<span><a href="work/">Selected work</a> · <a href="#contact">Contact</a> · <a href="portfolio.json">portfolio.json</a></span>
-</nav>
-<header class="hero">
-<img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
+work_index = "\n".join(
+    f'<li><a href="work/#{p["id"]}"><span class="n">{p["index"]}</span>'
+    f'<span class="t">{E(p["title"])}</span><span class="s">{E(p["subtitle"])} · {E(p["period"])}</span></a></li>'
+    for p in D["portfolio"]["projects"])
+highlights_html = "\n".join(f"<li>{E(h)}</li>" for h in D["highlights"])
+
+index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile") \
+    + site_header("", "home") + f"""
+<section class="page-hero hero-grid">
 <div>
+<p class="eyebrow">{E(D['title'])} · New York</p>
 <h1>{E(D['name'])}</h1>
-<p class="role">{E(D['title'])}</p>
-<p class="place">New York · Brussels → Shanghai → Los Angeles → New York</p>
-</div>
-</header>
 <p class="lede">{E(D['headline'])}</p>
+<p class="measure">{E(D['summary'])}</p>
+<p class="cta"><a class="primary" href="work/">Selected work</a><a href="cv/">CV</a></p>
+</div>
+<img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
+</section>
+
+<section class="block" aria-labelledby="work">
+<div class="section-head"><h2 id="work">Selected work</h2><a href="work/">Open the portfolio →</a></div>
+<p class="measure">{E(D["portfolio"]["headline"])} Five projects, one through-line: people in the same
+place, a story anchored to that place, and technology that knows when to appear.</p>
+<ol class="index">
+{work_index}
+</ol>
+</section>
+
+<section class="block" aria-labelledby="highlights">
+<div class="section-head"><h2 id="highlights">Highlights</h2><a href="cv/">Full CV →</a></div>
+<ul class="facts">
+{highlights_html}
+</ul>
+</section>
+
+<section class="block" aria-labelledby="about">
+<div class="section-head"><h2 id="about">About</h2></div>
+<div class="measure">
 {about_html}
+</div>
+</section>
+""" + site_footer("")
+(HERE / "index.html").write_text(index)
 
-
-<section aria-labelledby="work">
-<h2 id="work">Selected work</h2>
-<p>{E(D["portfolio"]["headline"])} Five projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear.</p>
-<ul class="worklist">
-{work_teaser}
-</ul>
-<p><a href="work/"><strong>Open the portfolio →</strong></a></p>
+cv = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", person, "profile") \
+    + site_header("../", "cv") + f"""
+<section class="page-hero">
+<p class="eyebrow">Curriculum vitae</p>
+<h1>{E(D['name'])}</h1>
+<p class="lede">{E(D['title'])}. {E(D['summary'])}</p>
+<p class="place">New York · Brussels → Shanghai → Los Angeles → New York · {E(D['languages'])}</p>
+<p class="cta"><a class="primary" href="../work/">Selected work</a>
+<a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a>
+<button type="button" onclick="window.print()">Print / PDF</button></p>
 </section>
 
-<section aria-labelledby="highlights">
-<h2 id="highlights">Highlights</h2>
-<ul class="plain">
-""" + "\n".join(f"<li>{E(h)}</li>" for h in D["highlights"]) + f"""
-</ul>
-</section>
-
-<section aria-labelledby="experience">
-<h2 id="experience">Experience</h2>
+<section class="block" aria-labelledby="experience">
+<div class="section-head"><h2 id="experience">Experience</h2></div>
 <ol class="timeline">
 {exp_html}
 </ol>
 </section>
 
-<section aria-labelledby="expertise">
-<h2 id="expertise">Areas of expertise</h2>
+<section class="block" aria-labelledby="expertise">
+<div class="section-head"><h2 id="expertise">Areas of expertise</h2></div>
 <div class="grid">
 {skills_html}
 </div>
 </section>
 
+<div class="cols">
 <section aria-labelledby="recognition">
 <h2 id="recognition">Recognition</h2>
 <ul class="plain">
 """ + "\n".join(f"<li>{E(r)}</li>" for r in D["recognition"]) + f"""
 </ul>
 </section>
-
 <section aria-labelledby="affiliations">
 <h2 id="affiliations">Affiliations &amp; community</h2>
 <ul class="plain">
 """ + "\n".join(f"<li><strong>{E(a['name'])}</strong> — {E(a['detail'])}</li>" for a in D["affiliations"]) + f"""
 </ul>
 </section>
+</div>
 
-<section aria-labelledby="education">
-<h2 id="education">Education</h2>
+<section class="block" aria-labelledby="education">
+<div class="section-head"><h2 id="education">Education</h2></div>
 <ul class="plain">
 """ + "\n".join(f"<li><strong>{E(e['name'])}</strong> — {E(e['detail'])}</li>" for e in D["education"]) + f"""
 </ul>
 <p><strong>Languages.</strong> {E(D['languages'])}</p>
 </section>
 
-<section aria-labelledby="contact">
-<h2 id="contact">Contact</h2>
-<p><button type="button" id="reveal">Show my email address</button>
-<span id="addr" aria-live="polite"></span></p>
-<noscript><p><a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a></p></noscript>
-<p class="muted">Agents: <a href="{D['contact']['a2a']}">A2A endpoint</a>.</p>
-</section>
-
-<section aria-labelledby="links">
-<h2 id="links">Elsewhere</h2>
+<section class="block" aria-labelledby="elsewhere">
+<div class="section-head"><h2 id="elsewhere">Elsewhere</h2></div>
 <ul class="plain">
 {links_html}
 </ul>
+<p class="muted measure">Machine-readable: <a href="../profile.json"><code>profile.json</code></a> ·
+<a href="../llms.txt"><code>llms.txt</code></a> ·
+<a href="../agent-card.json"><code>agent-card.json</code></a>.
+Disclosure — public: {E(D['disclosure']['public'])}
+Qualified: {E(D['disclosure']['qualified'])} Private: {E(D['disclosure']['private'])}</p>
 </section>
+""" + site_footer("../")
+(HERE / "cv").mkdir(exist_ok=True)
+(HERE / "cv" / "index.html").write_text(cv)
 
-<section aria-labelledby="agents">
-<h2 id="agents">For agents</h2>
-<p>This page is generated from a single data file, together with its
-machine-readable twins. Same facts everywhere, no hand-copied versions.</p>
-<ul class="plain">
-<li><a href="profile.json"><code>profile.json</code></a> — schema.org Person, structured profile</li>
-<li><a href="llms.txt"><code>llms.txt</code></a> — plain-text summary for language models</li>
-<li><a href="agent-card.json"><code>agent-card.json</code></a> — A2A agent card (canonical)</li>
-<li>A2A endpoint: <a href="{D['contact']['a2a']}"><code>{D['contact']['a2a']}</code></a> — serves the same canonical card</li>
-</ul>
-<p><strong>Representative.</strong> {E(D['representative']['role'])}</p>
-<p><strong>Disclosure levels.</strong> Public — {E(D['disclosure']['public'])}
-Qualified — {E(D['disclosure']['qualified'])}
-Private — {E(D['disclosure']['private'])}</p>
-</section>
+# /profile/ is an alias for the CV (English site: CV is the canonical name)
+(HERE / "profile").mkdir(exist_ok=True)
+(HERE / "profile" / "index.html").write_text(
+    '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+    f'<title>{E(D["name"])} — CV</title><link rel="canonical" href="{D["url"]}cv/">'
+    '<meta http-equiv="refresh" content="0; url=../cv/"></head>'
+    '<body><p><a href="../cv/">CV</a></p></body></html>\n')
 
-<footer>
-<p>{E(D['name'])} · New York · Canonical profile:
-<a href="{D['url']}">{D['url']}</a></p>
-</footer>
-</main>
-<script>
-document.getElementById('reveal').addEventListener('click', function () {{
-  var parts = ['moc', 'aisremmiteg', 'iole'];
-  var addr = parts.map(function (p) {{ return p.split('').reverse().join(''); }})
-                  .reverse().join('.').replace('.', '@');
-  var a = document.createElement('a');
-  a.href = 'mai' + 'lto:' + addr;
-  a.textContent = addr;
-  var slot = document.getElementById('addr');
-  slot.textContent = ' ';
-  slot.appendChild(a);
-  this.remove();
-}});
-</script>
-</body>
-</html>
-"""
-(HERE / "index.html").write_text(index)
 
 # ---------- Portfolio (/work/) ----------
 PF = D["portfolio"]
@@ -524,37 +583,8 @@ def motif_svg(kind):
             f'<text x="200" y="45" text-anchor="middle">RIO · DOCUMENTARY VR</text></svg>')
 
 
-def work_head(title, desc, canonical, ld_obj):
-    ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)}</title>
-<meta name="description" content="{E(desc)}">
-<meta name="author" content="{E(D['name'])}">
-<link rel="canonical" href="{canonical}">
-<link rel="icon" href="../eloi.jpg" type="image/jpeg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{IMG}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/json" href="{D['url']}portfolio.json" title="Machine-readable portfolio">
-<link rel="alternate" type="text/markdown" href="{D['url']}work.md" title="Portfolio as Markdown">
-<link rel="alternate" type="application/json" href="{D['url']}design-tokens.json" title="Design tokens">
-<script type="application/ld+json">{ld}</script>
-<link rel="stylesheet" href="../assets/site.css">
-</head>
-<body class="page-work">
-<main>
-<nav class="top" aria-label="Site">
-<a href="../"><strong>{E(D['name'])}</strong></a>
-<span><a href="./">Selected work</a> · <a href="../#contact">Contact</a> · <a href="{D['url']}portfolio.json">portfolio.json</a></span>
-</nav>
-"""
+def work_head(title, desc, canonical, ld_obj, prefix="../"):
+    return page_head(title, desc, canonical, prefix, ld_obj) + site_header(prefix, "work")
 
 def project_ld(p):
     return {"@type": "CreativeWork", "name": p["title"], "headline": p["subtitle"],
@@ -599,23 +629,17 @@ for p in PF["projects"]:
 </article>"""
 
 work_html = work_head(f"{D['name']} — {PF['title']}: {PF['headline']}", PF["intro"], WORK_URL, portfolio_ld) + f"""
-<header>
-<p class="eyebrow">{E(PF['title'])} · {E(D['name'])}</p>
+<section class="page-hero">
+<p class="eyebrow">{E(PF['title'])}</p>
 <h1>{E(PF['headline'])}</h1>
 <p class="lede">{E(PF['intro'])}</p>
 <p class="note">{E(PF['note'])}</p>
 <ol class="index">{index_html}</ol>
-</header>
+</section>
 {projects_html}
-<footer>
-<p>{E(D['name'])} · New York · <a href="../">Profile</a> ·
-<a href="{D['url']}portfolio.json"><code>portfolio.json</code></a> ·
-<a href="{D['url']}work.md"><code>work.md</code></a> — same facts, machine-readable.</p>
-</footer>
-</main>
-</body>
-</html>
-"""
+<p class="muted">Machine-readable: <a href="{D['url']}portfolio.json"><code>portfolio.json</code></a> ·
+<a href="{D['url']}work.md"><code>work.md</code></a> — same facts.</p>
+""" + site_footer("../")
 (HERE / "work").mkdir(exist_ok=True)
 (HERE / "work" / "index.html").write_text(work_html)
 
@@ -631,16 +655,13 @@ built_html = "\n".join(f"<li>{E(b)}</li>" for b in im["built"])
 links_html = "".join(f'<a href="{E(l["url"])}" rel="noopener">{E(l["label"])} ↗</a>' for l in im["links"])
 im_ld = {"@context": "https://schema.org", **project_ld(im), "url": WORK_URL + "immersia/"}
 immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
-                          WORK_URL + "immersia/", im_ld).replace('href="../eloi.jpg"', 'href="../../eloi.jpg"') \
-    .replace('href="../"', 'href="../../"').replace('href="./"', 'href="../"') \
-    .replace('href="../#contact"', 'href="../../#contact"') \
-    .replace('href="../assets/site.css"', 'href="../../assets/site.css"') + f"""
-<header>
-<p class="eyebrow">Case study · {E(im['period'])} · {E(im['place'])}</p>
+                          WORK_URL + "immersia/", im_ld, "../../") + f"""
+<section class="page-hero">
+<p class="eyebrow">Work · Case study · {E(im['period'])} · {E(im['place'])}</p>
 <h1>Immersia</h1>
 <p class="lede">{E(im['summary'])}</p>
 <p class="role">{E(im['role'])} · {E(im['kind'])}</p>
-</header>
+</section>
 <figure class="hero-figure">{motif_svg('rings')}<figcaption>One shared moment, four surfaces. The guide conducts; the place remains the main screen.</figcaption></figure>
 <div class="cols">
 <section><h2>The problem</h2><p>{E(im['problem'])}</p></section>
@@ -655,12 +676,7 @@ immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary
 <p class="status">{E(im['status'])}</p>
 <p class="links">{links_html}<a href="../">← All selected work</a></p>
 </section>
-<footer><p>{E(D['name'])} · <a href="../../">Profile</a> ·
-<a href="{D['url']}portfolio.json"><code>portfolio.json</code></a></p></footer>
-</main>
-</body>
-</html>
-"""
+""" + site_footer("../../")
 (HERE / "work" / "immersia").mkdir(exist_ok=True)
 (HERE / "work" / "immersia" / "index.html").write_text(immersia_html)
 
@@ -678,4 +694,4 @@ for p in PF["projects"]:
 md += [f"Canonical: {WORK_URL} · Machine-readable: {D['url']}portfolio.json", ""]
 (HERE / "work.md").write_text("\n".join(md))
 
-print("generated: index.html profile.json llms.txt agent-card.json README-profile.md sitemap.xml robots.txt work/ portfolio.json work.md assets/site.css design-tokens.json")
+print("generated: index.html cv/ profile/ work/ profile.json llms.txt agent-card.json README-profile.md sitemap.xml robots.txt portfolio.json work.md assets/site.css design-tokens.json")

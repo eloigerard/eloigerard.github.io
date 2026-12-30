@@ -21,6 +21,13 @@ CSS custom properties in the shared `assets/site.css` plus
 `design-tokens.json` for machines. Components use `var(--...)` only — no
 colour, font or size literals outside the token block, no per-page styles.
 
+Site structure (one chrome: same header/nav, hero, sections, contact band and
+footer on every page; nav defined once in the `site` section of `data.json`):
+`/` home (positioning, selected work, highlights, about), `/work/` portfolio,
+`/work/immersia/` case study, `/cv/` curriculum vitae (`/profile/` redirects
+there). Future sections (press, videos, notes) plug into the same nav and
+chrome; they are not published until they have real content.
+
 The A2A worker (eloi-a2a) serves this repo's `agent-card.json` directly;
 it holds no copy. Product cards live in their product repos.
 Private canon lives in `eloigerard/perso`; nothing is committed there

@@ -118,6 +118,11 @@
       }
     ]
   },
+  "x-pages": {
+    "home": "https://eloigerard.github.io/",
+    "work": "https://eloigerard.github.io/work/",
+    "cv": "https://eloigerard.github.io/cv/"
+  },
   "x-experience": [
     {
       "detail": "Live guided-tour platform for co-present group experiences, in development since 2024, field testing since 2025, experimental (0→1). A guide syncs slides, film clips and narration to every guest in real time; smart-glasses early access; an MCP server in production lets an authorized AI assistant list, read, search and edit tours. Android app on Google Play, Meta Horizon app, PWA; iOS in testing. City Layer Tours is the New York field brand inside Immersia.",
