@@ -35,5 +35,4 @@ The A2A worker (eloi-a2a, source in `a2a/`) serves this repo's
 `agent-card.json` directly; it holds no copy and takes no messages. The MCP worker (eloi-mcp, `mcp/worker.mjs` + `core.mjs`)
 serves the generated `mcp/canon.json` as tools + resources; its endpoint is
 declared in `data.json` (`mcp.endpoint`) and advertised by `generate.py`. Product cards live in their product repos.
-Private canon lives in `eloigerard/perso`; nothing is committed there
-without showing Eloi the content first.
+Only public information lives in this repo; nothing private is published here.
