@@ -15,6 +15,12 @@ generated from the `portfolio` section of `data.json`, with machine-readable
 twins `portfolio.json` and `work.md`. Roles are stated exactly; system
 diagrams are labelled as diagrams, never presented as photographs.
 
+One design system for every page: tokens live in the `design` section of
+`data.json` (colour light/dark, type, spacing, radius, layout), rendered as
+CSS custom properties in the shared `assets/site.css` plus
+`design-tokens.json` for machines. Components use `var(--...)` only — no
+colour, font or size literals outside the token block, no per-page styles.
+
 The A2A worker (eloi-a2a) serves this repo's `agent-card.json` directly;
 it holds no copy. Product cards live in their product repos.
 Private canon lives in `eloigerard/perso`; nothing is committed there

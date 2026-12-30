@@ -208,6 +208,95 @@
     "a2a": "https://eloi-a2a.citylayertours-site.workers.dev/",
     "linkedin": "https://www.linkedin.com/in/eloigerard"
   },
+  "design": {
+    "border": {
+      "focus": "3px",
+      "width": "1px"
+    },
+    "color": {
+      "dark": {
+        "accent": "#d9a45b",
+        "bg": "#141311",
+        "line": "#2e2b26",
+        "muted": "#a89f91",
+        "on-accent": "#141311",
+        "panel": "#201d18",
+        "surface": "#1d1b18",
+        "text": "#ece7dd"
+      },
+      "light": {
+        "accent": "#8a5a1e",
+        "bg": "#faf9f7",
+        "line": "#e3ded4",
+        "muted": "#5c564d",
+        "on-accent": "#ffffff",
+        "panel": "#f1ece2",
+        "surface": "#ffffff",
+        "text": "#1c1a17"
+      }
+    },
+    "font": {
+      "sans": "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
+      "serif": "Georgia, 'Times New Roman', serif"
+    },
+    "layout": {
+      "avatar": "160px",
+      "card-min": "230px",
+      "card-min-lg": "300px",
+      "gutter": "1.25rem",
+      "measure": "44rem",
+      "reading": "760px",
+      "when": "150px",
+      "wide": "1120px"
+    },
+    "leading": {
+      "body": "1.65",
+      "display": "1.12",
+      "heading": "1.2"
+    },
+    "name": "Eloi Gerard — site design system",
+    "radius": {
+      "card": "14px",
+      "panel": "18px",
+      "pill": "999px",
+      "round": "50%"
+    },
+    "space": {
+      "2xl": "2.5rem",
+      "3xl": "3.5rem",
+      "4xl": "4.5rem",
+      "lg": "1.25rem",
+      "md": ".85rem",
+      "sm": ".45rem",
+      "xl": "1.75rem",
+      "xs": ".3rem"
+    },
+    "text": {
+      "base": "17px",
+      "caption": ".82rem",
+      "display": "clamp(2.6rem, 7vw, 5.2rem)",
+      "eyebrow": ".78rem",
+      "h2": "1.35rem",
+      "h2-lg": "clamp(1.9rem, 4vw, 2.9rem)",
+      "h3": "1.05rem",
+      "index": "1.25rem",
+      "lede": "clamp(1.1rem, 2.2vw, 1.35rem)",
+      "small": ".92rem",
+      "subtitle": "1.15rem",
+      "title": "2.6rem"
+    },
+    "tracking": {
+      "meta": ".04em",
+      "normal": ".02em",
+      "tight": "-.02em",
+      "wide": ".16em"
+    },
+    "version": "1.0.0",
+    "weight": {
+      "bold": "700",
+      "semibold": "600"
+    }
+  },
   "portfolio": {
     "title": "Selected work",
     "headline": "Designing for shared attention.",

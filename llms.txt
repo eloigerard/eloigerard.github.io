@@ -14,6 +14,8 @@ Muse, Eloi Gerard's personal agent, helps with first contact on a deferred basis
 
 Portfolio: https://eloigerard.github.io/work/ · portfolio.json: https://eloigerard.github.io/portfolio.json · work.md: https://eloigerard.github.io/work.md
 
+Design system: one token set for every page (data.json "design"), rendered as https://eloigerard.github.io/assets/site.css; machine-readable tokens: https://eloigerard.github.io/design-tokens.json
+
 ## Highlights
 
 - Co-founded CrowsNest XR in Shanghai (2015–2021), called by Labbrand in 2016 the leading VR agency in China

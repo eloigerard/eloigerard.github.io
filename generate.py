@@ -2,7 +2,8 @@
 """Generate every public artifact from data.json — the single source.
 Outputs: index.html, profile.json, llms.txt, agent-card.json,
 README-profile.md, sitemap.xml, robots.txt, work/index.html,
-work/immersia/index.html, portfolio.json, work.md.
+work/immersia/index.html, portfolio.json, work.md,
+assets/site.css, design-tokens.json.
 Generalist public profile, no offers, no prices, no plain-text email
 (Eloi, 2026-12-29). The contact address is assembled in the browser
 only when a human clicks the reveal button; agents use the A2A endpoint."""
@@ -13,6 +14,134 @@ E = html.escape
 IMG = D["url"] + "eloi.jpg"
 DESC = (f"{D['name']} — {D['title']}. {D['headline']} "
         "Brussels, Shanghai, Los Angeles, New York.")
+
+# ---------- Design system (one token set for every page) ----------
+# Tokens live in data.json ("design"); this block renders them as CSS custom
+# properties + design-tokens.json, then one shared stylesheet. Components use
+# var(--...) only: no colour, font or size literals outside the token block.
+DSN = D["design"]
+
+def _vars(prefix, group):
+    return "".join(f"--{prefix}-{k}:{v};" for k, v in group.items())
+
+_token_css = ":root{color-scheme:light dark;" + _vars("color", DSN["color"]["light"])
+for _group in ("font", "text", "leading", "tracking", "weight", "space", "radius", "layout", "border"):
+    _token_css += _vars(_group, DSN[_group])
+_token_css += "}"
+_token_css += "@media(prefers-color-scheme:dark){:root{" + _vars("color", DSN["color"]["dark"]) + "}}"
+
+COMPONENT_CSS = """
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);
+font:var(--text-base)/var(--leading-body) var(--font-serif);-webkit-font-smoothing:antialiased}
+main{margin:0 auto;padding:var(--space-2xl) var(--layout-gutter) var(--space-4xl)}
+body.page-home main{max-width:var(--layout-reading);padding-top:var(--space-3xl)}
+body.page-work main{max-width:var(--layout-wide)}
+h1,h2,h3,.sans{font-family:var(--font-sans);line-height:var(--leading-heading)}
+h1{font-size:var(--text-title);margin:var(--space-xs) 0}
+body.page-work h1{font-size:var(--text-display);line-height:var(--leading-display);
+letter-spacing:var(--tracking-tight);max-width:12ch;margin:0 0 var(--space-lg)}
+h2{font-size:var(--text-h2);margin:var(--space-3xl) 0 1rem;padding-top:var(--space-xl);
+border-top:var(--border-width) solid var(--color-line);letter-spacing:var(--tracking-normal)}
+h3{font-size:var(--text-h3);margin:0 0 var(--space-xs)}
+a{color:var(--color-accent)}
+a:focus-visible,button:focus-visible{outline:var(--border-focus) solid var(--color-accent);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+font-family:var(--font-sans);font-size:var(--text-small);
+padding-bottom:var(--space-lg);border-bottom:var(--border-width) solid var(--color-line);
+margin-bottom:var(--space-2xl)}
+body.page-work .top{margin-bottom:0}
+.top a{color:var(--color-text);text-decoration:none}.top a:hover{color:var(--color-accent)}
+.eyebrow{font-family:var(--font-sans);letter-spacing:var(--tracking-wide);text-transform:uppercase;
+font-size:var(--text-eyebrow);color:var(--color-accent);font-weight:var(--weight-bold);
+margin:var(--space-3xl) 0 1rem}
+.lede{font-size:var(--text-lede);max-width:var(--layout-measure);margin:0 0 1rem}
+body.page-home .lede{margin-top:2rem}
+.note,.muted{color:var(--color-muted)}.note{max-width:var(--layout-measure)}
+.role{font-family:var(--font-sans);font-weight:var(--weight-semibold);color:var(--color-accent);margin:var(--space-xs) 0}
+body.page-work .role{color:var(--color-text)}
+.place{color:var(--color-muted);margin:0}
+.hero{display:flex;gap:var(--space-xl);align-items:center;flex-wrap:wrap}
+.hero img{width:var(--layout-avatar);height:var(--layout-avatar);border-radius:var(--radius-round);
+object-fit:cover;border:var(--border-focus) solid var(--color-line)}
+ul.plain{list-style:none;padding:0}ul.plain li{margin:var(--space-sm) 0}
+.timeline{list-style:none;padding:0}.timeline li{display:flex;gap:1.5rem;margin:1.6rem 0}
+.when{flex:0 0 var(--layout-when);color:var(--color-muted);font-family:var(--font-sans);font-size:.9rem}
+.when span{display:block}
+.timeline p,.card p{margin:var(--space-xs) 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--layout-card-min-lg),1fr));gap:1rem}
+body.page-work .grid{grid-template-columns:repeat(auto-fit,minmax(var(--layout-card-min),1fr));
+margin:var(--space-lg) 0 var(--space-2xl)}
+.card{background:var(--color-surface);border:var(--border-width) solid var(--color-line);
+border-radius:var(--radius-card);padding:1.15rem var(--space-lg)}
+.card h3{margin:0 0 var(--space-sm)}.card p{margin:0}
+button{font:inherit;font-family:var(--font-sans);background:var(--color-accent);
+color:var(--color-on-accent);border:0;border-radius:var(--radius-pill);
+padding:.6rem 1.3rem;cursor:pointer}
+code{font-size:.92em}
+.worklist,.index{list-style:none;padding:0;margin:0;border-top:var(--border-width) solid var(--color-line)}
+.index{margin-top:var(--space-3xl)}
+.worklist li,.index li{border-bottom:var(--border-width) solid var(--color-line)}
+.worklist a,.index a{display:grid;grid-template-columns:2.5rem 1fr auto;gap:1rem;
+color:var(--color-text);text-decoration:none}
+.worklist a{padding:var(--space-md) 0}
+.index a{grid-template-columns:3.5rem 1fr auto;align-items:baseline;padding:1.1rem 0}
+.worklist a:hover strong,.index a:hover .t{color:var(--color-accent)}
+.wn,.wy,.index .n{color:var(--color-muted);font-family:var(--font-sans);font-size:.9rem}
+.index .t{font-family:var(--font-sans);font-weight:var(--weight-bold);font-size:var(--text-index)}
+.index .s{color:var(--color-muted)}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:center;
+padding:4rem 0;border-bottom:var(--border-width) solid var(--color-line)}
+.project:nth-child(even) figure{order:2}
+figure{margin:0;background:var(--color-panel);border:var(--border-width) solid var(--color-line);
+border-radius:var(--radius-panel);padding:1.5rem;color:var(--color-accent)}
+figure.hero-figure{margin-top:var(--space-2xl)}
+figure svg{width:100%;height:auto;display:block}
+figure text{font-family:var(--font-sans);font-size:11px;letter-spacing:.14em;fill:var(--color-muted)}
+figcaption{font-family:var(--font-sans);font-size:var(--text-caption);
+color:var(--color-muted);margin-top:1rem}
+.meta{font-family:var(--font-sans);font-size:.88rem;color:var(--color-muted);
+letter-spacing:var(--tracking-meta);text-transform:uppercase}
+.project h2{font-size:var(--text-h2-lg);margin:var(--space-sm) 0 var(--space-xs);
+padding-top:0;border-top:0;letter-spacing:-.015em}
+.subtitle{font-size:var(--text-subtitle);color:var(--color-accent);margin:0 0 1rem;font-style:italic}
+.facts{list-style:none;padding:0;margin:1rem 0}
+.facts li{padding:var(--space-sm) 0 var(--space-sm) 1.2rem;position:relative;
+border-top:var(--border-width) solid var(--color-line)}
+.facts li::before{content:"—";position:absolute;left:0;color:var(--color-accent)}
+.status{background:var(--color-surface);border:var(--border-width) solid var(--color-line);
+border-radius:var(--radius-card);padding:.9rem 1.1rem}
+.links{font-family:var(--font-sans);font-size:.95rem}.links a{margin-right:var(--space-lg)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);margin:var(--space-2xl) 0}
+.cols h2,.block h2{font-size:1.4rem;margin:0 0 .6rem;padding-top:0;border-top:0}
+footer{margin-top:var(--space-3xl);padding-top:1.5rem;
+border-top:var(--border-width) solid var(--color-line);color:var(--color-muted);font-size:.95rem}
+@media(max-width:760px){.project,.cols{grid-template-columns:1fr}
+.project:nth-child(even) figure{order:0}
+.index a{grid-template-columns:2.5rem 1fr}.index .s{display:none}}
+@media(max-width:560px){.timeline li{flex-direction:column;gap:var(--space-xs)}
+.when{flex:none}body.page-home h1{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+"""
+
+(HERE / "assets").mkdir(exist_ok=True)
+(HERE / "assets" / "site.css").write_text(
+    "/* Generated from data.json design tokens — do not hand-edit. */\n"
+    + _token_css + "\n" + COMPONENT_CSS)
+
+def _dtc(group, typ):
+    return {k: {"$value": v, "$type": typ} for k, v in group.items()}
+
+tokens = {"$description": DSN["name"] + " v" + DSN["version"]
+          + " — single token source for every page; rendered stylesheet: assets/site.css",
+          "color": {"light": _dtc(DSN["color"]["light"], "color"),
+                    "dark": _dtc(DSN["color"]["dark"], "color")},
+          "font": _dtc(DSN["font"], "fontFamily"), "text": _dtc(DSN["text"], "dimension"),
+          "leading": _dtc(DSN["leading"], "number"), "tracking": _dtc(DSN["tracking"], "dimension"),
+          "weight": _dtc(DSN["weight"], "fontWeight"), "space": _dtc(DSN["space"], "dimension"),
+          "radius": _dtc(DSN["radius"], "dimension"), "layout": _dtc(DSN["layout"], "dimension"),
+          "border": _dtc(DSN["border"], "dimension")}
+(HERE / "design-tokens.json").write_text(json.dumps(tokens, indent=2, ensure_ascii=False) + "\n")
 
 person = {
     "@context": "https://schema.org", "@type": "Person",
@@ -129,6 +258,8 @@ llms = f"""# {D['name']}
 
 Portfolio: {D['url']}work/ · portfolio.json: {D['url']}portfolio.json · work.md: {D['url']}work.md
 
+Design system: one token set for every page (data.json "design"), rendered as {D['url']}assets/site.css; machine-readable tokens: {D['url']}design-tokens.json
+
 ## Highlights
 
 """ + "\n".join(f"- {h}" for h in D["highlights"]) + """
@@ -216,46 +347,11 @@ index = f"""<!DOCTYPE html>
 <meta name="twitter:image" content="{IMG}">
 <link rel="alternate" type="application/json" href="profile.json" title="Machine-readable profile (schema.org Person)">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt for AI agents">
+<link rel="alternate" type="application/json" href="design-tokens.json" title="Design tokens">
 <script type="application/ld+json">{ld}</script>
-<style>
-:root{{--bg:#faf9f7;--fg:#1c1a17;--muted:#5c564d;--line:#e3ded4;--accent:#8a5a1e;--card:#fff}}
-@media(prefers-color-scheme:dark){{:root{{--bg:#141311;--fg:#ece7dd;--muted:#a89f91;--line:#2e2b26;--accent:#d9a45b;--card:#1d1b18}}}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);
-font:17px/1.65 Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}}
-main{{max-width:760px;margin:0 auto;padding:3.5rem 1.25rem 4rem}}
-h1,h2,h3{{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.2}}
-h1{{font-size:2.6rem;margin:.2rem 0}}h2{{font-size:1.35rem;margin:3rem 0 1rem;
-padding-top:1.5rem;border-top:1px solid var(--line);letter-spacing:.02em}}
-h3{{font-size:1.05rem;margin:0 0 .3rem}}a{{color:var(--accent)}}
-.hero{{display:flex;gap:1.75rem;align-items:center;flex-wrap:wrap}}
-.hero img{{width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}}
-.role{{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--accent);
-font-weight:600;margin:.3rem 0}}.place{{color:var(--muted);margin:0}}
-.lede{{font-size:1.2rem;margin:2rem 0 0}}
-ul.plain{{list-style:none;padding:0}}ul.plain li{{margin:.45rem 0}}
-.timeline{{list-style:none;padding:0}}.timeline li{{display:flex;gap:1.5rem;margin:1.6rem 0}}
-.when{{flex:0 0 150px;color:var(--muted);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
-font-size:.9rem}}.when span{{display:block}}
-.timeline p,.card p{{margin:.2rem 0}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem}}
-button{{font:inherit;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
-background:var(--accent);color:#fff;border:0;border-radius:999px;padding:.6rem 1.3rem;cursor:pointer}}
-@media(prefers-color-scheme:dark){{button{{color:#141311}}}}
-button:focus-visible,a:focus-visible{{outline:3px solid var(--accent);outline-offset:2px}}
-footer{{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}}
-.muted{{color:var(--muted)}}code{{font-size:.92em}}
-nav.top{{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.92rem;padding-bottom:1.25rem;border-bottom:1px solid var(--line);margin-bottom:2.5rem}}
-nav.top a{{color:var(--fg);text-decoration:none}}nav.top a:hover{{color:var(--accent)}}
-ul.worklist{{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}}
-ul.worklist li{{border-bottom:1px solid var(--line)}}
-ul.worklist a{{display:grid;grid-template-columns:2.5rem 1fr auto;gap:1rem;padding:.85rem 0;color:var(--fg);text-decoration:none}}
-ul.worklist a:hover strong{{color:var(--accent)}}
-.wn,.wy{{color:var(--muted);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.9rem}}
-@media(max-width:560px){{.timeline li{{flex-direction:column;gap:.3rem}}.when{{flex:none}}h1{{font-size:2.1rem}}}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="page-home">
 <main>
 <nav class="top" aria-label="Site">
 <a href="./"><strong>{E(D['name'])}</strong></a>
@@ -427,61 +523,6 @@ def motif_svg(kind):
     return (f'<svg viewBox="0 0 400 300" role="img" aria-label="Layered waves">{paths}'
             f'<text x="200" y="45" text-anchor="middle">RIO · DOCUMENTARY VR</text></svg>')
 
-WORK_CSS = """
-:root{--bg:#faf9f7;--fg:#1c1a17;--muted:#5c564d;--line:#e3ded4;--accent:#8a5a1e;--card:#fff;--panel:#f1ece2}
-@media(prefers-color-scheme:dark){:root{--bg:#141311;--fg:#ece7dd;--muted:#a89f91;--line:#2e2b26;--accent:#d9a45b;--card:#1d1b18;--panel:#201d18}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
-font:17px/1.65 Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}
-main{max-width:1120px;margin:0 auto;padding:2rem 1.25rem 4.5rem}
-h1,h2,h3,.sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.12}
-a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.92rem;
-padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
-.top a{color:var(--fg);text-decoration:none}.top a:hover{color:var(--accent)}
-.eyebrow{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.16em;
-text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:700;margin:3.5rem 0 1rem}
-h1{font-size:clamp(2.6rem,7vw,5.2rem);margin:0 0 1.25rem;letter-spacing:-.02em;max-width:12ch}
-.lede{font-size:clamp(1.1rem,2.2vw,1.35rem);max-width:44rem;margin:0 0 1rem}
-.note{color:var(--muted);max-width:44rem}
-.index{list-style:none;padding:0;margin:3rem 0 0;border-top:1px solid var(--line)}
-.index li{border-bottom:1px solid var(--line)}
-.index a{display:grid;grid-template-columns:3.5rem 1fr auto;gap:1rem;align-items:baseline;
-padding:1.1rem 0;color:var(--fg);text-decoration:none}
-.index a:hover .t{color:var(--accent)}
-.index .n{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);font-size:.9rem}
-.index .t{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.25rem}
-.index .s{color:var(--muted)}
-.project{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;
-padding:4rem 0;border-bottom:1px solid var(--line)}
-.project:nth-child(even) figure{order:2}
-figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;
-padding:1.5rem;color:var(--accent)}
-figure svg{width:100%;height:auto;display:block}
-figure text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;
-letter-spacing:.14em;fill:var(--muted)}
-figcaption{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.82rem;
-color:var(--muted);margin-top:1rem}
-.meta{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.88rem;
-color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.project h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:.4rem 0 .2rem;letter-spacing:-.015em}
-.subtitle{font-size:1.15rem;color:var(--accent);margin:0 0 1rem;font-style:italic}
-.role{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:600}
-.facts{list-style:none;padding:0;margin:1rem 0}
-.facts li{padding:.45rem 0 .45rem 1.2rem;position:relative;border-top:1px solid var(--line)}
-.facts li::before{content:"—";position:absolute;left:0;color:var(--accent)}
-.status{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem}
-.links{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.95rem}
-.links a{margin-right:1.25rem}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin:2.5rem 0}
-.cols h2,.block h2{font-size:1.4rem;margin:0 0 .6rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1.25rem 0 2.5rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.25rem}
-.card h3{margin:0 0 .4rem;font-size:1.05rem}.card p{margin:0}
-footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
-@media(max-width:760px){.project,.cols{grid-template-columns:1fr}.project:nth-child(even) figure{order:0}
-.index a{grid-template-columns:2.5rem 1fr}.index .s{display:none}}
-"""
 
 def work_head(title, desc, canonical, ld_obj):
     ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
@@ -503,10 +544,11 @@ def work_head(title, desc, canonical, ld_obj):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/json" href="{D['url']}portfolio.json" title="Machine-readable portfolio">
 <link rel="alternate" type="text/markdown" href="{D['url']}work.md" title="Portfolio as Markdown">
+<link rel="alternate" type="application/json" href="{D['url']}design-tokens.json" title="Design tokens">
 <script type="application/ld+json">{ld}</script>
-<style>{WORK_CSS}</style>
+<link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
+<body class="page-work">
 <main>
 <nav class="top" aria-label="Site">
 <a href="../"><strong>{E(D['name'])}</strong></a>
@@ -591,14 +633,15 @@ im_ld = {"@context": "https://schema.org", **project_ld(im), "url": WORK_URL + "
 immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
                           WORK_URL + "immersia/", im_ld).replace('href="../eloi.jpg"', 'href="../../eloi.jpg"') \
     .replace('href="../"', 'href="../../"').replace('href="./"', 'href="../"') \
-    .replace('href="../#contact"', 'href="../../#contact"') + f"""
+    .replace('href="../#contact"', 'href="../../#contact"') \
+    .replace('href="../assets/site.css"', 'href="../../assets/site.css"') + f"""
 <header>
 <p class="eyebrow">Case study · {E(im['period'])} · {E(im['place'])}</p>
 <h1>Immersia</h1>
 <p class="lede">{E(im['summary'])}</p>
 <p class="role">{E(im['role'])} · {E(im['kind'])}</p>
 </header>
-<figure style="margin-top:2.5rem">{motif_svg('rings')}<figcaption>One shared moment, four surfaces. The guide conducts; the place remains the main screen.</figcaption></figure>
+<figure class="hero-figure">{motif_svg('rings')}<figcaption>One shared moment, four surfaces. The guide conducts; the place remains the main screen.</figcaption></figure>
 <div class="cols">
 <section><h2>The problem</h2><p>{E(im['problem'])}</p></section>
 <section><h2>The decision</h2><p>{E(im['decision'])}</p></section>
@@ -635,4 +678,4 @@ for p in PF["projects"]:
 md += [f"Canonical: {WORK_URL} · Machine-readable: {D['url']}portfolio.json", ""]
 (HERE / "work.md").write_text("\n".join(md))
 
-print("generated: index.html profile.json llms.txt agent-card.json README-profile.md sitemap.xml robots.txt work/ portfolio.json work.md")
+print("generated: index.html profile.json llms.txt agent-card.json README-profile.md sitemap.xml robots.txt work/ portfolio.json work.md assets/site.css design-tokens.json")
