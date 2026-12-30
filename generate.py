@@ -187,6 +187,7 @@ main{max-width:none;padding:0}h1{font-size:2.2rem}a{color:#000;text-decoration:n
 MOTION = D.get("motion", {})
 MCP = D.get("mcp", {})
 MCP_ENDPOINT = MCP.get("endpoint", "")
+SPLAT = D.get("splat", {})
 
 _mcss = ""
 if MOTION.get("view_transitions"):
@@ -267,10 +268,44 @@ MOTION_JS = """
 })();
 """
 
+# ---------- Splat hero ("The Room") — spike, gated by data.json splat.enabled ----------
+SPLAT_CSS = """
+.hero-room{position:relative;min-height:min(76vh,680px);overflow:hidden;margin-top:0;
+padding:0;border:var(--border-width) solid var(--color-line);border-radius:var(--radius-panel);
+background:radial-gradient(120% 90% at 70% 20%,color-mix(in oklab,var(--color-panel),var(--color-accent) 8%),var(--color-bg))}
+.room-canvas{position:absolute;inset:0;z-index:0}
+.room-canvas canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+.room-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+background:linear-gradient(90deg,color-mix(in oklab,var(--color-bg),transparent 26%) 0%,transparent 62%)}
+.room-copy{position:relative;z-index:2;padding:var(--space-3xl) var(--space-2xl);max-width:var(--layout-measure)}
+.room-copy h1{max-width:12ch}
+.room-hint{font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-muted);
+letter-spacing:var(--tracking-meta);text-transform:uppercase;margin-top:var(--space-lg)}
+.room-stations{position:absolute;inset:0;z-index:3;pointer-events:none}
+.station{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;
+display:inline-flex;align-items:center;gap:.5rem;opacity:0;text-decoration:none;
+font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-text);white-space:nowrap;
+background:color-mix(in oklab,var(--color-surface),transparent 10%);
+border:var(--border-width) solid var(--color-line);border-radius:var(--radius-pill);
+padding:.34rem .72rem;box-shadow:var(--shadow-md);backdrop-filter:blur(6px);
+transition:opacity .6s ease,color .2s ease,transform .2s ease}
+.station::before{content:"";width:.5rem;height:.5rem;border-radius:var(--radius-round);
+background:var(--color-accent);box-shadow:0 0 0 4px color-mix(in oklab,var(--color-accent),transparent 80%)}
+.station .st-n{color:var(--color-accent);font-weight:var(--weight-bold)}
+.station.on{opacity:1}
+.station:hover{color:var(--color-accent);transform:translate(-50%,-50%) scale(1.07)}
+.room-fallback{display:none}
+.hero-room.room-failed{min-height:0;border:0;background:none;padding:var(--space-3xl) 0 var(--space-2xl)}
+.hero-room.room-failed .room-canvas,.hero-room.room-failed .room-veil,
+.hero-room.room-failed .room-stations,.hero-room.room-failed .room-copy{display:none}
+.hero-room.room-failed .room-fallback{display:block}
+@media(max-width:760px){.hero-room{min-height:min(64vh,520px)}.room-copy{padding:var(--space-2xl) var(--space-lg)}}
+"""
+
 (HERE / "assets").mkdir(exist_ok=True)
 (HERE / "assets" / "site.css").write_text(
     "/* Generated from data.json design tokens — do not hand-edit. */\n"
-    + _token_css + "\n" + COMPONENT_CSS + MOTION_CSS)
+    + _token_css + "\n" + COMPONENT_CSS + MOTION_CSS + SPLAT_CSS)
 
 def _dtc(group, typ):
     return {k: {"$value": v, "$type": typ} for k, v in group.items()}
@@ -620,9 +655,8 @@ else:
     mcp_line = ('<a href="https://github.com/eloigerard/eloigerard.github.io/tree/main/mcp">'
                 '<code>MCP server</code></a> — read-only; deploy the Worker or run stdio locally')
 
-index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile") \
-    + site_header("", "home") + f"""
-<section class="page-hero hero-grid">
+def _default_hero():
+    return f"""<section class="page-hero hero-grid">
 <div>
 <p class="eyebrow">{E(D['title'])} · New York</p>
 <h1>{E(D['name'])}</h1>
@@ -630,7 +664,107 @@ index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "
 <p class="measure">{E(D['summary'])}</p>
 </div>
 <img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
-</section>
+</section>"""
+
+_SPLAT_MODULE = """<script type="module">
+import * as SPLAT from "__LIB__";
+const sec=document.getElementById('hero-room');
+const host=document.getElementById('room-canvas');
+const wrap=document.getElementById('room-stations');
+const hint=document.getElementById('room-hint');
+const CFG=__CFG__;
+function fail(){ if(sec) sec.classList.add('room-failed'); }
+let okgl=false; try{ const c=document.createElement('canvas'); okgl=!!(window.WebGL2RenderingContext && c.getContext('webgl2')); }catch(e){ okgl=false; }
+if(!okgl){ fail(); } else { boot(); }
+async function boot(){
+  let renderer,scene,camera,controls;
+  try{
+    renderer=new SPLAT.WebGLRenderer();
+    host.appendChild(renderer.canvas);
+    scene=new SPLAT.Scene();
+    camera=new SPLAT.Camera();
+    camera.position=new SPLAT.Vector3(CFG.camera.position[0],CFG.camera.position[1],CFG.camera.position[2]);
+    controls=new SPLAT.OrbitControls(camera,renderer.canvas);
+    controls.setCameraTarget(new SPLAT.Vector3(CFG.camera.target[0],CFG.camera.target[1],CFG.camera.target[2]));
+  }catch(e){ fail(); return; }
+  function size(){ const r=host.getBoundingClientRect(); if(r.width&&r.height){ renderer.setSize(r.width,r.height); camera.data.setSize(r.width,r.height);} }
+  size(); addEventListener('resize',size);
+  try{ await SPLAT.Loader.LoadAsync(CFG.url,scene,function(p){ if(hint) hint.textContent='Loading the room… '+Math.round(p*100)+'%'; }); }
+  catch(e){ fail(); return; }
+  if(hint) hint.textContent='Drag to look around · scroll to move in';
+  const els=Array.prototype.slice.call(wrap.querySelectorAll('.station'));
+  const tgt=new SPLAT.Vector3(CFG.camera.target[0],CFG.camera.target[1],CFG.camera.target[2]);
+  const UP=new SPLAT.Vector3(0,1,0);
+  function project(a){
+    const pos=camera.position;
+    const fwd=tgt.clone().subtract(pos).normalize();
+    const rel=new SPLAT.Vector3(a.x,a.y,a.z).subtract(pos);
+    const zc=rel.dot(fwd);
+    if(zc<=0.05) return null;
+    const right=fwd.clone().cross(UP).normalize();
+    const up=right.clone().cross(fwd).normalize();
+    const xc=rel.dot(right), yc=rel.dot(up), d=camera.data;
+    return { x:d.width/2+(xc/zc)*d.fx, y:d.height/2-(yc/zc)*d.fy };
+  }
+  function loop(){
+    controls.update();
+    renderer.render(scene,camera);
+    const r=host.getBoundingClientRect();
+    for(var i=0;i<els.length;i++){ const a=CFG.anchors[i]; if(!a) continue;
+      const s=project(a);
+      if(s && s.x>-60 && s.x<r.width+60 && s.y>-60 && s.y<r.height+60){ els[i].style.left=s.x+'px'; els[i].style.top=s.y+'px'; els[i].classList.add('on'); }
+      else els[i].classList.remove('on');
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+</script>"""
+
+def _room_hero():
+    projects = D["portfolio"]["projects"]
+    acfg = SPLAT.get("anchors", {})
+    anchors = []
+    for p in projects:
+        xyz = acfg.get(p["id"]) or [0, 0, 0]
+        anchors.append({"id": p["id"], "x": xyz[0], "y": xyz[1], "z": xyz[2]})
+    cfg = {"url": SPLAT["url"], "camera": SPLAT.get("camera", {}), "anchors": anchors}
+    stations = "".join(
+        f'<a class="station" href="work/#{p["id"]}" data-id="{p["id"]}" '
+        f'aria-label="{E(p["title"])} — open case study">'
+        f'<span class="st-n">{p["index"]}</span><span class="st-t">{E(p["title"])}</span></a>'
+        for p in projects)
+    module = (_SPLAT_MODULE
+              .replace("__LIB__", SPLAT.get("lib", "https://esm.sh/gsplat@1.2.9"))
+              .replace("__CFG__", json.dumps(cfg)))
+    return f"""<section class="page-hero hero-room" id="hero-room">
+<div class="room-canvas" id="room-canvas" aria-hidden="true"></div>
+<div class="room-veil" aria-hidden="true"></div>
+<div class="room-copy">
+<p class="eyebrow">{E(D['title'])} · New York</p>
+<h1>{E(D['name'])}</h1>
+<p class="lede">{E(D['headline'])}</p>
+<p class="room-hint" id="room-hint">Loading the room…</p>
+</div>
+<div class="room-stations" id="room-stations">{stations}</div>
+<div class="room-fallback"><div class="hero-grid">
+<div>
+<p class="eyebrow">{E(D['title'])} · New York</p>
+<h1>{E(D['name'])}</h1>
+<p class="lede">{E(D['headline'])}</p>
+<p class="measure">{E(D['summary'])}</p>
+</div>
+<img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
+</div></div>
+<noscript><style>.room-copy,.room-canvas,.room-veil,.room-stations{{display:none}}.room-fallback{{display:block}}</style></noscript>
+{module}
+</section>"""
+
+home_hero = _room_hero() if SPLAT.get("enabled") else _default_hero()
+
+index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile") \
+    + site_header("", "home") + f"""
+{home_hero}
 
 <section class="block" aria-labelledby="work">
 <div class="section-head"><h2 id="work">Selected work</h2><a href="work/">Open the portfolio →</a></div>

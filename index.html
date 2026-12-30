@@ -36,7 +36,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) --><main>
 <header class="top"><a class="brand" href="./">Eloi Gerard</a><nav aria-label="Site"><a href="work/">Work</a><a href="cv/">CV</a><a href="#contact">Contact</a><button type="button" class="ambient" id="ambient" aria-pressed="false" title="Toggle ambient spatial sound">Ambient</button></nav></header>
-<section class="page-hero hero-grid">
+<section class="page-hero hero-room" id="hero-room">
+<div class="room-canvas" id="room-canvas" aria-hidden="true"></div>
+<div class="room-veil" aria-hidden="true"></div>
+<div class="room-copy">
+<p class="eyebrow">Creator/designer — XR, smart glasses and co-present group experiences · New York</p>
+<h1>Eloi Gerard</h1>
+<p class="lede">Experiences for people who are physically together, augmented by place-anchored media, live voice and personal AI agents.</p>
+<p class="room-hint" id="room-hint">Loading the room…</p>
+</div>
+<div class="room-stations" id="room-stations"><a class="station" href="work/#immersia" data-id="immersia" aria-label="Immersia — open case study"><span class="st-n">01</span><span class="st-t">Immersia</span></a><a class="station" href="work/#anna" data-id="anna" aria-label="Anna — open case study"><span class="st-n">02</span><span class="st-t">Anna</span></a><a class="station" href="work/#bhutan" data-id="bhutan" aria-label="Bhutan: A Kingdom of Happiness — open case study"><span class="st-n">03</span><span class="st-t">Bhutan: A Kingdom of Happiness</span></a><a class="station" href="work/#drift-king" data-id="drift-king" aria-label="The Drift King: A Legend Is Born — open case study"><span class="st-n">04</span><span class="st-t">The Drift King: A Legend Is Born</span></a><a class="station" href="work/#under-the-skin" data-id="under-the-skin" aria-label="Under the Skin — open case study"><span class="st-n">05</span><span class="st-t">Under the Skin</span></a></div>
+<div class="room-fallback"><div class="hero-grid">
 <div>
 <p class="eyebrow">Creator/designer — XR, smart glasses and co-present group experiences · New York</p>
 <h1>Eloi Gerard</h1>
@@ -44,6 +54,62 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="measure">Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.</p>
 </div>
 <img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
+</div></div>
+<noscript><style>.room-copy,.room-canvas,.room-veil,.room-stations{display:none}.room-fallback{display:block}</style></noscript>
+<script type="module">
+import * as SPLAT from "https://esm.sh/gsplat@1.2.9";
+const sec=document.getElementById('hero-room');
+const host=document.getElementById('room-canvas');
+const wrap=document.getElementById('room-stations');
+const hint=document.getElementById('room-hint');
+const CFG={"url": "https://huggingface.co/cakewalk/splat-data/resolve/main/plush.splat", "camera": {"position": [0, 0.35, 2.1], "target": [0, 0, 0], "radius": 2.1}, "anchors": [{"id": "immersia", "x": 0, "y": 0.95, "z": 0.1}, {"id": "anna", "x": 1.05, "y": 0.15, "z": 0.35}, {"id": "bhutan", "x": -1.05, "y": 0.1, "z": 0.45}, {"id": "drift-king", "x": 0.65, "y": -0.7, "z": 0.75}, {"id": "under-the-skin", "x": -0.6, "y": -0.55, "z": 0.7}]};
+function fail(){ if(sec) sec.classList.add('room-failed'); }
+let okgl=false; try{ const c=document.createElement('canvas'); okgl=!!(window.WebGL2RenderingContext && c.getContext('webgl2')); }catch(e){ okgl=false; }
+if(!okgl){ fail(); } else { boot(); }
+async function boot(){
+  let renderer,scene,camera,controls;
+  try{
+    renderer=new SPLAT.WebGLRenderer();
+    host.appendChild(renderer.canvas);
+    scene=new SPLAT.Scene();
+    camera=new SPLAT.Camera();
+    camera.position=new SPLAT.Vector3(CFG.camera.position[0],CFG.camera.position[1],CFG.camera.position[2]);
+    controls=new SPLAT.OrbitControls(camera,renderer.canvas);
+    controls.setCameraTarget(new SPLAT.Vector3(CFG.camera.target[0],CFG.camera.target[1],CFG.camera.target[2]));
+  }catch(e){ fail(); return; }
+  function size(){ const r=host.getBoundingClientRect(); if(r.width&&r.height){ renderer.setSize(r.width,r.height); camera.data.setSize(r.width,r.height);} }
+  size(); addEventListener('resize',size);
+  try{ await SPLAT.Loader.LoadAsync(CFG.url,scene,function(p){ if(hint) hint.textContent='Loading the room… '+Math.round(p*100)+'%'; }); }
+  catch(e){ fail(); return; }
+  if(hint) hint.textContent='Drag to look around · scroll to move in';
+  const els=Array.prototype.slice.call(wrap.querySelectorAll('.station'));
+  const tgt=new SPLAT.Vector3(CFG.camera.target[0],CFG.camera.target[1],CFG.camera.target[2]);
+  const UP=new SPLAT.Vector3(0,1,0);
+  function project(a){
+    const pos=camera.position;
+    const fwd=tgt.clone().subtract(pos).normalize();
+    const rel=new SPLAT.Vector3(a.x,a.y,a.z).subtract(pos);
+    const zc=rel.dot(fwd);
+    if(zc<=0.05) return null;
+    const right=fwd.clone().cross(UP).normalize();
+    const up=right.clone().cross(fwd).normalize();
+    const xc=rel.dot(right), yc=rel.dot(up), d=camera.data;
+    return { x:d.width/2+(xc/zc)*d.fx, y:d.height/2-(yc/zc)*d.fy };
+  }
+  function loop(){
+    controls.update();
+    renderer.render(scene,camera);
+    const r=host.getBoundingClientRect();
+    for(var i=0;i<els.length;i++){ const a=CFG.anchors[i]; if(!a) continue;
+      const s=project(a);
+      if(s && s.x>-60 && s.x<r.width+60 && s.y>-60 && s.y<r.height+60){ els[i].style.left=s.x+'px'; els[i].style.top=s.y+'px'; els[i].classList.add('on'); }
+      else els[i].classList.remove('on');
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+</script>
 </section>
 
 <section class="block" aria-labelledby="work">
