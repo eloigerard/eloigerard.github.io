@@ -2,6 +2,11 @@
   "analytics": {
     "gtm_id": "GTM-KVK3MP8W"
   },
+  "motion": {
+    "view_transitions": true,
+    "scroll_reveal": true,
+    "spatial_audio": true
+  },
   "affiliations": [
     {
       "detail": "Voting member, Interactive Media peer group",

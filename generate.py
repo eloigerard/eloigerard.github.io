@@ -151,10 +151,87 @@ main{max-width:none;padding:0}h1{font-size:2.2rem}a{color:#000;text-decoration:n
 """
 
 
+# ---------- Motion layer (design-system driven, feature-detected, off by flag) ----------
+# Every effect is gated by data.json "motion" AND by native feature detection
+# (@supports / prefers-reduced-motion), so unsupported or reduced-motion browsers
+# simply load the plain, fully-visible page. No library, no autoplay of audio.
+MOTION = D.get("motion", {})
+
+_mcss = ""
+if MOTION.get("view_transitions"):
+    _mcss += """
+/* Cross-document View Transitions (Chromium/Safari 18.2+; ignored elsewhere) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:ease}
+.top .brand{view-transition-name:brand}
+.page-hero{view-transition-name:hero}
+"""
+if MOTION.get("scroll_reveal"):
+    _mcss += """
+/* Native scroll-driven reveal; only when supported and motion is welcome */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+section.block,.project,.card,.index li{animation:reveal linear both;
+animation-timeline:view();animation-range:entry 0% cover 20%}
+@keyframes reveal{from{opacity:0;transform:translateY(1.4rem)}to{opacity:1;transform:none}}
+}}
+"""
+if MOTION.get("spatial_audio"):
+    _mcss += """
+.ambient{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-sans);
+font-size:var(--text-caption);color:var(--color-muted);background:transparent;
+border:var(--border-width) solid var(--color-line);border-radius:var(--radius-pill);
+padding:.3rem .7rem;cursor:pointer}
+.ambient::before{content:"";width:.55rem;height:.55rem;border-radius:var(--radius-round);
+background:var(--color-line)}
+.ambient:hover{color:var(--color-accent)}
+.ambient[aria-pressed="true"]{color:var(--color-accent);border-color:var(--color-accent)}
+.ambient[aria-pressed="true"]::before{background:var(--color-accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.ambient[aria-pressed="true"]::before{animation:none}}
+"""
+MOTION_CSS = _mcss
+
+MOTION_JS = """
+(function(){
+  var btn=document.getElementById('ambient'); if(!btn) return;
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  var ctx,master,on=false,nodes=[];
+  function build(){
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0.0001; master.connect(ctx.destination);
+    var freqs=[110,164.81,220,277.18,329.63];
+    freqs.forEach(function(f,i){
+      var o=ctx.createOscillator(); o.type=(i%2?'sine':'triangle'); o.frequency.value=f;
+      var lfo=ctx.createOscillator(); lfo.frequency.value=0.05+i*0.017;
+      var lfoG=ctx.createGain(); lfoG.gain.value=0.04; lfo.connect(lfoG);
+      var g=ctx.createGain(); g.gain.value=0.09; lfoG.connect(g.gain);
+      var p=ctx.createPanner(); p.panningModel='HRTF'; p.distanceModel='inverse'; p.refDistance=1.5;
+      var a=i/freqs.length*Math.PI*2; p.positionX.value=Math.cos(a)*2; p.positionZ.value=Math.sin(a)*2;
+      o.connect(g); g.connect(p); p.connect(master); o.start(); lfo.start();
+      nodes.push({p:p,a:a});
+    });
+  }
+  function travel(){
+    if(!on) return;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var t=max>0?(window.scrollY/max):0;
+    nodes.forEach(function(n){ var a=n.a+t*Math.PI*2; n.p.positionX.value=Math.cos(a)*2; n.p.positionZ.value=Math.sin(a)*2; });
+  }
+  window.addEventListener('scroll',travel,{passive:true});
+  btn.addEventListener('click',function(){
+    if(!ctx) build();
+    if(ctx.state==='suspended') ctx.resume();
+    on=!on; btn.setAttribute('aria-pressed',String(on)); travel();
+    var g=master.gain,t=ctx.currentTime; g.cancelScheduledValues(t);
+    g.setValueAtTime(Math.max(g.value,0.0001),t); g.linearRampToValueAtTime(on?0.16:0.0001,t+(on?1.4:0.8));
+  });
+  document.addEventListener('visibilitychange',function(){ if(ctx){ if(document.hidden) ctx.suspend(); else if(on) ctx.resume(); }});
+})();
+"""
+
 (HERE / "assets").mkdir(exist_ok=True)
 (HERE / "assets" / "site.css").write_text(
     "/* Generated from data.json design tokens — do not hand-edit. */\n"
-    + _token_css + "\n" + COMPONENT_CSS)
+    + _token_css + "\n" + COMPONENT_CSS + MOTION_CSS)
 
 def _dtc(group, typ):
     return {k: {"$value": v, "$type": typ} for k, v in group.items()}
@@ -178,8 +255,11 @@ def site_header(prefix, current):
         href = item["href"] if item["href"].startswith("#") else prefix + item["href"]
         cur = ' aria-current="page"' if item["label"].lower() == current else ""
         links.append(f'<a href="{href}"{cur}>{E(item["label"])}</a>')
+    ambient = ('<button type="button" class="ambient" id="ambient" aria-pressed="false" '
+               'title="Toggle ambient spatial sound">Ambient</button>'
+               if MOTION.get("spatial_audio") else "")
     return (f'<header class="top"><a class="brand" href="{prefix or "./"}">{E(D["name"])}</a>'
-            f'<nav aria-label="Site">{"".join(links)}</nav></header>')
+            f'<nav aria-label="Site">{"".join(links)}{ambient}</nav></header>')
 
 def site_footer(prefix):
     return f"""<section class="contact-band" id="contact" aria-labelledby="contact-title">
@@ -214,7 +294,7 @@ document.getElementById('reveal').addEventListener('click', function () {{
   slot.textContent = ' ';
   slot.appendChild(a);
   this.remove();
-}});
+}});{MOTION_JS}
 </script>
 </body>
 </html>
