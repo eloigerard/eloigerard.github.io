@@ -63,12 +63,6 @@ font-size:var(--text-eyebrow);color:var(--color-accent);font-weight:var(--weight
 .hero-grid{display:grid;grid-template-columns:1fr auto;gap:var(--space-2xl);align-items:center}
 .hero-grid img{width:var(--layout-avatar);height:var(--layout-avatar);border-radius:var(--radius-round);
 object-fit:cover;border:var(--border-focus) solid var(--color-line)}
-.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:var(--space-xl);
-font-family:var(--font-sans);font-size:var(--text-small)}
-.cta a,.cta button{border:var(--border-width) solid var(--color-accent);border-radius:var(--radius-pill);
-padding:.6rem 1.3rem;text-decoration:none}
-.cta a.primary{background:var(--color-accent);color:var(--color-on-accent);font-weight:var(--weight-bold)}
-.cta button{background:transparent;color:var(--color-accent);cursor:pointer;font:inherit}
 section.block{margin-top:var(--space-4xl)}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
 border-top:var(--border-width) solid var(--color-line);padding-top:var(--space-xl);margin-bottom:1rem}
@@ -131,7 +125,7 @@ footer a{color:var(--color-muted)}footer a:hover{color:var(--color-accent)}
 .index a{grid-template-columns:2.5rem 1fr}.index .s{display:none}}
 @media(max-width:560px){.timeline li{flex-direction:column;gap:var(--space-xs)}.when{flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{.top,.cta,.contact-band,footer{display:none}body{background:#fff;color:#000}
+@media print{.top,.contact-band,footer{display:none}body{background:#fff;color:#000}
 main{max-width:none;padding:0}h1{font-size:2.2rem}a{color:#000;text-decoration:none}}
 """
 
@@ -432,7 +426,6 @@ index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "
 <h1>{E(D['name'])}</h1>
 <p class="lede">{E(D['headline'])}</p>
 <p class="measure">{E(D['summary'])}</p>
-<p class="cta"><a class="primary" href="work/">Selected work</a><a href="cv/">CV</a></p>
 </div>
 <img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
 </section>
@@ -469,9 +462,6 @@ cv = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", person, "pr
 <h1>{E(D['name'])}</h1>
 <p class="lede">{E(D['title'])}. {E(D['summary'])}</p>
 <p class="place">New York · Brussels → Shanghai → Los Angeles → New York · {E(D['languages'])}</p>
-<p class="cta"><a class="primary" href="../work/">Selected work</a>
-<a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a>
-<button type="button" onclick="window.print()">Print / PDF</button></p>
 </section>
 
 <section class="block" aria-labelledby="experience">
