@@ -10,6 +10,11 @@ Generalist public profile: identity, career, skills, recognition, contact,
 Muse as representative with limits, disclosure levels. No commercial offers
 are published here; offers are decided with Eloi, not by agents.
 
+Selected work lives at `/work/` (Immersia case study at `/work/immersia/`),
+generated from the `portfolio` section of `data.json`, with machine-readable
+twins `portfolio.json` and `work.md`. Roles are stated exactly; system
+diagrams are labelled as diagrams, never presented as photographs.
+
 The A2A worker (eloi-a2a) serves this repo's `agent-card.json` directly;
 it holds no copy. Product cards live in their product repos.
 Private canon lives in `eloigerard/perso`; nothing is committed there

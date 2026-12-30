@@ -1,0 +1,128 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Eloi Gerard — Selected work",
+  "description": "Five projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear — and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.",
+  "url": "https://eloigerard.github.io/work/",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "CreativeWork",
+        "name": "Immersia",
+        "headline": "A live presence system for guided groups",
+        "description": "A guide leads people who are physically together. Slides, film clips, narration, live captions and AI translation arrive on every guest's phone — and in smart-glasses early access — at the exact moment and place they belong.",
+        "creator": {
+          "@type": "Person",
+          "name": "Eloi Gerard",
+          "url": "https://eloigerard.github.io/"
+        },
+        "contributor": "Founder and creator/designer",
+        "dateCreated": "2024–present",
+        "locationCreated": "New York",
+        "genre": "Product system · smart glasses · AI agents",
+        "url": "https://eloigerard.github.io/work/#immersia",
+        "sameAs": [
+          "https://getimmersia.com/",
+          "https://www.citylayertours.com/"
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "CreativeWork",
+        "name": "Anna",
+        "headline": "The virtual concierge",
+        "description": "After check-in, a hotel guest scans a QR code and Anna appears on their phone — a multilingual AR concierge answering questions about services, upgrades and the neighbourhood.",
+        "creator": {
+          "@type": "Person",
+          "name": "Eloi Gerard",
+          "url": "https://eloigerard.github.io/"
+        },
+        "contributor": "Co-founder / product lead",
+        "dateCreated": "2020",
+        "locationCreated": "Shanghai",
+        "genre": "Virtual agent · WebXR · hospitality",
+        "url": "https://eloigerard.github.io/work/#anna",
+        "sameAs": [
+          "https://getimmersia.com/case-studies/anna-virtual-concierge",
+          "https://skarredghost.com/2020/12/22/crowsnests-anna-ar-hospitality-hotels/"
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "CreativeWork",
+        "name": "Bhutan: A Kingdom of Happiness",
+        "headline": "A country you cannot visit, in 360°",
+        "description": "A travel documentary shot entirely in 360° in Bhutan — a country that strictly limits access and filming — for Thomas Cook. Directed by Robert Ellis.",
+        "creator": {
+          "@type": "Person",
+          "name": "Eloi Gerard",
+          "url": "https://eloigerard.github.io/"
+        },
+        "contributor": "Executive producer",
+        "dateCreated": "2016",
+        "locationCreated": "Bhutan",
+        "genre": "360° documentary · Thomas Cook",
+        "url": "https://eloigerard.github.io/work/#bhutan",
+        "sameAs": [
+          "https://youtu.be/2Oy3NXFyMig"
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "CreativeWork",
+        "name": "The Drift King: A Legend Is Born",
+        "headline": "A brand film people actually watched",
+        "description": "Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa and directed by Robert Ellis. The second phase of a campaign that began in 360° in 2017.",
+        "creator": {
+          "@type": "Person",
+          "name": "Eloi Gerard",
+          "url": "https://eloigerard.github.io/"
+        },
+        "contributor": "Executive producer",
+        "dateCreated": "2018",
+        "locationCreated": "Karuizawa, Japan",
+        "genre": "Brand film · Logitech G",
+        "url": "https://eloigerard.github.io/work/#drift-king",
+        "sameAs": [
+          "https://www.youtube.com/watch?v=WLWKnOoIRys",
+          "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "CreativeWork",
+        "name": "Under the Skin",
+        "headline": "Documentary VR, Rio de Janeiro",
+        "description": "A VR documentary directed by João Inada, shot in Rio de Janeiro. World premiere at IDFA DocLab; selected for SXSW Virtual Cinema.",
+        "creator": {
+          "@type": "Person",
+          "name": "Eloi Gerard",
+          "url": "https://eloigerard.github.io/"
+        },
+        "contributor": "Executive producer & creative consultant",
+        "dateCreated": "2020–2021",
+        "locationCreated": "Rio de Janeiro",
+        "genre": "Documentary VR",
+        "url": "https://eloigerard.github.io/work/#under-the-skin",
+        "sameAs": [
+          "https://www.idfa.nl/en/film/6f6cf0e9-5953-4ad5-a230-15c1853ec712/under-the-skin",
+          "https://docubase.mit.edu/project/under-the-skin/"
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate every public artifact from data.json — the single source.
 Outputs: index.html, profile.json, llms.txt, agent-card.json,
-README-profile.md, sitemap.xml, robots.txt.
+README-profile.md, sitemap.xml, robots.txt, work/index.html,
+work/immersia/index.html, portfolio.json, work.md.
 Generalist public profile, no offers, no prices, no plain-text email
 (Eloi, 2026-12-29). The contact address is assembled in the browser
 only when a human clicks the reveal button; agents use the A2A endpoint."""
@@ -27,6 +28,12 @@ person = {
     "alumniOf": [{"@type": "EducationalOrganization", "name": e["name"],
                   "description": e["detail"]} for e in D["education"]],
     "award": D["recognition"],
+    "x-portfolio": {"url": D["url"] + "work/", "json": D["url"] + "portfolio.json",
+                    "markdown": D["url"] + "work.md",
+                    "projects": [{"title": p["title"], "subtitle": p["subtitle"],
+                                  "period": p["period"], "role": p["role"],
+                                  "url": D["url"] + "work/#" + p["id"]}
+                                 for p in D["portfolio"]["projects"]]},
     "x-experience": D["experience"], "x-highlights": D["highlights"],
     "x-representative": D["representative"], "x-disclosure": D["disclosure"],
     "x-contact": D["contact"],
@@ -50,6 +57,7 @@ card = {
 }
 (HERE / "agent-card.json").write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n")
 
+work_md = "\n".join(f"- [{p['title']}]({D['url']}work/#{p['id']}) — {p['subtitle']} ({p['period']}, {p['role']})" for p in D["portfolio"]["projects"])
 exp_md = "\n\n".join(f"### {e['role']} — {e['place']} ({e['period']})\n\n{e['detail']}" for e in D["experience"])
 skills_md = "\n".join(f"- **{s['name']}** — {s['description']}" for s in D["skills"])
 readme = f"""# {D['name']}
@@ -59,6 +67,12 @@ readme = f"""# {D['name']}
 {D['summary']}
 
 {D['representative']['first_person']} Contact me through [{D['url']}]({D['url']}), LinkedIn, or the A2A endpoint below.
+
+## Selected work
+
+{work_md}
+
+Full portfolio: {D['url']}work/ · machine-readable: {D['url']}portfolio.json
 
 ## Highlights
 
@@ -109,6 +123,12 @@ llms = f"""# {D['name']}
 
 {D['representative']['role']} Agents contact Eloi through the A2A endpoint below, humans through {D['url']} or LinkedIn.
 
+## Selected work
+
+""" + "\n".join(f"- {p['title']} — {p['subtitle']} ({p['period']}, {p['role']}): {p['summary']} {D['url']}work/#{p['id']}" for p in D["portfolio"]["projects"]) + f"""
+
+Portfolio: {D['url']}work/ · portfolio.json: {D['url']}portfolio.json · work.md: {D['url']}work.md
+
 ## Highlights
 
 """ + "\n".join(f"- {h}" for h in D["highlights"]) + """
@@ -146,6 +166,8 @@ Disclosure: public — {D['disclosure']['public']} Qualified — {D['disclosure'
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     f"<url><loc>{D['url']}</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n"
+    f"<url><loc>{D['url']}work/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>\n"
+    f"<url><loc>{D['url']}work/immersia/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n"
     "</urlset>\n")
 (HERE / "robots.txt").write_text(
     "User-agent: *\nAllow: /\n\n"
@@ -163,6 +185,11 @@ links_html = "\n".join(
     f'<li><a href="{E(l["url"])}" rel="me noopener">{E(l["label"])}</a></li>'
     for l in D["links"])
 about_html = "\n".join(f"<p>{E(p)}</p>" for p in D["about"])
+work_teaser = "\n".join(
+    f'<li><a href="work/#{p["id"]}"><span class="wn">{p["index"]}</span>'
+    f'<span><strong>{E(p["title"])}</strong> — {E(p["subtitle"])}</span>'
+    f'<span class="wy">{E(p["period"])}</span></a></li>'
+    for p in D["portfolio"]["projects"])
 ld = json.dumps(person, ensure_ascii=False).replace("</", "<\\/")
 
 index = f"""<!DOCTYPE html>
@@ -218,11 +245,22 @@ background:var(--accent);color:#fff;border:0;border-radius:999px;padding:.6rem 1
 button:focus-visible,a:focus-visible{{outline:3px solid var(--accent);outline-offset:2px}}
 footer{{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}}
 .muted{{color:var(--muted)}}code{{font-size:.92em}}
+nav.top{{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.92rem;padding-bottom:1.25rem;border-bottom:1px solid var(--line);margin-bottom:2.5rem}}
+nav.top a{{color:var(--fg);text-decoration:none}}nav.top a:hover{{color:var(--accent)}}
+ul.worklist{{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}}
+ul.worklist li{{border-bottom:1px solid var(--line)}}
+ul.worklist a{{display:grid;grid-template-columns:2.5rem 1fr auto;gap:1rem;padding:.85rem 0;color:var(--fg);text-decoration:none}}
+ul.worklist a:hover strong{{color:var(--accent)}}
+.wn,.wy{{color:var(--muted);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.9rem}}
 @media(max-width:560px){{.timeline li{{flex-direction:column;gap:.3rem}}.when{{flex:none}}h1{{font-size:2.1rem}}}}
 </style>
 </head>
 <body>
 <main>
+<nav class="top" aria-label="Site">
+<a href="./"><strong>{E(D['name'])}</strong></a>
+<span><a href="work/">Selected work</a> · <a href="#contact">Contact</a> · <a href="portfolio.json">portfolio.json</a></span>
+</nav>
 <header class="hero">
 <img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
 <div>
@@ -234,6 +272,15 @@ footer{{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);co
 <p class="lede">{E(D['headline'])}</p>
 {about_html}
 
+
+<section aria-labelledby="work">
+<h2 id="work">Selected work</h2>
+<p>{E(D["portfolio"]["headline"])} Five projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear.</p>
+<ul class="worklist">
+{work_teaser}
+</ul>
+<p><a href="work/"><strong>Open the portfolio →</strong></a></p>
+</section>
 
 <section aria-labelledby="highlights">
 <h2 id="highlights">Highlights</h2>
@@ -332,4 +379,260 @@ document.getElementById('reveal').addEventListener('click', function () {{
 </html>
 """
 (HERE / "index.html").write_text(index)
-print("generated: index.html profile.json llms.txt agent-card.json README-profile.md sitemap.xml robots.txt")
+
+# ---------- Portfolio (/work/) ----------
+PF = D["portfolio"]
+WORK_URL = D["url"] + "work/"
+
+def motif_svg(kind):
+    stroke = 'stroke="currentColor" fill="none" stroke-width="1.5"'
+    if kind == "rings":
+        nodes = "".join(
+            f'<g><circle cx="{x}" cy="{y}" r="5" fill="currentColor"/>'
+            f'<text x="{x}" y="{y-14}" text-anchor="middle">{label}</text></g>'
+            for x, y, label in [(200,52,"GUIDE"),(348,150,"GUESTS"),(200,248,"GLASSES"),(52,150,"AGENT")])
+        rings = "".join(f'<circle cx="200" cy="150" r="{r}" {stroke} opacity="{o}"/>'
+                        for r, o in [(98,.9),(72,.55),(46,.35)])
+        return (f'<svg viewBox="0 0 400 300" role="img" aria-label="Diagram: guide, guests, glasses and agent around one shared moment">'
+                f'{rings}<circle cx="200" cy="150" r="7" fill="currentColor"/>'
+                f'<text x="200" y="178" text-anchor="middle">THE MOMENT</text>{nodes}</svg>')
+    if kind == "qr":
+        cells = ""
+        pattern = [1,1,1,0,1,0,1,1, 1,0,1,0,0,1,0,1, 1,1,1,0,1,1,1,0,
+                   0,0,0,1,0,1,0,1, 1,0,1,1,1,0,1,0, 0,1,0,0,1,1,0,1,
+                   1,1,0,1,0,0,1,1, 0,1,1,0,1,0,0,1]
+        for i, v in enumerate(pattern):
+            if v:
+                cells += f'<rect x="{70+(i%8)*22}" y="{55+(i//8)*22}" width="18" height="18" fill="currentColor" opacity=".85"/>'
+        return (f'<svg viewBox="0 0 400 300" role="img" aria-label="Diagram: a QR code opening a virtual concierge">'
+                f'{cells}<circle cx="315" cy="105" r="34" {stroke}/>'
+                f'<path d="M300 132 L292 158 L322 138" {stroke}/>'
+                f'<text x="315" y="110" text-anchor="middle">ANNA</text></svg>')
+    if kind == "contours":
+        paths = "".join(
+            f'<path d="M-10 {y} C 90 {y-55}, 150 {y+35}, 230 {y-25} S 360 {y+30}, 410 {y-15}" {stroke} opacity="{o}"/>'
+            for y, o in [(90,.9),(130,.65),(170,.45),(210,.3),(250,.2)])
+        return (f'<svg viewBox="0 0 400 300" role="img" aria-label="Contour lines of a Himalayan landscape">{paths}'
+                f'<circle cx="230" cy="118" r="5" fill="currentColor"/>'
+                f'<text x="230" y="100" text-anchor="middle">BHUTAN · 360°</text></svg>')
+    if kind == "track":
+        return (f'<svg viewBox="0 0 400 300" role="img" aria-label="A drifting line through a corner">'
+                f'<path d="M-10 250 C 110 250, 150 90, 265 80 S 390 130, 410 60" stroke="currentColor" fill="none" stroke-width="10" opacity=".18"/>'
+                f'<path d="M-10 250 C 110 250, 150 90, 265 80 S 390 130, 410 60" {stroke} stroke-dasharray="7 9"/>'
+                f'<circle cx="265" cy="80" r="6" fill="currentColor"/>'
+                f'<text x="265" y="55" text-anchor="middle">THE APEX</text></svg>')
+    paths = "".join(
+        f'<path d="M-10 {y} C 70 {y-38}, 140 {y+38}, 210 {y} S 340 {y-38}, 410 {y}" {stroke} opacity="{o}"/>'
+        for y, o in [(80,.9),(120,.65),(160,.45),(200,.3),(240,.2)])
+    return (f'<svg viewBox="0 0 400 300" role="img" aria-label="Layered waves">{paths}'
+            f'<text x="200" y="45" text-anchor="middle">RIO · DOCUMENTARY VR</text></svg>')
+
+WORK_CSS = """
+:root{--bg:#faf9f7;--fg:#1c1a17;--muted:#5c564d;--line:#e3ded4;--accent:#8a5a1e;--card:#fff;--panel:#f1ece2}
+@media(prefers-color-scheme:dark){:root{--bg:#141311;--fg:#ece7dd;--muted:#a89f91;--line:#2e2b26;--accent:#d9a45b;--card:#1d1b18;--panel:#201d18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:17px/1.65 Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:0 auto;padding:2rem 1.25rem 4.5rem}
+h1,h2,h3,.sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.12}
+a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.92rem;
+padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
+.top a{color:var(--fg);text-decoration:none}.top a:hover{color:var(--accent)}
+.eyebrow{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.16em;
+text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:700;margin:3.5rem 0 1rem}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);margin:0 0 1.25rem;letter-spacing:-.02em;max-width:12ch}
+.lede{font-size:clamp(1.1rem,2.2vw,1.35rem);max-width:44rem;margin:0 0 1rem}
+.note{color:var(--muted);max-width:44rem}
+.index{list-style:none;padding:0;margin:3rem 0 0;border-top:1px solid var(--line)}
+.index li{border-bottom:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:3.5rem 1fr auto;gap:1rem;align-items:baseline;
+padding:1.1rem 0;color:var(--fg);text-decoration:none}
+.index a:hover .t{color:var(--accent)}
+.index .n{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);font-size:.9rem}
+.index .t{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.25rem}
+.index .s{color:var(--muted)}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;
+padding:4rem 0;border-bottom:1px solid var(--line)}
+.project:nth-child(even) figure{order:2}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+padding:1.5rem;color:var(--accent)}
+figure svg{width:100%;height:auto;display:block}
+figure text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;
+letter-spacing:.14em;fill:var(--muted)}
+figcaption{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.82rem;
+color:var(--muted);margin-top:1rem}
+.meta{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.88rem;
+color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.project h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:.4rem 0 .2rem;letter-spacing:-.015em}
+.subtitle{font-size:1.15rem;color:var(--accent);margin:0 0 1rem;font-style:italic}
+.role{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:600}
+.facts{list-style:none;padding:0;margin:1rem 0}
+.facts li{padding:.45rem 0 .45rem 1.2rem;position:relative;border-top:1px solid var(--line)}
+.facts li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.status{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem}
+.links{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.95rem}
+.links a{margin-right:1.25rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin:2.5rem 0}
+.cols h2,.block h2{font-size:1.4rem;margin:0 0 .6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1.25rem 0 2.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.25rem}
+.card h3{margin:0 0 .4rem;font-size:1.05rem}.card p{margin:0}
+footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.project,.cols{grid-template-columns:1fr}.project:nth-child(even) figure{order:0}
+.index a{grid-template-columns:2.5rem 1fr}.index .s{display:none}}
+"""
+
+def work_head(title, desc, canonical, ld_obj):
+    ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta name="author" content="{E(D['name'])}">
+<link rel="canonical" href="{canonical}">
+<link rel="icon" href="../eloi.jpg" type="image/jpeg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{IMG}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/json" href="{D['url']}portfolio.json" title="Machine-readable portfolio">
+<link rel="alternate" type="text/markdown" href="{D['url']}work.md" title="Portfolio as Markdown">
+<script type="application/ld+json">{ld}</script>
+<style>{WORK_CSS}</style>
+</head>
+<body>
+<main>
+<nav class="top" aria-label="Site">
+<a href="../"><strong>{E(D['name'])}</strong></a>
+<span><a href="./">Selected work</a> · <a href="../#contact">Contact</a> · <a href="{D['url']}portfolio.json">portfolio.json</a></span>
+</nav>
+"""
+
+def project_ld(p):
+    return {"@type": "CreativeWork", "name": p["title"], "headline": p["subtitle"],
+            "description": p["summary"], "creator": {"@type": "Person", "name": D["name"], "url": D["url"]},
+            "contributor": p["role"], "dateCreated": p["period"], "locationCreated": p["place"],
+            "genre": p["kind"], "url": WORK_URL + "#" + p["id"],
+            "sameAs": [l["url"] for l in p["links"]]}
+
+portfolio_ld = {"@context": "https://schema.org", "@type": "ItemList",
+                "name": f"{D['name']} — {PF['title']}", "description": PF["intro"],
+                "url": WORK_URL,
+                "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": project_ld(p)}
+                                    for i, p in enumerate(PF["projects"])]}
+(HERE / "portfolio.json").write_text(json.dumps(portfolio_ld, indent=2, ensure_ascii=False) + "\n")
+
+index_html = "\n".join(
+    f'<li><a href="#{p["id"]}"><span class="n">{p["index"]}</span>'
+    f'<span class="t">{E(p["title"])}</span><span class="s">{E(p["subtitle"])} · {E(p["period"])}</span></a></li>'
+    for p in PF["projects"])
+
+projects_html = ""
+for p in PF["projects"]:
+    built = "\n".join(f"<li>{E(b)}</li>" for b in p["built"])
+    links = "".join(f'<a href="{E(l["url"])}" rel="noopener">{E(l["label"])} ↗</a>' for l in p["links"])
+    if p["id"] == "immersia":
+        links = '<a href="immersia/"><strong>Full case study →</strong></a>' + links
+    projects_html += f"""
+<article class="project" id="{p['id']}">
+<figure>{motif_svg(p['motif'])}<figcaption>System diagram, not a photograph — {E(p['kind'])}.</figcaption></figure>
+<div>
+<p class="meta">{p['index']} · {E(p['period'])} · {E(p['place'])}</p>
+<h2>{E(p['title'])}</h2>
+<p class="subtitle">{E(p['subtitle'])}</p>
+<p class="role">{E(p['role'])}</p>
+<p>{E(p['summary'])}</p>
+<p><strong>The problem.</strong> {E(p['problem'])}</p>
+<p><strong>The decision.</strong> {E(p['decision'])}</p>
+<ul class="facts">{built}</ul>
+<p class="status">{E(p['status'])}</p>
+<p class="links">{links}</p>
+</div>
+</article>"""
+
+work_html = work_head(f"{D['name']} — {PF['title']}: {PF['headline']}", PF["intro"], WORK_URL, portfolio_ld) + f"""
+<header>
+<p class="eyebrow">{E(PF['title'])} · {E(D['name'])}</p>
+<h1>{E(PF['headline'])}</h1>
+<p class="lede">{E(PF['intro'])}</p>
+<p class="note">{E(PF['note'])}</p>
+<ol class="index">{index_html}</ol>
+</header>
+{projects_html}
+<footer>
+<p>{E(D['name'])} · New York · <a href="../">Profile</a> ·
+<a href="{D['url']}portfolio.json"><code>portfolio.json</code></a> ·
+<a href="{D['url']}work.md"><code>work.md</code></a> — same facts, machine-readable.</p>
+</footer>
+</main>
+</body>
+</html>
+"""
+(HERE / "work").mkdir(exist_ok=True)
+(HERE / "work" / "index.html").write_text(work_html)
+
+# Immersia deep case
+im = PF["projects"][0]
+surfaces_html = "\n".join(
+    f'<article class="card"><h3>{E(s["name"])}</h3><p>{E(s["detail"])}</p></article>'
+    for s in im["surfaces"])
+principles_html = "\n".join(
+    f'<article class="card"><h3>{E(s["name"])}</h3><p>{E(s["detail"])}</p></article>'
+    for s in im["principles"])
+built_html = "\n".join(f"<li>{E(b)}</li>" for b in im["built"])
+links_html = "".join(f'<a href="{E(l["url"])}" rel="noopener">{E(l["label"])} ↗</a>' for l in im["links"])
+im_ld = {"@context": "https://schema.org", **project_ld(im), "url": WORK_URL + "immersia/"}
+immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
+                          WORK_URL + "immersia/", im_ld).replace('href="../eloi.jpg"', 'href="../../eloi.jpg"') \
+    .replace('href="../"', 'href="../../"').replace('href="./"', 'href="../"') \
+    .replace('href="../#contact"', 'href="../../#contact"') + f"""
+<header>
+<p class="eyebrow">Case study · {E(im['period'])} · {E(im['place'])}</p>
+<h1>Immersia</h1>
+<p class="lede">{E(im['summary'])}</p>
+<p class="role">{E(im['role'])} · {E(im['kind'])}</p>
+</header>
+<figure style="margin-top:2.5rem">{motif_svg('rings')}<figcaption>One shared moment, four surfaces. The guide conducts; the place remains the main screen.</figcaption></figure>
+<div class="cols">
+<section><h2>The problem</h2><p>{E(im['problem'])}</p></section>
+<section><h2>The decision</h2><p>{E(im['decision'])}</p></section>
+</div>
+<section class="block"><h2>Four surfaces, one attention</h2>
+<div class="grid">{surfaces_html}</div></section>
+<section class="block"><h2>Design principles</h2>
+<div class="grid">{principles_html}</div></section>
+<section class="block"><h2>What is built</h2>
+<ul class="facts">{built_html}</ul>
+<p class="status">{E(im['status'])}</p>
+<p class="links">{links_html}<a href="../">← All selected work</a></p>
+</section>
+<footer><p>{E(D['name'])} · <a href="../../">Profile</a> ·
+<a href="{D['url']}portfolio.json"><code>portfolio.json</code></a></p></footer>
+</main>
+</body>
+</html>
+"""
+(HERE / "work" / "immersia").mkdir(exist_ok=True)
+(HERE / "work" / "immersia" / "index.html").write_text(immersia_html)
+
+# Markdown twin
+md = [f"# {D['name']} — {PF['title']}", "", f"## {PF['headline']}", "", PF["intro"], "", PF["note"], ""]
+for p in PF["projects"]:
+    md += [f"## {p['index']} · {p['title']} — {p['subtitle']}", "",
+           f"{p['period']} · {p['place']} · {p['role']} · {p['kind']}", "",
+           p["summary"], "", f"**The problem.** {p['problem']}", "",
+           f"**The decision.** {p['decision']}", "", "Built:"]
+    md += [f"- {b}" for b in p["built"]]
+    md += ["", f"Status: {p['status']}", ""]
+    md += [f"- [{l['label']}]({l['url']})" for l in p["links"]]
+    md += [""]
+md += [f"Canonical: {WORK_URL} · Machine-readable: {D['url']}portfolio.json", ""]
+(HERE / "work.md").write_text("\n".join(md))
+
+print("generated: index.html profile.json llms.txt agent-card.json README-profile.md sitemap.xml robots.txt work/ portfolio.json work.md")

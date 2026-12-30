@@ -4,6 +4,16 @@
 
 Muse, Eloi Gerard's personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by Eloi before sending. No real-time response is promised. Muse does not commit Eloi on price, money, contracts or dates without his explicit approval. Agents contact Eloi through the A2A endpoint below, humans through https://eloigerard.github.io/ or LinkedIn.
 
+## Selected work
+
+- Immersia — A live presence system for guided groups (2024–present, Founder and creator/designer): A guide leads people who are physically together. Slides, film clips, narration, live captions and AI translation arrive on every guest's phone — and in smart-glasses early access — at the exact moment and place they belong. https://eloigerard.github.io/work/#immersia
+- Anna — The virtual concierge (2020, Co-founder / product lead): After check-in, a hotel guest scans a QR code and Anna appears on their phone — a multilingual AR concierge answering questions about services, upgrades and the neighbourhood. https://eloigerard.github.io/work/#anna
+- Bhutan: A Kingdom of Happiness — A country you cannot visit, in 360° (2016, Executive producer): A travel documentary shot entirely in 360° in Bhutan — a country that strictly limits access and filming — for Thomas Cook. Directed by Robert Ellis. https://eloigerard.github.io/work/#bhutan
+- The Drift King: A Legend Is Born — A brand film people actually watched (2018, Executive producer): Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa and directed by Robert Ellis. The second phase of a campaign that began in 360° in 2017. https://eloigerard.github.io/work/#drift-king
+- Under the Skin — Documentary VR, Rio de Janeiro (2020–2021, Executive producer & creative consultant): A VR documentary directed by João Inada, shot in Rio de Janeiro. World premiere at IDFA DocLab; selected for SXSW Virtual Cinema. https://eloigerard.github.io/work/#under-the-skin
+
+Portfolio: https://eloigerard.github.io/work/ · portfolio.json: https://eloigerard.github.io/portfolio.json · work.md: https://eloigerard.github.io/work.md
+
 ## Highlights
 
 - Co-founded CrowsNest XR in Shanghai (2015–2021), called by Labbrand in 2016 the leading VR agency in China

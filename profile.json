@@ -76,6 +76,48 @@
     "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)",
     "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)"
   ],
+  "x-portfolio": {
+    "url": "https://eloigerard.github.io/work/",
+    "json": "https://eloigerard.github.io/portfolio.json",
+    "markdown": "https://eloigerard.github.io/work.md",
+    "projects": [
+      {
+        "title": "Immersia",
+        "subtitle": "A live presence system for guided groups",
+        "period": "2024–present",
+        "role": "Founder and creator/designer",
+        "url": "https://eloigerard.github.io/work/#immersia"
+      },
+      {
+        "title": "Anna",
+        "subtitle": "The virtual concierge",
+        "period": "2020",
+        "role": "Co-founder / product lead",
+        "url": "https://eloigerard.github.io/work/#anna"
+      },
+      {
+        "title": "Bhutan: A Kingdom of Happiness",
+        "subtitle": "A country you cannot visit, in 360°",
+        "period": "2016",
+        "role": "Executive producer",
+        "url": "https://eloigerard.github.io/work/#bhutan"
+      },
+      {
+        "title": "The Drift King: A Legend Is Born",
+        "subtitle": "A brand film people actually watched",
+        "period": "2018",
+        "role": "Executive producer",
+        "url": "https://eloigerard.github.io/work/#drift-king"
+      },
+      {
+        "title": "Under the Skin",
+        "subtitle": "Documentary VR, Rio de Janeiro",
+        "period": "2020–2021",
+        "role": "Executive producer & creative consultant",
+        "url": "https://eloigerard.github.io/work/#under-the-skin"
+      }
+    ]
+  },
   "x-experience": [
     {
       "detail": "Live guided-tour platform for co-present group experiences, in development since 2024, field testing since 2025, experimental (0→1). A guide syncs slides, film clips and narration to every guest in real time; smart-glasses early access; an MCP server in production lets an authorized AI assistant list, read, search and edit tours. Android app on Google Play, Meta Horizon app, PWA; iOS in testing. City Layer Tours is the New York field brand inside Immersia.",
