@@ -95,12 +95,12 @@
   "x-contact": {
     "profile": "https://eloigerard.github.io/profile.json",
     "linkedin": "https://www.linkedin.com/in/eloigerard",
-    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: use the A2A endpoint for structured public information. Contact is deferred, not real-time; replies are prepared by Muse and approved by Eloi."
+    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: read the published canon (mcp/canon.json) or connect through the MCP server. Contact is deferred, not real-time; replies are prepared by Muse and approved by Eloi."
   },
   "x-disclosure": {
     "private": "Full career canon and personal data are never published.",
     "public": "Identity, career, skills and recognition, as published here.",
-    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page or the A2A endpoint."
+    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page or the MCP server."
   },
   "x-representative": {
     "name": "Muse",

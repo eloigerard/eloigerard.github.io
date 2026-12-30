@@ -7,7 +7,7 @@ portfolio.json, work.md,
 assets/site.css, design-tokens.json.
 Generalist public profile, no offers, no prices, no plain-text email
 (Eloi, 2026-12-29). The contact address is assembled in the browser
-only when a human clicks the reveal button; agents use the A2A endpoint."""
+only when a human clicks the reveal button; agents use the MCP server."""
 import json, html, pathlib
 HERE = pathlib.Path(__file__).parent
 D = json.loads((HERE / "data.json").read_text())
@@ -266,13 +266,13 @@ def site_header(prefix, current):
 def site_footer(prefix):
     return f"""<section class="contact-band" id="contact" aria-labelledby="contact-title">
 <p class="eyebrow">Contact</p>
-<h2 id="contact-title">Work with me, or write to my agent.</h2>
+<h2 id="contact-title">Work with me.</h2>
 <p class="measure">{E(D['representative']['role'])}</p>
 <p><button type="button" id="reveal">Show my email address</button>
 <span id="addr" aria-live="polite"></span></p>
 <noscript><p><a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a></p></noscript>
 <p class="muted">LinkedIn: <a href="{E(D['contact']['linkedin'])}" rel="me noopener">eloigerard</a> ·
-Agents: <a href="{D['contact']['a2a']}">A2A endpoint</a>.</p>
+Agents: read <a href="{prefix}mcp/canon.json"><code>canon.json</code></a> or <a href="{prefix}llms.txt"><code>llms.txt</code></a>.</p>
 </section>
 <footer>
 <span>{E(D['name'])} · New York · Brussels → Shanghai → Los Angeles → New York</span>
@@ -489,7 +489,7 @@ llms = f"""# {D['name']}
 
 > {D['title']}, New York. {D['summary']}
 
-{D['representative']['role']} Agents contact Eloi through the A2A endpoint below, humans through {D['url']} or LinkedIn.
+{D['representative']['role']} Agents read the canon / MCP server below, humans through {D['url']} or LinkedIn.
 
 ## Selected work
 
@@ -527,8 +527,7 @@ Design system: one token set for every page (data.json "design"), rendered as {D
 - [profile.json]({D['url']}profile.json): schema.org Person
 - [portfolio.json]({D['url']}portfolio.json): schema.org ItemList of projects
 - [mcp/canon.json]({D['url']}mcp/canon.json): full canon resource — identity, experience, skills, every project (problem, decision, built, surfaces, principles, status, links), recognition, affiliations, education, contact, disclosure. The deep, queryable detail behind the pages.
-- [agent-card.json]({D['url']}agent-card.json): A2A Agent Card v0.3 (canonical; the A2A endpoint serves this same card)
-- A2A endpoint: {D['contact']['a2a']}
+- [agent-card.json]({D['url']}agent-card.json): A2A Agent Card v0.3 (discovery)
 - MCP server: {MCP_ENDPOINT or 'streamable-http endpoint pending deploy — read-only server in /mcp (Cloudflare Worker `worker.mjs` or local `server.mjs`), serving mcp/canon.json as tools + resources'}
 - MCP tools: get_profile, list_projects, get_project, get_experience, get_skills, get_recognition, get_contact, search
 - LinkedIn: {D['sameAs'][0]}
@@ -575,9 +574,10 @@ work_index = "\n".join(
     for p in D["portfolio"]["projects"])
 highlights_html = "\n".join(f"<li>{E(h)}</li>" for h in D["highlights"])
 if MCP_ENDPOINT:
-    mcp_line = f' · <a href="{E(MCP_ENDPOINT)}">MCP endpoint</a>'
+    mcp_line = f'<a href="{E(MCP_ENDPOINT)}"><code>MCP endpoint</code></a> — Streamable HTTP, read-only'
 else:
-    mcp_line = (' · <a href="https://github.com/eloigerard/eloigerard.github.io/tree/main/mcp">MCP server</a> (deploy or run locally)')
+    mcp_line = ('<a href="https://github.com/eloigerard/eloigerard.github.io/tree/main/mcp">'
+                '<code>MCP server</code></a> — read-only; deploy the Worker or run stdio locally')
 
 index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile") \
     + site_header("", "home") + f"""
@@ -616,14 +616,14 @@ place, a story anchored to that place, and technology that knows when to appear.
 
 <section class="block" aria-labelledby="agents">
 <div class="section-head"><h2 id="agents">For agents &amp; AI</h2></div>
-<p class="measure">The full structured detail behind this site is machine-readable and served over
-MCP and A2A — the same facts, deeper than these pages. Point your assistant here:</p>
+<p class="measure">The full structured detail behind this site is machine-readable — the same facts,
+deeper than these pages, served over MCP. Point your assistant here:</p>
 <ul class="plain">
-<li><a href="agent-card.json"><code>agent-card.json</code></a> — A2A Agent Card (v0.3)</li>
-<li><a href="mcp/canon.json"><code>mcp/canon.json</code></a> — full canon resource (identity, experience, skills, projects, recognition)</li>
+<li><a href="mcp/canon.json"><code>mcp/canon.json</code></a> — full canon resource (identity, experience, skills, every project, recognition)</li>
+<li>{mcp_line}</li>
 <li><a href="llms.txt"><code>llms.txt</code></a> — plain-text index for LLMs</li>
 <li><a href="profile.json"><code>profile.json</code></a> · <a href="portfolio.json"><code>portfolio.json</code></a> — schema.org Person + ItemList</li>
-<li><a href="{D['contact']['a2a']}">A2A endpoint</a>{mcp_line}</li>
+<li><a href="agent-card.json"><code>agent-card.json</code></a> — A2A Agent Card (discovery)</li>
 </ul>
 </section>
 """ + site_footer("")
