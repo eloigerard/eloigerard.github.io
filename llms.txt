@@ -2,7 +2,7 @@
 
 > Creator/designer — XR, smart glasses and co-present group experiences, New York. Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.
 
-Muse, Eloi Gerard's personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by Eloi before sending. No real-time response is promised. Muse does not commit Eloi on price, money, contracts or dates without his explicit approval. Agents contact Eloi through the A2A endpoint below, humans through https://eloigerard.github.io/ or LinkedIn.
+Muse, Eloi Gerard's personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by Eloi before sending. No real-time response is promised. Muse does not commit Eloi on price, money, contracts or dates without his explicit approval. Agents read the canon / MCP server below, humans through https://eloigerard.github.io/ or LinkedIn.
 
 ## Selected work
 
@@ -65,11 +65,10 @@ Design system: one token set for every page (data.json "design"), rendered as ht
 - [profile.json](https://eloigerard.github.io/profile.json): schema.org Person
 - [portfolio.json](https://eloigerard.github.io/portfolio.json): schema.org ItemList of projects
 - [mcp/canon.json](https://eloigerard.github.io/mcp/canon.json): full canon resource — identity, experience, skills, every project (problem, decision, built, surfaces, principles, status, links), recognition, affiliations, education, contact, disclosure. The deep, queryable detail behind the pages.
-- [agent-card.json](https://eloigerard.github.io/agent-card.json): A2A Agent Card v0.3 (canonical; the A2A endpoint serves this same card)
-- A2A endpoint: https://eloi-a2a.citylayertours-site.workers.dev/
+- [agent-card.json](https://eloigerard.github.io/agent-card.json): A2A Agent Card v0.3 (discovery)
 - MCP server: streamable-http endpoint pending deploy — read-only server in /mcp (Cloudflare Worker `worker.mjs` or local `server.mjs`), serving mcp/canon.json as tools + resources
 - MCP tools: get_profile, list_projects, get_project, get_experience, get_skills, get_recognition, get_contact, search
 - LinkedIn: https://www.linkedin.com/in/eloigerard
 - GitHub: https://github.com/eloigerard
 
-Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry, through the contact route on this page or the A2A endpoint. Private — Full career canon and personal data are never published.
+Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry, through the contact route on this page or the MCP server. Private — Full career canon and personal data are never published.
