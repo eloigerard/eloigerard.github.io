@@ -97,6 +97,10 @@
       "$value": ".78rem",
       "$type": "dimension"
     },
+    "h1-page": {
+      "$value": "clamp(2rem, 4.5vw, 3.05rem)",
+      "$type": "dimension"
+    },
     "h2": {
       "$value": "1.35rem",
       "$type": "dimension"
