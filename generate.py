@@ -156,6 +156,8 @@ main{max-width:none;padding:0}h1{font-size:2.2rem}a{color:#000;text-decoration:n
 # (@supports / prefers-reduced-motion), so unsupported or reduced-motion browsers
 # simply load the plain, fully-visible page. No library, no autoplay of audio.
 MOTION = D.get("motion", {})
+MCP = D.get("mcp", {})
+MCP_ENDPOINT = MCP.get("endpoint", "")
 
 _mcss = ""
 if MOTION.get("view_transitions"):
@@ -277,6 +279,7 @@ Agents: <a href="{D['contact']['a2a']}">A2A endpoint</a>.</p>
 <nav aria-label="Footer">
 <a href="{prefix}work/">Work</a><a href="{prefix}cv/">CV</a>
 <a href="{prefix}profile.json"><code>profile.json</code></a>
+<a href="{prefix}agent-card.json"><code>agent-card.json</code></a>
 <a href="{prefix}llms.txt"><code>llms.txt</code></a>
 <a href="{prefix}design-tokens.json"><code>design-tokens.json</code></a>
 </nav>
@@ -360,17 +363,62 @@ person = {
 }
 (HERE / "profile.json").write_text(json.dumps(person, indent=2, ensure_ascii=False) + "\n")
 
+# ---------- Machine-readable canon (the MCP / agent detail layer) ----------
+# Full structured detail, derived only from data.json (nothing invented). Exposed
+# to agents via MCP + the A2A card; deeper than the rendered prose, and not shown
+# as text on the visual pages. Public + qualified layer only — no private data.
+canon = {
+    "@context": "https://schema.org", "@type": "Person",
+    "name": D["name"], "jobTitle": D["title"], "headline": D["headline"],
+    "description": D["summary"], "url": D["url"], "image": IMG,
+    "address": {"@type": "PostalAddress", "addressLocality": "New York",
+                "addressRegion": "NY", "addressCountry": "US"},
+    "knowsLanguage": ["fr", "en"], "languages": D["languages"],
+    "keywords": D["keywords"], "sameAs": D["sameAs"],
+    "about": D["about"], "highlights": D["highlights"],
+    "experience": D["experience"], "skills": D["skills"],
+    "recognition": D["recognition"], "affiliations": D["affiliations"],
+    "education": D["education"],
+    "portfolio": {"title": D["portfolio"]["title"], "headline": D["portfolio"]["headline"],
+                  "intro": D["portfolio"]["intro"], "note": D["portfolio"]["note"],
+                  "projects": D["portfolio"]["projects"]},
+    "links": D["links"], "representative": D["representative"],
+    "disclosure": D["disclosure"], "contact": D["contact"],
+    "machine": {"profile": D["url"] + "profile.json", "portfolio": D["url"] + "portfolio.json",
+                "llms": D["url"] + "llms.txt", "agentCard": D["url"] + "agent-card.json",
+                "canon": D["url"] + "mcp/canon.json"},
+}
+(HERE / "mcp").mkdir(exist_ok=True)
+(HERE / "mcp" / "canon.json").write_text(json.dumps(canon, indent=2, ensure_ascii=False) + "\n")
+
+# ---------- A2A Agent Card (v0.3) ----------
 card = {
     "name": "Eloi Gerard",
     "description": (f"Personal agent endpoint for {D['name']}, {D['title'].lower()}, "
                     f"based in New York. {D['summary']} This is an automated public "
-                    "endpoint, not Muse responding live. " + D["representative"]["role"] +
-                    " Contact through this A2A endpoint or LinkedIn."),
-    "url": D["contact"]["a2a"], "version": "2.2.0", "protocolVersion": "1.0",
+                    "endpoint, not a live agent. " + D["representative"]["role"] +
+                    " Reach the full structured career + portfolio detail through the "
+                    "MCP server or the canon resource below."),
+    "url": D["contact"]["a2a"], "version": "2.3.0", "protocolVersion": "0.3",
+    "preferredTransport": "JSONRPC", "iconUrl": IMG,
     "provider": {"organization": D["name"], "url": D["url"]},
-    "capabilities": {"streaming": False, "pushNotifications": False},
-    "defaultInputModes": ["text/plain"], "defaultOutputModes": ["text/plain"],
-    "skills": D["skills"],
+    "capabilities": {"streaming": False, "pushNotifications": False,
+                     "stateTransitionHistory": False},
+    "defaultInputModes": ["text/plain", "application/json"],
+    "defaultOutputModes": ["text/plain", "application/json"],
+    "skills": [{"id": s["id"], "name": s["name"], "description": s["description"],
+                "tags": s.get("tags", [])} for s in D["skills"]],
+    "supportsAuthenticatedExtendedCard": False,
+    "x-mcp": {
+        "endpoint": MCP_ENDPOINT or "not yet deployed — run the local stdio server in /mcp",
+        "transport": "streamable-http",
+        "canon": D["url"] + "mcp/canon.json",
+        "server": "https://github.com/eloigerard/eloigerard.github.io/tree/main/mcp",
+        "tools": ["get_profile", "list_projects", "get_project", "get_experience",
+                  "get_skills", "get_recognition", "get_contact", "search"],
+        "resources": ["canon://profile", "canon://portfolio", "canon://experience",
+                      "canon://skills", "canon://recognition"],
+    },
     "x-contact": {"profile": D["url"] + "profile.json",
                   "linkedin": D["contact"]["linkedin"], "note": D["contact"]["note"]},
     "x-disclosure": D["disclosure"], "x-representative": D["representative"],
@@ -477,8 +525,12 @@ Design system: one token set for every page (data.json "design"), rendered as {D
 ## Machine-readable
 
 - [profile.json]({D['url']}profile.json): schema.org Person
-- [agent-card.json]({D['url']}agent-card.json): A2A agent card (canonical; the A2A endpoint serves this same card)
+- [portfolio.json]({D['url']}portfolio.json): schema.org ItemList of projects
+- [mcp/canon.json]({D['url']}mcp/canon.json): full canon resource — identity, experience, skills, every project (problem, decision, built, surfaces, principles, status, links), recognition, affiliations, education, contact, disclosure. The deep, queryable detail behind the pages.
+- [agent-card.json]({D['url']}agent-card.json): A2A Agent Card v0.3 (canonical; the A2A endpoint serves this same card)
 - A2A endpoint: {D['contact']['a2a']}
+- MCP server: {MCP_ENDPOINT or 'streamable-http endpoint pending deploy — read-only server in /mcp (Cloudflare Worker `worker.mjs` or local `server.mjs`), serving mcp/canon.json as tools + resources'}
+- MCP tools: get_profile, list_projects, get_project, get_experience, get_skills, get_recognition, get_contact, search
 - LinkedIn: {D['sameAs'][0]}
 - GitHub: {D['sameAs'][1]}
 
@@ -522,6 +574,10 @@ work_index = "\n".join(
     f'<span class="t">{E(p["title"])}</span><span class="s">{E(p["subtitle"])} · {E(p["period"])}</span></a></li>'
     for p in D["portfolio"]["projects"])
 highlights_html = "\n".join(f"<li>{E(h)}</li>" for h in D["highlights"])
+if MCP_ENDPOINT:
+    mcp_line = f' · <a href="{E(MCP_ENDPOINT)}">MCP endpoint</a>'
+else:
+    mcp_line = (' · <a href="https://github.com/eloigerard/eloigerard.github.io/tree/main/mcp">MCP server</a> (deploy or run locally)')
 
 index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile") \
     + site_header("", "home") + f"""
@@ -556,6 +612,19 @@ place, a story anchored to that place, and technology that knows when to appear.
 <div class="measure">
 {about_html}
 </div>
+</section>
+
+<section class="block" aria-labelledby="agents">
+<div class="section-head"><h2 id="agents">For agents &amp; AI</h2></div>
+<p class="measure">The full structured detail behind this site is machine-readable and served over
+MCP and A2A — the same facts, deeper than these pages. Point your assistant here:</p>
+<ul class="plain">
+<li><a href="agent-card.json"><code>agent-card.json</code></a> — A2A Agent Card (v0.3)</li>
+<li><a href="mcp/canon.json"><code>mcp/canon.json</code></a> — full canon resource (identity, experience, skills, projects, recognition)</li>
+<li><a href="llms.txt"><code>llms.txt</code></a> — plain-text index for LLMs</li>
+<li><a href="profile.json"><code>profile.json</code></a> · <a href="portfolio.json"><code>portfolio.json</code></a> — schema.org Person + ItemList</li>
+<li><a href="{D['contact']['a2a']}">A2A endpoint</a>{mcp_line}</li>
+</ul>
 </section>
 """ + site_footer("")
 (HERE / "index.html").write_text(index)

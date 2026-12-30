@@ -7,6 +7,10 @@
     "scroll_reveal": true,
     "spatial_audio": true
   },
+  "mcp": {
+    "endpoint": "",
+    "canon": "mcp/canon.json"
+  },
   "affiliations": [
     {
       "detail": "Voting member, Interactive Media peer group",
