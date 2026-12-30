@@ -13,6 +13,23 @@ HERE = pathlib.Path(__file__).parent
 D = json.loads((HERE / "data.json").read_text())
 E = html.escape
 IMG = D["url"] + "eloi.jpg"
+
+# ---------- Analytics (Google Tag Manager) ----------
+# One GTM container shared with the other properties (data.json "analytics").
+# When gtm_id is set, the official snippet is injected on every generated page
+# (head + first child of body); the tags themselves live inside the container.
+GTM = D.get("analytics", {}).get("gtm_id", "")
+_gtm_head = """<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','%s');</script>
+<!-- End Google Tag Manager -->""" % GTM
+_gtm_body = """<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->""" % GTM
 DESC = (f"{D['name']} — {D['title']}. {D['headline']} "
         "Brussels, Shanghai, Los Angeles, New York.")
 
@@ -53,6 +70,10 @@ padding-bottom:var(--space-lg);border-bottom:var(--border-width) solid var(--col
 .top a[aria-current="page"]{color:var(--color-accent);font-weight:var(--weight-bold);
 border-bottom:2px solid var(--color-accent);padding-bottom:.15rem}
 .page-hero{padding:var(--space-3xl) 0 var(--space-2xl)}
+.page-hero .lede{margin-bottom:var(--space-md)}
+.page-hero--interior{padding:var(--space-2xl) 0 var(--space-xl)}
+.page-hero--interior h1{font-size:var(--text-h1-page);max-width:24ch;line-height:1.15;
+letter-spacing:var(--tracking-tight);margin-bottom:var(--space-md)}
 .eyebrow{font-family:var(--font-sans);letter-spacing:var(--tracking-wide);text-transform:uppercase;
 font-size:var(--text-eyebrow);color:var(--color-accent);font-weight:var(--weight-bold);margin:0 0 1rem}
 .lede{font-size:var(--text-lede);max-width:var(--layout-measure);margin:0 0 1rem}
@@ -201,6 +222,10 @@ document.getElementById('reveal').addEventListener('click', function () {{
 
 def page_head(title, desc, canonical, prefix, ld_obj, og_type="website"):
     ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
+    head_gtm = _gtm_head if GTM else ""
+    body_gtm = _gtm_body if GTM else ""
+    sc = D.get("analytics", {}).get("sc_verification", "")
+    sc_meta = f'<meta name="google-site-verification" content="{E(sc)}">\n' if sc else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -209,7 +234,7 @@ def page_head(title, desc, canonical, prefix, ld_obj, og_type="website"):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="author" content="{E(D['name'])}">
-<link rel="canonical" href="{canonical}">
+{sc_meta}<link rel="canonical" href="{canonical}">
 <link rel="icon" href="{prefix}eloi.jpg" type="image/jpeg">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{E(title)}">
@@ -222,10 +247,10 @@ def page_head(title, desc, canonical, prefix, ld_obj, og_type="website"):
 <link rel="alternate" type="text/plain" href="{D['url']}llms.txt" title="llms.txt for AI agents">
 <link rel="alternate" type="application/json" href="{D['url']}design-tokens.json" title="Design tokens">
 <script type="application/ld+json">{ld}</script>
-<link rel="stylesheet" href="{prefix}assets/site.css">
+{head_gtm}<link rel="stylesheet" href="{prefix}assets/site.css">
 </head>
 <body>
-<main>
+{body_gtm}<main>
 """
 
 person = {
@@ -457,7 +482,7 @@ place, a story anchored to that place, and technology that knows when to appear.
 
 cv = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", person, "profile") \
     + site_header("../", "cv") + f"""
-<section class="page-hero">
+<section class="page-hero page-hero--interior">
 <p class="eyebrow">Curriculum vitae</p>
 <h1>{E(D['name'])}</h1>
 <p class="lede">{E(D['title'])}. {E(D['summary'])}</p>
@@ -619,11 +644,15 @@ for p in PF["projects"]:
 </article>"""
 
 work_html = work_head(f"{D['name']} — {PF['title']}: {PF['headline']}", PF["intro"], WORK_URL, portfolio_ld) + f"""
-<section class="page-hero">
+<section class="page-hero page-hero--interior">
 <p class="eyebrow">{E(PF['title'])}</p>
 <h1>{E(PF['headline'])}</h1>
 <p class="lede">{E(PF['intro'])}</p>
 <p class="note">{E(PF['note'])}</p>
+</section>
+
+<section class="block" aria-labelledby="projects">
+<div class="section-head"><h2 id="projects">Selected projects</h2></div>
 <ol class="index">{index_html}</ol>
 </section>
 {projects_html}
@@ -645,8 +674,8 @@ built_html = "\n".join(f"<li>{E(b)}</li>" for b in im["built"])
 links_html = "".join(f'<a href="{E(l["url"])}" rel="noopener">{E(l["label"])} ↗</a>' for l in im["links"])
 im_ld = {"@context": "https://schema.org", **project_ld(im), "url": WORK_URL + "immersia/"}
 immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
-                          WORK_URL + "immersia/", im_ld, "../../") + f"""
-<section class="page-hero">
+                           WORK_URL + "immersia/", im_ld, "../../") + f"""
+<section class="page-hero page-hero--interior">
 <p class="eyebrow">Work · Case study · {E(im['period'])} · {E(im['place'])}</p>
 <h1>Immersia</h1>
 <p class="lede">{E(im['summary'])}</p>

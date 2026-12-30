@@ -1,4 +1,7 @@
 {
+  "analytics": {
+    "gtm_id": "GTM-KVK3MP8W"
+  },
   "affiliations": [
     {
       "detail": "Voting member, Interactive Media peer group",
@@ -276,6 +279,7 @@
       "caption": ".82rem",
       "display": "clamp(2.6rem, 7vw, 5.2rem)",
       "eyebrow": ".78rem",
+      "h1-page": "clamp(2rem, 4.5vw, 3.05rem)",
       "h2": "1.35rem",
       "h2-lg": "clamp(1.9rem, 4vw, 2.9rem)",
       "h3": "1.05rem",
