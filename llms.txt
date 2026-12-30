@@ -71,4 +71,4 @@ Design system: one token set for every page (data.json "design"), rendered as ht
 - LinkedIn: https://www.linkedin.com/in/eloigerard
 - GitHub: https://github.com/eloigerard
 
-Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry, through the contact route on this page (email reveal or LinkedIn) or the A2A endpoint. The MCP server serves public information only and takes no messages. Private — Full career canon and personal data are never published.
+Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry, through the contact route on this page (email reveal or LinkedIn). The MCP server serves public information only and takes no messages; the A2A endpoint is discovery only and does not store, forward or read messages. Private — Full career canon and personal data are never published.

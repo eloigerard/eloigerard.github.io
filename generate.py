@@ -441,10 +441,11 @@ card = {
     "name": "Eloi Gerard",
     "description": (f"Personal agent endpoint for {D['name']}, {D['title'].lower()}, "
                     f"based in New York. {D['summary']} This is an automated public "
-                    "endpoint, not a live agent. " + D["representative"]["role"] +
+                    "endpoint, not a live agent, and it does not store, forward or read "
+                    "messages — discovery only. " + D["representative"]["role"] +
                     " Reach the full structured career + portfolio detail through the "
                     "MCP server or the canon resource below."),
-    "url": D["contact"]["a2a"], "version": "2.4.0", "protocolVersion": "0.3",
+    "url": D["contact"]["a2a"], "version": "2.5.0", "protocolVersion": "0.3",
     "preferredTransport": "JSONRPC", "iconUrl": IMG,
     "provider": {"organization": D["name"], "url": D["url"]},
     "capabilities": {"streaming": False, "pushNotifications": False,
@@ -480,7 +481,7 @@ readme = f"""# {D['name']}
 
 {D['summary']}
 
-{D['representative']['first_person']} Contact me through [{D['url']}]({D['url']}), LinkedIn, or the A2A endpoint below.
+{D['representative']['first_person']} Contact me through [{D['url']}]({D['url']}) or LinkedIn. The A2A endpoint below is discovery only; messages sent there are not read.
 
 ## Selected work
 
@@ -523,7 +524,7 @@ Full portfolio: {D['url']}work/ · machine-readable: {D['url']}portfolio.json
 - llms.txt: {D['url']}llms.txt
 - Agent card (A2A): {D['url']}agent-card.json
 - MCP endpoint (Streamable HTTP, read-only): {MCP_ENDPOINT}
-- A2A endpoint: {D['contact']['a2a']} (serves the same canonical card)
+- A2A endpoint: {D['contact']['a2a']} (discovery only, serves the same canonical card; messages there are not stored, forwarded or read)
 - Representative: {D['representative']['first_person']}
 - Disclosure levels: **public** — {D['disclosure']['public']} **qualified** — {D['disclosure']['qualified']} **private** — {D['disclosure']['private']}
 

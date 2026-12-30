@@ -403,10 +403,10 @@
   "disclosure": {
     "private": "Full career canon and personal data are never published.",
     "public": "Identity, career, skills and recognition, as published here.",
-    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page (email reveal or LinkedIn) or the A2A endpoint. The MCP server serves public information only and takes no messages."
+    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page (email reveal or LinkedIn). The MCP server serves public information only and takes no messages; the A2A endpoint is discovery only and does not store, forward or read messages."
   },
   "contact": {
-    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: connect to the MCP endpoint for structured public information, read the published canon (mcp/canon.json), or use the A2A endpoint. Contact is deferred, not real-time; replies are prepared by Muse and approved by Eloi.",
+    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: connect to the MCP endpoint for structured public information or read the published canon (mcp/canon.json); the A2A endpoint is discovery only — messages sent there are not stored, forwarded or read. Contact by email or LinkedIn is deferred, not real-time; replies are prepared by Muse and approved by Eloi.",
     "a2a": "https://eloi-a2a.citylayertours-site.workers.dev/",
     "linkedin": "https://www.linkedin.com/in/eloigerard",
     "mcp": "https://eloi-mcp.citylayertours-site.workers.dev/"

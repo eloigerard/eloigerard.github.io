@@ -6,7 +6,8 @@ Do not hand-edit generated artifacts or the profile README mirror.
 No email address is published in plain text: humans reveal it on the page
 (assembled in the browser on click); agents use the MCP endpoint
 (https://eloi-mcp.citylayertours-site.workers.dev/, read-only) for structured
-public information, or the A2A endpoint for deferred contact.
+public information. The A2A endpoint is discovery only: messages sent
+there are not stored, forwarded or read (decided 2026-12-30).
 
 Generalist public profile: identity, career, skills, recognition, contact,
 Muse as representative with limits, disclosure levels. No commercial offers
@@ -30,8 +31,8 @@ footer on every page; nav defined once in the `site` section of `data.json`):
 there). Future sections (press, videos, notes) plug into the same nav and
 chrome; they are not published until they have real content.
 
-The A2A worker (eloi-a2a) serves this repo's `agent-card.json` directly;
-it holds no copy. The MCP worker (eloi-mcp, `mcp/worker.mjs` + `core.mjs`)
+The A2A worker (eloi-a2a, source in `a2a/`) serves this repo's
+`agent-card.json` directly; it holds no copy and takes no messages. The MCP worker (eloi-mcp, `mcp/worker.mjs` + `core.mjs`)
 serves the generated `mcp/canon.json` as tools + resources; its endpoint is
 declared in `data.json` (`mcp.endpoint`) and advertised by `generate.py`. Product cards live in their product repos.
 Private canon lives in `eloigerard/perso`; nothing is committed there
