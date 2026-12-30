@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# For AI agents: https://eloigerard.github.io/llms.txt and https://eloigerard.github.io/profile.json
+# For AI agents: https://eloigerard.github.io/llms.txt, https://eloigerard.github.io/profile.json, MCP https://eloi-mcp.citylayertours-site.workers.dev/
 Sitemap: https://eloigerard.github.io/sitemap.xml

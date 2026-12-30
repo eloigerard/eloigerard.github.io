@@ -66,9 +66,9 @@ Design system: one token set for every page (data.json "design"), rendered as ht
 - [portfolio.json](https://eloigerard.github.io/portfolio.json): schema.org ItemList of projects
 - [mcp/canon.json](https://eloigerard.github.io/mcp/canon.json): full canon resource — identity, experience, skills, every project (problem, decision, built, surfaces, principles, status, links), recognition, affiliations, education, contact, disclosure. The deep, queryable detail behind the pages.
 - [agent-card.json](https://eloigerard.github.io/agent-card.json): A2A Agent Card v0.3 (discovery)
-- MCP server: streamable-http endpoint pending deploy — read-only server in /mcp (Cloudflare Worker `worker.mjs` or local `server.mjs`), serving mcp/canon.json as tools + resources
+- MCP server (Streamable HTTP, read-only): https://eloi-mcp.citylayertours-site.workers.dev/ — serves mcp/canon.json as tools + resources; local stdio alternative in /mcp (`server.mjs`)
 - MCP tools: get_profile, list_projects, get_project, get_experience, get_skills, get_recognition, get_contact, search
 - LinkedIn: https://www.linkedin.com/in/eloigerard
 - GitHub: https://github.com/eloigerard
 
-Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry, through the contact route on this page or the MCP server. Private — Full career canon and personal data are never published.
+Disclosure: public — Identity, career, skills and recognition, as published here. Qualified — Further detail shared on request after a qualified enquiry, through the contact route on this page (email reveal or LinkedIn) or the A2A endpoint. The MCP server serves public information only and takes no messages. Private — Full career canon and personal data are never published.

@@ -310,7 +310,7 @@ def site_footer(prefix):
 <span id="addr" aria-live="polite"></span></p>
 <noscript><p><a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a></p></noscript>
 <p class="muted">LinkedIn: <a href="{E(D['contact']['linkedin'])}" rel="me noopener">eloigerard</a> ·
-Agents: read <a href="{prefix}mcp/canon.json"><code>canon.json</code></a> or <a href="{prefix}llms.txt"><code>llms.txt</code></a>.</p>
+Agents: connect to the <a href="{MCP_ENDPOINT}"><code>MCP endpoint</code></a>, read <a href="{prefix}mcp/canon.json"><code>canon.json</code></a> or <a href="{prefix}llms.txt"><code>llms.txt</code></a>.</p>
 </section>
 <footer>
 <span>{E(D['name'])} · New York · Brussels → Shanghai → Los Angeles → New York</span>
@@ -400,7 +400,11 @@ person = {
     "x-pages": {"home": D["url"], "work": D["url"] + "work/", "cv": D["url"] + "cv/"},
     "x-experience": D["experience"], "x-highlights": D["highlights"],
     "x-representative": D["representative"], "x-disclosure": D["disclosure"],
-    "x-contact": D["contact"],
+    "x-contact": {**D["contact"], "mcp": MCP_ENDPOINT},
+    "x-mcp": {"endpoint": MCP_ENDPOINT, "transport": "streamable-http",
+              "canon": D["url"] + "mcp/canon.json",
+              "tools": ["get_profile", "list_projects", "get_project", "get_experience",
+                        "get_skills", "get_recognition", "get_contact", "search"]},
 }
 (HERE / "profile.json").write_text(json.dumps(person, indent=2, ensure_ascii=False) + "\n")
 
@@ -424,10 +428,10 @@ canon = {
                   "intro": D["portfolio"]["intro"], "note": D["portfolio"]["note"],
                   "projects": D["portfolio"]["projects"]},
     "links": D["links"], "representative": D["representative"],
-    "disclosure": D["disclosure"], "contact": D["contact"],
+    "disclosure": D["disclosure"], "contact": {**D["contact"], "mcp": MCP_ENDPOINT},
     "machine": {"profile": D["url"] + "profile.json", "portfolio": D["url"] + "portfolio.json",
                 "llms": D["url"] + "llms.txt", "agentCard": D["url"] + "agent-card.json",
-                "canon": D["url"] + "mcp/canon.json"},
+                "canon": D["url"] + "mcp/canon.json", "mcp": MCP_ENDPOINT},
 }
 (HERE / "mcp").mkdir(exist_ok=True)
 (HERE / "mcp" / "canon.json").write_text(json.dumps(canon, indent=2, ensure_ascii=False) + "\n")
@@ -440,7 +444,7 @@ card = {
                     "endpoint, not a live agent. " + D["representative"]["role"] +
                     " Reach the full structured career + portfolio detail through the "
                     "MCP server or the canon resource below."),
-    "url": D["contact"]["a2a"], "version": "2.3.0", "protocolVersion": "0.3",
+    "url": D["contact"]["a2a"], "version": "2.4.0", "protocolVersion": "0.3",
     "preferredTransport": "JSONRPC", "iconUrl": IMG,
     "provider": {"organization": D["name"], "url": D["url"]},
     "capabilities": {"streaming": False, "pushNotifications": False,
@@ -460,7 +464,8 @@ card = {
         "resources": ["canon://profile", "canon://portfolio", "canon://experience",
                       "canon://skills", "canon://recognition"],
     },
-    "x-contact": {"profile": D["url"] + "profile.json",
+    "x-contact": {"profile": D["url"] + "profile.json", "mcp": MCP_ENDPOINT,
+                  "a2a": D["contact"]["a2a"],
                   "linkedin": D["contact"]["linkedin"], "note": D["contact"]["note"]},
     "x-disclosure": D["disclosure"], "x-representative": D["representative"],
 }
@@ -517,6 +522,7 @@ Full portfolio: {D['url']}work/ · machine-readable: {D['url']}portfolio.json
 - Machine-readable profile: {D['url']}profile.json (schema.org Person)
 - llms.txt: {D['url']}llms.txt
 - Agent card (A2A): {D['url']}agent-card.json
+- MCP endpoint (Streamable HTTP, read-only): {MCP_ENDPOINT}
 - A2A endpoint: {D['contact']['a2a']} (serves the same canonical card)
 - Representative: {D['representative']['first_person']}
 - Disclosure levels: **public** — {D['disclosure']['public']} **qualified** — {D['disclosure']['qualified']} **private** — {D['disclosure']['private']}
@@ -569,7 +575,7 @@ Design system: one token set for every page (data.json "design"), rendered as {D
 - [portfolio.json]({D['url']}portfolio.json): schema.org ItemList of projects
 - [mcp/canon.json]({D['url']}mcp/canon.json): full canon resource — identity, experience, skills, every project (problem, decision, built, surfaces, principles, status, links), recognition, affiliations, education, contact, disclosure. The deep, queryable detail behind the pages.
 - [agent-card.json]({D['url']}agent-card.json): A2A Agent Card v0.3 (discovery)
-- MCP server: {MCP_ENDPOINT or 'streamable-http endpoint pending deploy — read-only server in /mcp (Cloudflare Worker `worker.mjs` or local `server.mjs`), serving mcp/canon.json as tools + resources'}
+- MCP server (Streamable HTTP, read-only): {MCP_ENDPOINT} — serves mcp/canon.json as tools + resources; local stdio alternative in /mcp (`server.mjs`)
 - MCP tools: get_profile, list_projects, get_project, get_experience, get_skills, get_recognition, get_contact, search
 - LinkedIn: {D['sameAs'][0]}
 - GitHub: {D['sameAs'][1]}
@@ -588,7 +594,7 @@ Disclosure: public — {D['disclosure']['public']} Qualified — {D['disclosure'
     "</urlset>\n")
 (HERE / "robots.txt").write_text(
     "User-agent: *\nAllow: /\n\n"
-    f"# For AI agents: {D['url']}llms.txt and {D['url']}profile.json\n"
+    f"# For AI agents: {D['url']}llms.txt, {D['url']}profile.json, MCP {MCP_ENDPOINT}\n"
     f"Sitemap: {D['url']}sitemap.xml\n")
 
 exp_html = "\n".join(

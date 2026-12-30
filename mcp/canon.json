@@ -403,18 +403,20 @@
   "disclosure": {
     "private": "Full career canon and personal data are never published.",
     "public": "Identity, career, skills and recognition, as published here.",
-    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page or the MCP server."
+    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page (email reveal or LinkedIn) or the A2A endpoint. The MCP server serves public information only and takes no messages."
   },
   "contact": {
-    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: read the published canon (mcp/canon.json) or connect through the MCP server. Contact is deferred, not real-time; replies are prepared by Muse and approved by Eloi.",
+    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: connect to the MCP endpoint for structured public information, read the published canon (mcp/canon.json), or use the A2A endpoint. Contact is deferred, not real-time; replies are prepared by Muse and approved by Eloi.",
     "a2a": "https://eloi-a2a.citylayertours-site.workers.dev/",
-    "linkedin": "https://www.linkedin.com/in/eloigerard"
+    "linkedin": "https://www.linkedin.com/in/eloigerard",
+    "mcp": "https://eloi-mcp.citylayertours-site.workers.dev/"
   },
   "machine": {
     "profile": "https://eloigerard.github.io/profile.json",
     "portfolio": "https://eloigerard.github.io/portfolio.json",
     "llms": "https://eloigerard.github.io/llms.txt",
     "agentCard": "https://eloigerard.github.io/agent-card.json",
-    "canon": "https://eloigerard.github.io/mcp/canon.json"
+    "canon": "https://eloigerard.github.io/mcp/canon.json",
+    "mcp": "https://eloi-mcp.citylayertours-site.workers.dev/"
   }
 }

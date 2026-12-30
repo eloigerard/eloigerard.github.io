@@ -10,9 +10,23 @@ secrets. It just serves one JSON file.
 `canon.json` is **generated** by `../generate.py` from `../data.json`. Never hand-edit it.
 Edit `data.json`, run `python3 generate.py`, and every MCP response updates automatically.
 
-## Two ways to run
+## Remote endpoint (deployed)
 
-### 1. Local stdio (zero hosting)
+**https://eloi-mcp.citylayertours-site.workers.dev/** — Streamable HTTP, read-only,
+no auth. Point any MCP client at it:
+
+```json
+{ "mcpServers": { "eloigerard": { "url": "https://eloi-mcp.citylayertours-site.workers.dev/" } } }
+```
+
+It runs as the `eloi-mcp` Cloudflare Worker (`worker.mjs` + `core.mjs`, optional env
+`CANON_URL`, defaults to `https://eloigerard.github.io/mcp/canon.json`, cached 5 min).
+The endpoint is declared once in `data.json → mcp.endpoint`; `generate.py` advertises
+it on the site, in `llms.txt`, `profile.json`, `canon.json` and the A2A agent card.
+Redeploy the Worker only when `worker.mjs`/`core.mjs` change — content updates flow
+through `canon.json` automatically.
+
+## Local stdio (alternative, zero hosting)
 ```
 node mcp/server.mjs
 ```
@@ -21,12 +35,6 @@ No dependencies (Node 18+). Point any MCP client at it:
 { "mcpServers": { "eloigerard": { "command": "node", "args": ["/ABS/PATH/mcp/server.mjs"] } } }
 ```
 
-### 2. Remote (Cloudflare Worker — Streamable HTTP)
-Create a Worker, paste `worker.mjs` **and** `core.mjs` (or bundle them), optional env
-`CANON_URL` (defaults to `https://eloigerard.github.io/mcp/canon.json`). Then set the
-endpoint in `data.json → mcp.endpoint` and regenerate, so the site, `llms.txt` and the
-A2A agent card advertise the live URL.
-
 ## Tools
 `get_profile` · `list_projects` · `get_project(id)` · `get_experience` · `get_skills` ·
 `get_recognition` · `get_contact` · `search(query)`
@@ -34,7 +42,16 @@ A2A agent card advertise the live URL.
 ## Resources
 `canon://profile` · `canon://portfolio` · `canon://experience` · `canon://skills` · `canon://recognition`
 
-## Verify locally
+## Verify
+
+Remote:
+```
+curl -s https://eloi-mcp.citylayertours-site.workers.dev/ \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_projects"}}'
+```
+
+Locally:
 ```
 printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
   '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"list_projects"}}' \
