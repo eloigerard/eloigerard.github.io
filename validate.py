@@ -339,6 +339,8 @@ check({t["id"] for t in _snap["testimonials"]} ==
 check(all(m.get("publish") == "ready" and m.get("rights") in ("own", "client_official")
           for m in _snap["media"]),
       "v14: snapshot media must be publish-ready with own/client_official rights")
+check(all("pricing" not in (m.get("id", "") + m.get("role", "")) for m in _snap["media"]),
+      "v14: pricing media metadata must not enter the public snapshot")
 check(all("path" not in m for m in _snap["media"]),
       "v14: internal media paths must not enter the public snapshot")
 # Press: own case studies, store listings and the LinkedIn profile stay out

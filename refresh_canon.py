@@ -98,6 +98,7 @@ def build_snapshot(src, refs):
                       "publish", "work_ids", "event_ids"])
              for m in src["media"]
              if m.get("publish") == "ready"
+             and "pricing" not in (m.get("id", "") + m.get("role", ""))
              and not (set(m.get("work_ids", [])) & FORBIDDEN_WORKS)]
     logos = {}
     for key, logo in src["logos"].items():

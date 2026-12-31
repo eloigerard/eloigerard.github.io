@@ -11,7 +11,7 @@
       "works": 24,
       "events": 10,
       "people": 2,
-      "media": 57,
+      "media": 55,
       "press": 13,
       "testimonials": 3,
       "positions": 8,
@@ -1042,30 +1042,6 @@
       "kind": "screenshot",
       "dims": "1440x2350",
       "role": "web-how-it-works-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-pricing-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-pricing",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-pricing-full",
-      "kind": "screenshot",
-      "dims": "1440x3162",
-      "role": "web-pricing-full",
       "credit": "capture Playwright 2026-12-31",
       "rights": "own",
       "publish": "ready",
