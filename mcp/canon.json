@@ -2,9 +2,9 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Eloi Gerard",
-  "jobTitle": "Creator/designer — XR, smart glasses and co-present group experiences",
+  "jobTitle": "Creative Technologist — XR, smart glasses & AI agents",
   "headline": "Experiences for people who are physically together, augmented by place-anchored media, live voice and personal AI agents.",
-  "description": "Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.",
+  "description": "Creative technologist designing experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.",
   "url": "https://eloigerard.github.io/",
   "image": "https://eloigerard.github.io/eloi.jpg",
   "address": {
@@ -20,14 +20,15 @@
   "languages": "French native, English fluent. Mandarin Chinese and Dutch: passive knowledge only.",
   "keywords": [
     "Eloi Gerard",
+    "creative technologist",
+    "product design",
+    "interaction design",
     "XR",
     "smart glasses",
+    "AI agents",
     "co-present group experiences",
     "immersive storytelling",
-    "AI agents",
     "MCP",
-    "A2A",
-    "creative technologist",
     "live guided tours",
     "New York",
     "Shanghai"
@@ -42,7 +43,7 @@
   "about": [
     "I design and produce experiences for co-present groups: a human host, people in the same place, and shared attention augmented by media anchored to that place, live captions and translation, smart glasses, and personal AI agents.",
     "My work sits where XR, live guided formats and AI agents meet. It has taken me from Brussels to Shanghai, where I co-founded the immersive studio CrowsNest XR, then to Los Angeles and New York, where I am building Immersia, a live guided-tour platform now in field testing.",
-    "Muse, my personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by me before sending. No real-time response is promised, and Muse does not commit me on price, money, contracts or dates without my explicit approval."
+    "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval."
   ],
   "highlights": [
     "Co-founded CrowsNest XR in Shanghai (2015–2021), called by Labbrand in 2016 the leading VR agency in China",
@@ -109,13 +110,15 @@
   ],
   "skills": [
     {
-      "description": "Live guided formats and group experiences, place-anchored media, immersive storytelling, live captions and AI translation, human-hosted experiences augmented by personal agents.",
+      "description": "Product and interaction design for live guided formats and group experiences: place-anchored media, immersive storytelling, live captions and AI translation, human-hosted experiences augmented by personal agents.",
       "id": "co-present-experience-design",
       "name": "Co-present and live experience design",
       "tags": [
         "co-present-group-experiences",
         "live-experiences",
-        "immersive-storytelling"
+        "immersive-storytelling",
+        "product-design",
+        "interaction-design"
       ]
     },
     {
@@ -184,8 +187,8 @@
   "portfolio": {
     "title": "Selected work",
     "headline": "Designing for shared attention.",
-    "intro": "Five projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear — and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.",
-    "note": "Roles are stated exactly. Executive-producer credits are not presented as interface design; the product-design proof is in Immersia and Anna.",
+    "intro": "One flagship case study and four supporting projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear, and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.",
+    "note": "Immersia is the flagship case study and carries the product-design proof. Supporting roles are stated exactly; executive-producer credits are not presented as interface design.",
     "projects": [
       {
         "id": "immersia",
@@ -254,7 +257,8 @@
             "label": "City Layer Tours",
             "url": "https://www.citylayertours.com/"
           }
-        ]
+        ],
+        "tier": "flagship"
       },
       {
         "id": "anna",
@@ -284,7 +288,8 @@
             "label": "The Ghost Howls",
             "url": "https://skarredghost.com/2020/12/22/crowsnests-anna-ar-hospitality-hotels/"
           }
-        ]
+        ],
+        "tier": "supporting"
       },
       {
         "id": "bhutan",
@@ -309,7 +314,8 @@
             "label": "Watch the 360° film",
             "url": "https://youtu.be/2Oy3NXFyMig"
           }
-        ]
+        ],
+        "tier": "supporting"
       },
       {
         "id": "drift-king",
@@ -338,7 +344,8 @@
             "label": "Case study",
             "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
           }
-        ]
+        ],
+        "tier": "supporting"
       },
       {
         "id": "under-the-skin",
@@ -367,7 +374,8 @@
             "label": "MIT Docubase",
             "url": "https://docubase.mit.edu/project/under-the-skin/"
           }
-        ]
+        ],
+        "tier": "supporting"
       }
     ]
   },
@@ -395,8 +403,8 @@
   ],
   "representative": {
     "name": "Muse",
-    "role": "Muse, Eloi Gerard's personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by Eloi before sending. No real-time response is promised. Muse does not commit Eloi on price, money, contracts or dates without his explicit approval.",
-    "first_person": "Muse, my personal agent, helps with first contact on a deferred basis. Messages are reviewed in batches; replies are prepared by Muse and approved by me before sending. No real-time response is promised, and Muse does not commit me on price, money, contracts or dates without my explicit approval.",
+    "role": "The best way to reach Eloi is the email reveal on this page, or LinkedIn. Muse, his personal agent, helps prepare replies; nothing is sent or committed on price, money, contracts or dates without Eloi's approval.",
+    "first_person": "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval.",
     "mode": "deferred",
     "real_time_response": false
   },

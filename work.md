@@ -2,9 +2,9 @@
 
 ## Designing for shared attention.
 
-Five projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear — and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.
+One flagship case study and four supporting projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear, and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.
 
-Roles are stated exactly. Executive-producer credits are not presented as interface design; the product-design proof is in Immersia and Anna.
+Immersia is the flagship case study and carries the product-design proof. Supporting roles are stated exactly; executive-producer credits are not presented as interface design.
 
 ## 01 · Immersia — A live presence system for guided groups
 
