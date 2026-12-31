@@ -118,7 +118,7 @@ transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .card h3{margin:0 0 var(--space-sm)}.card p{margin:0}
 button{font-family:var(--font-sans);font-size:.95rem;font-weight:var(--weight-semibold);
-background:var(--color-accent);color:var(--color-on-accent);border:0;border-radius:var(--radius-pill);
+background:transparent;color:var(--color-accent);border:.5px solid var(--color-accent);border-radius:var(--radius-pill);
 padding:.62rem 1.35rem;cursor:pointer;
 transition:transform .15s ease,box-shadow .22s ease,background .2s ease}
 button:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -337,7 +337,7 @@ color:var(--color-muted);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-pill);padding:.32rem .8rem;font-weight:var(--weight-semibold);
 text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
 .station-nav a[aria-current="page"],.station-nav button[aria-current="true"]{
-color:var(--color-on-accent);background:var(--color-accent);border-color:var(--color-accent)}
+color:var(--color-accent)}
 .world-hint{position:fixed;z-index:10;left:50%;bottom:var(--space-lg);transform:translateX(-50%);
 font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-muted);
 background:color-mix(in oklab,var(--color-surface),transparent 22%);
@@ -401,6 +401,77 @@ body.world-solid .world-bg,body.world-solid .world-veil{display:none}
 body.world-solid .panel{background:var(--color-bg-soft)}
 @media(prefers-reduced-motion:reduce){.world-bg canvas,.world-media video,.world-media img{transition:none}
 html:has(body.world){scroll-snap-type:none}}
+
+/* v9 (Eloi 2026-12-31): no hint; menu in exact D9 language (text + fine
+   rule, NO filled gold pill — the fill read as bright yellow); wider fluid
+   proportions; canon media formatted by one automatic system. */
+.world-hint{display:none!important}
+.station-nav a,.station-nav button{background:transparent;border:0;border-radius:0;
+box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+color:var(--color-muted);font-weight:var(--weight-regular);
+padding:.16rem 0 .16rem .75rem;position:relative;text-align:left;line-height:1.3}
+.station-nav a::before,.station-nav button::before{content:"";position:absolute;
+left:0;top:50%;width:1px;height:0;background:var(--color-accent);
+transform:translateY(-50%);transition:height .25s ease}
+.station-nav a:hover,.station-nav button:hover{color:var(--color-text)}
+.station-nav a[aria-current="page"],.station-nav button[aria-current="true"],
+.station-nav button.nav-subhead[aria-current="true"]{background:transparent;
+color:var(--color-accent);border-color:transparent;font-weight:var(--weight-medium)}
+.station-nav a[aria-current="page"]::before,
+.station-nav button[aria-current="true"]::before{height:1.05em}
+.station-nav .nav-brand{padding-left:0;color:var(--color-text);font-weight:var(--weight-medium)}
+.station-nav .nav-brand::before{display:none}
+.station-nav .nav-sub,.station-nav .nav-subsub{border-left:.5px solid var(--color-line);
+margin-left:.35rem;padding-left:.55rem}
+button#reveal{background:transparent;color:var(--color-accent);
+border:.5px solid var(--color-accent);border-radius:var(--radius-pill)}
+button#reveal:hover{background:color-mix(in oklab,var(--color-accent),transparent 88%)}
+/* Fluid proportions: wider central column, place still present at edges */
+.station{padding:clamp(1.25rem,4vh,3rem) clamp(1.5rem,6vw,7rem)
+clamp(1.25rem,4vh,3rem) calc(var(--layout-gutter) + clamp(10.5rem,15vw,13.5rem))}
+.panel{width:100%;max-width:clamp(44rem,64vw,58rem);
+padding:clamp(1.75rem,4.5vh,3.25rem) clamp(2rem,4vw,4rem)}
+.panel--wide{max-width:clamp(48rem,70vw,64rem)}
+.panel .lede{max-width:56ch}
+.panel .video-embed{width:min(100%,26rem)}
+.hero-grid img{width:clamp(9rem,16vw,15rem);height:clamp(9rem,16vw,15rem)}
+@media(min-width:1800px){.panel{max-width:62rem}.panel--wide{max-width:68rem}}
+@media(max-width:1100px){.station{padding-left:calc(var(--layout-gutter) + 10rem)}
+.panel{max-width:min(52rem,100%)}}
+/* Canon media: one automatic format — D9 grade, constant ratio, discreet
+   caption, lazy. Config lives in data.json; curation cleanup comes later. */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+gap:var(--space-md);margin:var(--space-lg) 0 0}
+.media-card{display:block;text-decoration:none;color:var(--color-text);
+border:.5px solid var(--color-line);border-radius:var(--radius-panel);
+overflow:hidden;background:color-mix(in oklab,var(--color-surface),transparent 35%)}
+.media-card .media-thumb{aspect-ratio:16/9;overflow:hidden;background:var(--color-bg-soft)}
+.media-card img{width:100%;height:100%;object-fit:cover;display:block;
+filter:grayscale(1) contrast(1.08) brightness(.82);transition:filter .35s ease,transform .5s ease}
+.media-card:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95);transform:scale(1.03)}
+.media-card .media-body{padding:var(--space-sm) var(--space-md) var(--space-md)}
+.media-card .media-kind{font-size:var(--text-eyebrow);letter-spacing:var(--tracking-wide);
+text-transform:uppercase;color:var(--color-accent);margin:0 0 .3rem}
+.media-card .media-title{font-size:.98rem;line-height:1.35;margin:0;font-weight:var(--weight-regular)}
+.media-card .media-meta{font-size:.74rem;color:var(--color-muted);margin:.3rem 0 0}
+.media-card figure{padding:var(--space-md);border:0;background:transparent}
+.media-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));
+gap:var(--space-sm);margin:var(--space-lg) 0 0}
+@media(orientation:portrait){
+.station{padding:var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 6.4rem)}
+.panel{max-width:100%;padding:var(--space-md) var(--space-lg)}
+.station-nav a,.station-nav button{padding:.14rem 0 .14rem .55rem}
+.media-grid,.media-strip{grid-template-columns:1fr 1fr;gap:var(--space-sm)}
+.media-card .media-thumb{aspect-ratio:2.7/1}
+.media-card .media-body{padding:.4rem .6rem .55rem}
+.media-card .media-title{font-size:.78rem;line-height:1.28}
+.media-card .media-meta{display:none}
+.panel .station-title{font-size:1.9rem}
+.panel .lede{font-size:1rem}
+.panel h1{font-size:2.6rem;margin:0 0 var(--space-md)}
+.panel .hero-grid img{width:6.2rem;height:6.2rem}
+.panel .site-footer{font-size:.62rem;line-height:1.35;margin-top:var(--space-md)}
+.panel .site-footer nav{gap:.25rem .5rem;font-size:.62rem}}
 @media print{html:has(body.world){scroll-snap-type:none}
 .world-bg,.world-veil,.station-nav,.world-hint,.site-footer{display:none!important}
 body.world main{position:static}
@@ -693,13 +764,13 @@ def footer_html(prefix, solid=False, page="home"):
     return f"""<footer class="site-footer">
 <p>{E(D['footer']['note'])}</p>
 <nav aria-label="Machine-readable">
-<a href="{prefix}llms.txt"><code>llms.txt</code></a>
-<a href="{prefix}profile.json"><code>profile.json</code></a>
-<a href="{prefix}portfolio.json"><code>portfolio.json</code></a>
-<a href="{prefix}mcp/canon.json"><code>mcp/canon.json</code></a>
-<a href="{prefix}agent-card.json"><code>agent-card.json</code></a>
-<a href="{MCP_ENDPOINT}"><code>MCP endpoint</code></a>
-<a href="{prefix}sitemap.xml"><code>sitemap.xml</code></a>
+<a href="{prefix}llms.txt" target="_blank" rel="noopener noreferrer"><code>llms.txt</code></a>
+<a href="{prefix}profile.json" target="_blank" rel="noopener noreferrer"><code>profile.json</code></a>
+<a href="{prefix}portfolio.json" target="_blank" rel="noopener noreferrer"><code>portfolio.json</code></a>
+<a href="{prefix}mcp/canon.json" target="_blank" rel="noopener noreferrer"><code>mcp/canon.json</code></a>
+<a href="{prefix}agent-card.json" target="_blank" rel="noopener noreferrer"><code>agent-card.json</code></a>
+<a href="{MCP_ENDPOINT}" target="_blank" rel="noopener noreferrer"><code>MCP endpoint</code></a>
+<a href="{prefix}sitemap.xml" target="_blank" rel="noopener noreferrer"><code>sitemap.xml</code></a>
 </nav>
 {credit}
 </footer>"""
@@ -728,6 +799,27 @@ if (revealBtn) revealBtn.addEventListener('click', function () {{
 def site_footer(prefix, extra_script=""):
     return footer_html(prefix) + closing_scripts(extra_script)
 
+
+
+# ---------- Canon media, formatted by default (v9) ----------
+# Every media item already in the canon (project links/videos, press items,
+# place photos, elsewhere links) renders through ONE card system: D9 grade,
+# 16/9 thumb, discreet caption, lazy, external = new window. Duplicates and
+# items without a real source URL are filtered automatically. Eloi curates
+# the content properly later; this is the clean default (data.json-driven).
+def media_card(url, kind, title, meta="", thumb="", prefix=""):
+    img = (f'<div class="media-thumb"><img src="{E(thumb)}" alt="" loading="lazy" '
+           f'decoding="async"></div>') if thumb else ""
+    return (f'<a class="media-card" href="{E(url)}" target="_blank" '
+            f'rel="noopener noreferrer">{img}<div class="media-body">'
+            f'<p class="media-kind">{E(kind)}</p>'
+            f'<p class="media-title">{E(title)}</p>'
+            + (f'<p class="media-meta">{E(meta)}</p>' if meta else "")
+            + '</div></a>')
+
+def place_thumb(page_key, prefix=""):
+    pl = BG_PLACES.get(page_key) or {}
+    return (prefix + pl["image"]) if pl.get("image") else ""
 
 # World shell: left station menu (pages + stations), no top bar.
 PAGES = [("Home", "", "home"), ("Work", "work/", "work"), ("Press", "press/", "press"),
@@ -761,7 +853,7 @@ def world_nav(prefix, page, sections, extra_sub=()):
                 for egrp, elab, ehref in extra_sub:
                     if egrp == grp and (i + 1 >= len(sections) or
                                         (sections[i + 1][4] if len(sections[i + 1]) > 4 else None) != grp):
-                        items.append(f'<a href="{prefix}{ehref}">{E(elab)}</a>')
+                        items.append(f'<a href="{prefix}{ehref}" target="_blank" rel="noopener noreferrer">{E(elab)}</a>')
             if open_group is not None:
                 items.append("</span></span>")
             group += f'<span class="nav-sub">{"".join(items)}</span>'
@@ -769,8 +861,7 @@ def world_nav(prefix, page, sections, extra_sub=()):
         groups.append(group)
     return (f'<nav class="station-nav" aria-label="Site and stations">'
             f'<a class="nav-brand" href="{prefix or "./"}">{E(D["name"])}</a>'
-            + "".join(groups) + '</nav>'
-            '<p class="world-hint" aria-hidden="true">Scroll to move through the place · drag to look around</p>')
+            + "".join(groups) + '</nav>')
 
 def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra_sub=()):
     """sections: [(label, id, html, wide[, group])]. The discreet footer rides
@@ -1090,7 +1181,7 @@ skills_html = "\n".join(
     f'<article class="card"><h3>{E(s["name"])}</h3><p>{E(s["description"])}</p></article>'
     for s in D["skills"])
 links_html = "\n".join(
-    f'<li><a href="{E(l["url"])}" rel="me noopener">{E(l["label"])}</a></li>'
+    f'<li><a href="{E(l["url"])}" target="_blank" rel="me noopener noreferrer">{E(l["label"])}</a></li>'
     for l in D["links"])
 about_html = "\n".join(f"<p>{E(p)}</p>" for p in D["about"])
 ld = json.dumps(person, ensure_ascii=False).replace("</", "<\\/")
@@ -1106,7 +1197,7 @@ flagship = next(p for p in D["portfolio"]["projects"] if p.get("tier") == "flags
 if MCP_ENDPOINT:
     mcp_line = f'<a href="{E(MCP_ENDPOINT)}"><code>MCP endpoint</code></a> — Streamable HTTP, read-only'
 else:
-    mcp_line = ('<a href="https://github.com/eloigerard/eloigerard.github.io/tree/main/mcp">'
+    mcp_line = ('<a href="https://github.com/eloigerard/eloigerard.github.io/tree/main/mcp" target="_blank" rel="noopener noreferrer">'
                 '<code>MCP server</code></a> — read-only; deploy the Worker or run stdio locally')
 
 flat_index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile") \
@@ -1146,7 +1237,7 @@ technology that knows when to appear.</p>
 </section>
 
 <section class="block" aria-labelledby="agents">
-<p class="muted">Machine-readable profile for agents and AI: <a href="llms.txt"><code>llms.txt</code></a> · <a href="mcp/canon.json"><code>mcp/canon.json</code></a> · {mcp_line}.</p>
+<p class="muted">Machine-readable profile for agents and AI: <a href="llms.txt" target="_blank" rel="noopener noreferrer"><code>llms.txt</code></a> · <a href="mcp/canon.json" target="_blank" rel="noopener noreferrer"><code>mcp/canon.json</code></a> · {mcp_line}.</p>
 </section>
 """ + site_footer("")
 
@@ -1207,6 +1298,16 @@ home_sections = [
 <ol class="journey">
 {journey_short_html}
 </ol>""", False),
+    ("Places", "places", f"""
+<p class="eyebrow">Places</p>
+<h2 class="station-title">The cities, at night</h2>
+<div class="media-grid">
+{media_card("https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg", "Shanghai · 2015–2021", "CrowsNest XR films", "YouTube channel", place_thumb("work"))}
+{media_card("https://getimmersia.com/", "New York · now", "Immersia in the field", "getimmersia.com", place_thumb("home"))}
+{media_card("https://www.citylayertours.com/", "New York · field brand", "City Layer Tours", "citylayertours.com", place_thumb("contact"))}
+{media_card("https://www.labbrand.com/news/lab-news/labbrand-develops-brand-strategy-and-chinese-brand-identities-for-thomas-cook-group-and-its-brands.html", "Shanghai · 2016", "Labbrand VR seminar", "labbrand.com", place_thumb("education"))}
+</div>
+""", True),
     ("About", "about", f"""
 <p class="eyebrow">About</p>
 <h2 class="station-title">A guide, augmented</h2>
@@ -1363,7 +1464,7 @@ projects_html = ""
 project_sections = []
 for p in PF["projects"]:
     built = "\n".join(f"<li>{E(b)}</li>" for b in p["built"])
-    links = "".join(f'<a href="{E(l["url"])}" rel="noopener">{E(l["label"])} ↗</a>' for l in p["links"])
+    links = "".join(f'<a href="{E(l["url"])}" target="_blank" rel="noopener noreferrer">{E(l["label"])} ↗</a>' for l in p["links"])
     tier = p.get("tier", "supporting")
     short = p["title"].split(":")[0].replace("The Drift King", "Drift King")
     if p.get("video"):
@@ -1423,6 +1524,24 @@ for p in PF["projects"]:
 </article>""", False, short))
     else:
         project_sections.append(("Built", p["id"] + "-built", _built, False, short))
+    _cards = []
+    if p.get("video"):
+        _cards.append(media_card(
+            "https://www.youtube.com/watch?v=" + p["video"]["youtube"],
+            "Video", p["video"]["title"], "YouTube",
+            "https://i.ytimg.com/vi/" + p["video"]["youtube"] + "/hqdefault.jpg"))
+    _seen = set()
+    for _l in p["links"]:
+        if _l["url"] in _seen: continue
+        _seen.add(_l["url"])
+        _cards.append(media_card(_l["url"], "Link", _l["label"],
+                                 _l["url"].split("/")[2]))
+    project_sections.append(("Media", p["id"] + "-media", f"""
+<article class="project project--{tier}">
+<p class="eyebrow">{E(short)} · media</p>
+<h2 class="station-title">Watch, read, visit</h2>
+<div class="media-grid">{''.join(_cards)}</div>
+</article>""", True, short))
 
 work_sections = [
     ("Work", "work", f"""
@@ -1450,8 +1569,8 @@ else:
 <p class="note">{E(PF['note'])}</p>
 </section>
 {projects_html}
-<p class="muted">Machine-readable: <a href="{D['url']}portfolio.json"><code>portfolio.json</code></a> ·
-<a href="{D['url']}work.md"><code>work.md</code></a> — same facts.</p>
+<p class="muted">Machine-readable: <a href="{D['url']}portfolio.json" target="_blank" rel="noopener noreferrer"><code>portfolio.json</code></a> ·
+<a href="{D['url']}work.md" target="_blank" rel="noopener noreferrer"><code>work.md</code></a> — same facts.</p>
 """ + site_footer("../")
 (HERE / "work").mkdir(exist_ok=True)
 (HERE / "work" / "index.html").write_text(work_html)
@@ -1465,7 +1584,7 @@ principles_html = "\n".join(
     f'<li><h3>{E(s["name"])}</h3><p>{E(s["detail"])}</p></li>'
     for s in im["principles"])
 built_html = "\n".join(f"<li>{E(b)}</li>" for b in im["built"])
-links_html = "".join(f'<a href="{E(l["url"])}" rel="noopener">{E(l["label"])} ↗</a>' for l in im["links"])
+links_html = "".join(f'<a href="{E(l["url"])}" target="_blank" rel="noopener noreferrer">{E(l["label"])} ↗</a>' for l in im["links"])
 im_ld = {"@context": "https://schema.org", **project_ld(im), "url": WORK_URL + "immersia/"}
 im_sections = [
     ("Immersia", "immersia", f"""
@@ -1501,6 +1620,14 @@ im_sections = [
 groups on real streets are the test bed, including smart-glasses early access, which stays
 very experimental.</p>
 <p class="links">{links_html}</p>""", False, "Immersia"),
+    ("Media", "media", f"""
+<p class="eyebrow">Immersia · media</p>
+<h2 class="station-title">Watch, read, visit</h2>
+<div class="media-grid">
+{media_card("https://getimmersia.com/", "Product", "Immersia", "getimmersia.com", "../../" + place_thumb("home"))}
+{media_card("https://www.citylayertours.com/", "Field brand", "City Layer Tours", "citylayertours.com", "../../" + place_thumb("contact"))}
+{media_card("https://thesanfranciscotribune.com/5-founders-bringing-the-physical-and-digital-worlds-closer-together/", "Press · 2026", "5 Founders, San Francisco Tribune", "thesanfranciscotribune.com", "../../" + place_thumb("expertise"))}
+</div>""", True, "Immersia"),
 ]
 if WORLD:
     immersia_html = assemble_world("../../", "work",
@@ -1542,13 +1669,21 @@ press_sections = [("Press", "press", f"""
 <p class="lede">What others have written and recorded about the work — from Shanghai VR
 to Immersia in New York. Every item links to its source.</p>
 </section>""", False)]
+_press_cards = "".join(
+    media_card(_p["url"], _p["kind"], _p["title"],
+               _p["source"] + " · " + _p["date"]) for _p in D.get("press", []))
+press_sections.append(("All press", "press-all", f"""
+<p class="eyebrow">Press · index</p>
+<h2 class="station-title">All of it, at the source</h2>
+<div class="media-grid">{_press_cards}</div>
+""", True))
 for _p in D.get("press", []):
     press_sections.append((_p["source"].split(" (")[0], "press-" + _p["title"][:24].lower().replace(" ", "-").replace("'", ""), f"""
 <p class="eyebrow">{E(_p['kind'])} · {E(_p['date'])}</p>
 <h2 class="station-title">{E(_p['title'])}</h2>
 <p class="meta">{E(_p['source'])}</p>
 <p class="lede">{E(_p['text'])}</p>
-<p class="links"><a href="{E(_p['url'])}" rel="noopener">Read at the source ↗</a></p>""", False, _p["group"]))
+<p class="links"><a href="{E(_p['url'])}" target="_blank" rel="noopener noreferrer">Read at the source ↗</a></p>""", False, _p["group"]))
 press_ld = {"@context": "https://schema.org", "@type": "ItemList",
             "name": f"{D['name']} — Press", "url": D["url"] + "press/",
             "itemListElement": [{"@type": "ListItem", "position": i + 1,
@@ -1564,7 +1699,12 @@ expertise_sections = [("Expertise", "expertise", f"""
 <h1>Areas of expertise</h1>
 <p class="lede">Four areas, one through-line: people physically together, a place,
 and technology that augments their shared attention.</p>
-</section>""", False)]
+<div class="media-strip">
+{media_card("https://getimmersia.com/", "Live formats", "Immersia", "getimmersia.com", "../" + place_thumb("home"))}
+{media_card("https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg", "XR film", "CrowsNest XR", "YouTube", "../" + place_thumb("work"))}
+{media_card(MCP_ENDPOINT, "AI agents", "Personal MCP server", "read-only canon", "../" + place_thumb("expertise"))}
+</div>
+</section>""", True)]
 for _s in D["skills"]:
     _tags = " · ".join(t.replace("-", " ") for t in _s.get("tags", []))
     expertise_sections.append((_s["name"].split(",")[0], "exp-" + _s["id"], f"""
@@ -1583,7 +1723,11 @@ recognition_sections = [
 <h1>Member, founder, laureate</h1>
 <p class="lede">Affiliations held today, and the work that was selected and awarded
 along the way.</p>
-</section>""", False),
+<div class="media-strip">
+{media_card("https://www.idfa.nl/en/film/6f6cf0e9-5953-4ad5-a230-15c1853ec712/under-the-skin", "Selection", "Under the Skin at IDFA", "idfa.nl", "../" + place_thumb("recognition"))}
+{media_card("https://docubase.mit.edu/project/under-the-skin/", "Archive", "Under the Skin, MIT Docubase", "docubase.mit.edu", "../" + place_thumb("press"))}
+</div>
+</section>""", True),
     ("Television Academy", "tv-academy", f"""
 <p class="eyebrow">Affiliation</p>
 <h2 class="station-title">Television Academy</h2>
@@ -1610,7 +1754,11 @@ education_sections = [("Education", "education", f"""
 <h1>Business, economics, sound</h1>
 <p class="lede">A business education in Belgium, then film and XR learned by
 producing — across Brussels, Shanghai, Los Angeles and New York.</p>
-</section>""", False)]
+<div class="media-strip">
+{media_card("https://www.labbrand.com/news/lab-news/labbrand-develops-brand-strategy-and-chinese-brand-identities-for-thomas-cook-group-and-its-brands.html", "Shanghai · 2016", "Beyond the Virtual Hype", "Labbrand seminar", "../" + place_thumb("education"))}
+{media_card("https://chinaparadigm.com/creating-customer-interactions-immersive-video-content-china/", "Interview · 2020", "China Paradigm podcast", "chinaparadigm.com", "../" + place_thumb("work"))}
+</div>
+</section>""", True)]
 for _e in D["education"]:
     education_sections.append((_e["name"].split()[-1], "edu-" + _e["name"].lower().replace(" ", "-"), f"""
 <p class="eyebrow">Education</p>
@@ -1633,26 +1781,26 @@ contact_sections = [
 <p class="lede">{E(SC.get('contact_intro_short', D['contact_page']['intro']))}</p>
 <p><button type="button" id="reveal">Show my email address</button>
 <span id="addr" aria-live="polite"></span></p>
-<noscript><p><a href="{E(D['contact']['linkedin'])}" rel="me noopener">LinkedIn</a></p></noscript>
-<p class="muted">LinkedIn: <a href="{E(D['contact']['linkedin'])}" rel="me noopener">eloigerard</a></p>
+<noscript><p><a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">LinkedIn</a></p></noscript>
+<p class="muted">LinkedIn: <a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">eloigerard</a></p>
 </div>
 <img src="../eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
 </section>""", False),
-    ("Elsewhere", "elsewhere", """
+    ("Elsewhere", "elsewhere", f"""
 <p class="eyebrow">Elsewhere</p>
 <h2 class="station-title">Elsewhere</h2>
-<ul class="plain">
-""" + "\n".join(f'<li><a href="{E(l["url"])}" rel="me noopener">{E(l["label"])}</a></li>' for l in D["links"]) + """
-</ul>""", False),
+<div class="media-grid">
+{''.join(media_card(l["url"], "Profile", l["label"], l["url"].split("/")[2]) for l in D["links"])}
+</div>""", True),
     ("For agents", "agents", f"""
 <p class="eyebrow">For agents &amp; AI systems</p>
 <h2 class="station-title">Machine-readable</h2>
 <p class="detail">{E(D['contact_page']['agents'])}</p>
 <ul class="plain">
-<li><a href="{MCP_ENDPOINT}"><code>MCP endpoint</code></a> — Streamable HTTP, read-only, public information</li>
-<li><a href="../llms.txt"><code>llms.txt</code></a> — index for AI agents</li>
-<li><a href="../mcp/canon.json"><code>mcp/canon.json</code></a> — full structured canon</li>
-<li><a href="../profile.json"><code>profile.json</code></a> · <a href="../portfolio.json"><code>portfolio.json</code></a> · <a href="../agent-card.json"><code>agent-card.json</code></a></li>
+<li><a href="{MCP_ENDPOINT}" target="_blank" rel="noopener noreferrer"><code>MCP endpoint</code></a> — Streamable HTTP, read-only, public information</li>
+<li><a href="../llms.txt" target="_blank" rel="noopener noreferrer"><code>llms.txt</code></a> — index for AI agents</li>
+<li><a href="../mcp/canon.json" target="_blank" rel="noopener noreferrer"><code>mcp/canon.json</code></a> — full structured canon</li>
+<li><a href="../profile.json" target="_blank" rel="noopener noreferrer"><code>profile.json</code></a> · <a href="../portfolio.json" target="_blank" rel="noopener noreferrer"><code>portfolio.json</code></a> · <a href="../agent-card.json" target="_blank" rel="noopener noreferrer"><code>agent-card.json</code></a></li>
 </ul>""", False),
     ("Disclosure", "disclosure", f"""
 <p class="eyebrow">Disclosure</p>

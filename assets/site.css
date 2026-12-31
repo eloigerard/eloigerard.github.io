@@ -70,7 +70,7 @@ transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .card h3{margin:0 0 var(--space-sm)}.card p{margin:0}
 button{font-family:var(--font-sans);font-size:.95rem;font-weight:var(--weight-semibold);
-background:var(--color-accent);color:var(--color-on-accent);border:0;border-radius:var(--radius-pill);
+background:transparent;color:var(--color-accent);border:.5px solid var(--color-accent);border-radius:var(--radius-pill);
 padding:.62rem 1.35rem;cursor:pointer;
 transition:transform .15s ease,box-shadow .22s ease,background .2s ease}
 button:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -242,7 +242,7 @@ color:var(--color-muted);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-pill);padding:.32rem .8rem;font-weight:var(--weight-semibold);
 text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
 .station-nav a[aria-current="page"],.station-nav button[aria-current="true"]{
-color:var(--color-on-accent);background:var(--color-accent);border-color:var(--color-accent)}
+color:var(--color-accent)}
 .world-hint{position:fixed;z-index:10;left:50%;bottom:var(--space-lg);transform:translateX(-50%);
 font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-muted);
 background:color-mix(in oklab,var(--color-surface),transparent 22%);
@@ -306,6 +306,77 @@ body.world-solid .world-bg,body.world-solid .world-veil{display:none}
 body.world-solid .panel{background:var(--color-bg-soft)}
 @media(prefers-reduced-motion:reduce){.world-bg canvas,.world-media video,.world-media img{transition:none}
 html:has(body.world){scroll-snap-type:none}}
+
+/* v9 (Eloi 2026-12-31): no hint; menu in exact D9 language (text + fine
+   rule, NO filled gold pill — the fill read as bright yellow); wider fluid
+   proportions; canon media formatted by one automatic system. */
+.world-hint{display:none!important}
+.station-nav a,.station-nav button{background:transparent;border:0;border-radius:0;
+box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+color:var(--color-muted);font-weight:var(--weight-regular);
+padding:.16rem 0 .16rem .75rem;position:relative;text-align:left;line-height:1.3}
+.station-nav a::before,.station-nav button::before{content:"";position:absolute;
+left:0;top:50%;width:1px;height:0;background:var(--color-accent);
+transform:translateY(-50%);transition:height .25s ease}
+.station-nav a:hover,.station-nav button:hover{color:var(--color-text)}
+.station-nav a[aria-current="page"],.station-nav button[aria-current="true"],
+.station-nav button.nav-subhead[aria-current="true"]{background:transparent;
+color:var(--color-accent);border-color:transparent;font-weight:var(--weight-medium)}
+.station-nav a[aria-current="page"]::before,
+.station-nav button[aria-current="true"]::before{height:1.05em}
+.station-nav .nav-brand{padding-left:0;color:var(--color-text);font-weight:var(--weight-medium)}
+.station-nav .nav-brand::before{display:none}
+.station-nav .nav-sub,.station-nav .nav-subsub{border-left:.5px solid var(--color-line);
+margin-left:.35rem;padding-left:.55rem}
+button#reveal{background:transparent;color:var(--color-accent);
+border:.5px solid var(--color-accent);border-radius:var(--radius-pill)}
+button#reveal:hover{background:color-mix(in oklab,var(--color-accent),transparent 88%)}
+/* Fluid proportions: wider central column, place still present at edges */
+.station{padding:clamp(1.25rem,4vh,3rem) clamp(1.5rem,6vw,7rem)
+clamp(1.25rem,4vh,3rem) calc(var(--layout-gutter) + clamp(10.5rem,15vw,13.5rem))}
+.panel{width:100%;max-width:clamp(44rem,64vw,58rem);
+padding:clamp(1.75rem,4.5vh,3.25rem) clamp(2rem,4vw,4rem)}
+.panel--wide{max-width:clamp(48rem,70vw,64rem)}
+.panel .lede{max-width:56ch}
+.panel .video-embed{width:min(100%,26rem)}
+.hero-grid img{width:clamp(9rem,16vw,15rem);height:clamp(9rem,16vw,15rem)}
+@media(min-width:1800px){.panel{max-width:62rem}.panel--wide{max-width:68rem}}
+@media(max-width:1100px){.station{padding-left:calc(var(--layout-gutter) + 10rem)}
+.panel{max-width:min(52rem,100%)}}
+/* Canon media: one automatic format — D9 grade, constant ratio, discreet
+   caption, lazy. Config lives in data.json; curation cleanup comes later. */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+gap:var(--space-md);margin:var(--space-lg) 0 0}
+.media-card{display:block;text-decoration:none;color:var(--color-text);
+border:.5px solid var(--color-line);border-radius:var(--radius-panel);
+overflow:hidden;background:color-mix(in oklab,var(--color-surface),transparent 35%)}
+.media-card .media-thumb{aspect-ratio:16/9;overflow:hidden;background:var(--color-bg-soft)}
+.media-card img{width:100%;height:100%;object-fit:cover;display:block;
+filter:grayscale(1) contrast(1.08) brightness(.82);transition:filter .35s ease,transform .5s ease}
+.media-card:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95);transform:scale(1.03)}
+.media-card .media-body{padding:var(--space-sm) var(--space-md) var(--space-md)}
+.media-card .media-kind{font-size:var(--text-eyebrow);letter-spacing:var(--tracking-wide);
+text-transform:uppercase;color:var(--color-accent);margin:0 0 .3rem}
+.media-card .media-title{font-size:.98rem;line-height:1.35;margin:0;font-weight:var(--weight-regular)}
+.media-card .media-meta{font-size:.74rem;color:var(--color-muted);margin:.3rem 0 0}
+.media-card figure{padding:var(--space-md);border:0;background:transparent}
+.media-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));
+gap:var(--space-sm);margin:var(--space-lg) 0 0}
+@media(orientation:portrait){
+.station{padding:var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 6.4rem)}
+.panel{max-width:100%;padding:var(--space-md) var(--space-lg)}
+.station-nav a,.station-nav button{padding:.14rem 0 .14rem .55rem}
+.media-grid,.media-strip{grid-template-columns:1fr 1fr;gap:var(--space-sm)}
+.media-card .media-thumb{aspect-ratio:2.7/1}
+.media-card .media-body{padding:.4rem .6rem .55rem}
+.media-card .media-title{font-size:.78rem;line-height:1.28}
+.media-card .media-meta{display:none}
+.panel .station-title{font-size:1.9rem}
+.panel .lede{font-size:1rem}
+.panel h1{font-size:2.6rem;margin:0 0 var(--space-md)}
+.panel .hero-grid img{width:6.2rem;height:6.2rem}
+.panel .site-footer{font-size:.62rem;line-height:1.35;margin-top:var(--space-md)}
+.panel .site-footer nav{gap:.25rem .5rem;font-size:.62rem}}
 @media print{html:has(body.world){scroll-snap-type:none}
 .world-bg,.world-veil,.station-nav,.world-hint,.site-footer{display:none!important}
 body.world main{position:static}

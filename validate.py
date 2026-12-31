@@ -75,8 +75,8 @@ for rel in outputs + ["generate.py", "data.json"]:
 # files allowed), and no scrollable panel CSS.
 check("overflow-y:auto" not in css.split(".station-nav")[0].split(".panel{")[-1],
       "v4: panel must not scroll (overflow-y:auto on .panel)")
-check(".panel{width:min(var(--layout-wide),100%);max-width:42rem;overflow:visible" in css,
-      "v4: panel overflow:visible missing")
+check("overflow:visible" in css and "max-width:clamp(44rem,64vw,58rem)" in css,
+      "v9: fluid wider panel, overflow:visible missing")
 _machine = (".txt", ".json", ".xml", ".md")
 for rel in ["index.html", "work/index.html", "work/immersia/index.html", "press/index.html",
             "cv/index.html", "expertise/index.html", "recognition/index.html",
@@ -133,7 +133,7 @@ for rel, (img, credit) in _places.items():
     check((HERE / "assets" / img).exists(), f"v7: asset missing {img}")
 check('class="world-media"' not in cv and ".webp" not in cv.split("world-media")[0][-2000:],
       "v7: CV must load no background media")
-check("Scroll to move through the place" in home, "v7: hint must say move through the place")
+check("Scroll to move through the place" not in home, "v9: hint must be gone")
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v7 additions")
@@ -155,3 +155,38 @@ check("#8f722f" in css, "D9 revised gold: print gold #8f722f missing")
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v8 gold revision")
+
+# v9 (Eloi 2026-12-31): no hint; every external link opens a new window;
+# menu in exact D9 language (no filled gold pill); colours from tokens only;
+# canon media formatted by default.
+_pages = ["index.html", "work/index.html", "work/immersia/index.html", "press/index.html",
+          "cv/index.html", "expertise/index.html", "recognition/index.html",
+          "education/index.html", "contact/index.html"]
+for rel in _pages:
+    t = (HERE / rel).read_text()
+    check("world-hint" not in t and "drag to look around" not in t,
+          f"v9: hint still present on {rel}")
+    for tag in re.findall(r"<a [^>]*>", t):
+        href = re.search(r'href="([^"]+)"', tag)
+        if not href: continue
+        h = href.group(1)
+        external = h.startswith(("http://", "https://")) and "eloigerard.github.io" not in h
+        machine = any(h.split("#")[0].endswith(m) for m in _machine)
+        if external or machine:
+            check('target="_blank"' in tag and "noopener" in tag,
+                  f"v9: external link without new window on {rel}: {tag[:120]}")
+check("background:var(--color-accent);border-color:var(--color-accent)}" not in css,
+      "v9: filled gold pill still in CSS")
+check('.station-nav a[aria-current="page"]::before' in css,
+      "v9: menu active fine-rule missing")
+_token_hexes = set(v.lower() for v in pal.values()) | {"#8f722f", "#fff", "#000"}
+_css_hexes = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{3,8}\b", css)}
+check(_css_hexes <= _token_hexes,
+      f"v9: non-token colours in site.css: {_css_hexes - _token_hexes}")
+check(css.count("media-card") >= 5, "v9: canon media card system missing")
+for rel in ["index.html", "work/index.html", "press/index.html", "contact/index.html"]:
+    t = (HERE / rel).read_text()
+    check(t.count("media-card") >= 3, f"v9: too few canon media cards on {rel}")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v9 additions")
