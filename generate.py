@@ -222,10 +222,84 @@ MOTION_CSS = _mcss
 
 MOTION_JS = ""  # D7: no ambient audio; signature is typographic/diagrammatic
 
+# ---------- World layer: the site inside the splat (spike, Eloi 2026-12-31) ----------
+# One world, Quest-style: the home page lives by default inside a Gaussian-splat
+# interior. The DOM panels ARE the site (real text, links, buttons); the fixed
+# canvas is only the environment. Scroll drives the camera down the nave,
+# horizontal scroll moves laterally, drag looks around. The splat loads deferred
+# after first paint; save-data / slow / no-WebGL2 / reduced-motion keep the flat
+# site with zero information loss. data.json "splat".enabled=false removes it all.
+SPLAT = D.get("splat", {})
+WORLD = bool(SPLAT.get("enabled"))
+_g = SPLAT.get("grade", {})
+_grade = ("filter:sepia(%s) saturate(%s) contrast(%s) brightness(%s);"
+          % (_g.get("sepia", 0), _g.get("saturate", 1),
+             _g.get("contrast", 1), _g.get("brightness", 1))) if WORLD else ""
+WORLD_CSS = ("""
+/* World home: fixed splat environment, DOM panels in space */
+body.world{background:var(--color-bg)}
+.world-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+background:radial-gradient(90% 70% at 50% 32%,color-mix(in oklab,var(--color-accent),transparent 78%),transparent 70%),linear-gradient(180deg,color-mix(in oklab,var(--color-panel),var(--color-bg) 30%),var(--color-bg))}
+.world-bg canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease;__GRADE__}
+body.world-on .world-bg canvas{opacity:1}
+.world-veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 55%),transparent 26%,transparent 72%,color-mix(in oklab,var(--color-bg),transparent 45%))}
+body.world main{position:relative;z-index:2;max-width:none;padding:0}
+body.world .top{position:fixed;top:0;left:0;right:0;z-index:10;
+padding:var(--space-md) var(--layout-gutter);
+background:color-mix(in oklab,var(--color-surface),transparent 14%);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+border-bottom:var(--border-width) solid var(--color-line)}
+.station{min-height:100svh;display:grid;place-items:center;
+padding:calc(var(--space-4xl) + var(--space-xl)) var(--layout-gutter) var(--space-3xl)}
+.panel{width:min(var(--layout-wide),100%);max-width:52rem;
+background:color-mix(in oklab,var(--color-surface),transparent 10%);
+backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+border:var(--border-width) solid var(--color-line);border-radius:var(--radius-panel);
+box-shadow:var(--shadow-md);padding:var(--space-2xl) var(--space-2xl) var(--space-xl);
+will-change:transform,opacity}
+.panel--wide{max-width:60rem}
+.panel .page-hero{padding:0}
+.panel section.block,.panel .contact-band{margin-top:0}
+.panel .section-head{border-top:0;padding-top:0}
+.panel footer{margin-top:var(--space-xl)}
+.station-nav{position:fixed;z-index:10;right:var(--layout-gutter);top:50%;transform:translateY(-50%);
+display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-end;
+font-family:var(--font-sans);font-size:var(--text-caption)}
+.station-nav button{background:color-mix(in oklab,var(--color-surface),transparent 18%);
+color:var(--color-muted);border:var(--border-width) solid var(--color-line);
+border-radius:var(--radius-pill);padding:.32rem .8rem;font-weight:var(--weight-semibold);
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
+.station-nav button[aria-current="true"]{color:var(--color-on-accent);background:var(--color-accent);border-color:var(--color-accent)}
+.world-hint{position:fixed;z-index:10;left:50%;bottom:var(--space-lg);transform:translateX(-50%);
+font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-muted);
+background:color-mix(in oklab,var(--color-surface),transparent 22%);
+border:var(--border-width) solid var(--color-line);border-radius:var(--radius-pill);
+padding:.35rem 1rem;pointer-events:none;white-space:nowrap;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .6s ease}
+body.world-deep .world-hint{opacity:0}
+@media(orientation:portrait){.panel{max-width:100%;padding:var(--space-xl) var(--space-lg) var(--space-lg)}
+.station{padding:calc(var(--space-3xl) + var(--space-xl)) var(--space-md) var(--space-4xl);place-items:start center}
+.station-nav{top:auto;bottom:var(--space-md);right:50%;transform:translateX(50%);flex-direction:row}
+.station-nav button{padding:.28rem .6rem}
+.world-hint{display:none}
+.panel .hero-grid img{width:calc(var(--layout-avatar)*.62);height:calc(var(--layout-avatar)*.62)}}
+@media(prefers-reduced-motion:reduce){.world-bg canvas{transition:none}}
+""".replace("__GRADE__", _grade)) if WORLD else ""
+WORLD_CFG = json.dumps({
+    "lib": SPLAT.get("lib", "https://esm.sh/gsplat@1.2.9"),
+    "url": SPLAT.get("url", ""), "lookDir": SPLAT.get("lookDir", [0, 0, -1]),
+    "pathStart": SPLAT.get("pathStart", 0.62), "pathEnd": SPLAT.get("pathEnd", 0.38),
+    "lateralMax": SPLAT.get("lateralMax", 0.16), "eyeHeight": SPLAT.get("eyeHeight", 0.08),
+}) if WORLD else "null"
+WORLD_JS = "<script>\n(function () {\n  'use strict';\n  var CFG = __CFG__;\n  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;\n  var stations = Array.prototype.slice.call(document.querySelectorAll('.station'));\n  var panels = stations.map(function (s) { return s.querySelector('.panel'); });\n  var navBtns = Array.prototype.slice.call(document.querySelectorAll('.station-nav button'));\n  var progress = 0, lateral = 0, lateralTarget = 0;\n  var lookYaw = 0, lookPitch = 0, lookYawT = 0, lookPitchT = 0, dragging = false;\n\n  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }\n  function onScroll() {\n    var max = document.documentElement.scrollHeight - innerHeight;\n    progress = max > 0 ? clamp(scrollY / max, 0, 1) : 0;\n    document.body.classList.toggle('world-deep', progress > 0.04);\n    var mid = innerHeight / 2, best = 0, bestD = 1e9;\n    stations.forEach(function (s, i) {\n      var r = s.getBoundingClientRect();\n      var d = (r.top + r.height / 2 - mid) / innerHeight;\n      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }\n      if (!reduce && panels[i]) {\n        var ad = Math.min(Math.abs(d), 1);\n        panels[i].style.transform = 'translateY(' + (-d * 26).toFixed(1) + 'px) scale(' + (1 - ad * 0.035).toFixed(3) + ')';\n        panels[i].style.opacity = (1 - ad * 0.5).toFixed(3);\n      }\n    });\n    navBtns.forEach(function (b, i) { b.setAttribute('aria-current', i === best ? 'true' : 'false'); });\n  }\n  addEventListener('scroll', onScroll, { passive: true });\n  addEventListener('resize', onScroll);\n  onScroll();\n\n  navBtns.forEach(function (b, i) {\n    b.addEventListener('click', function () {\n      stations[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });\n    });\n  });\n\n  /* Horizontal scroll = lateral camera move (bounded). Vertical stays native. */\n  addEventListener('wheel', function (e) {\n    var dx = e.deltaX, dy = e.deltaY;\n    if (e.shiftKey && Math.abs(dy) > Math.abs(dx)) { dx = dy; }\n    if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 2) {\n      e.preventDefault();\n      lateralTarget = clamp(lateralTarget + dx * 0.0016, -1, 1);\n    }\n  }, { passive: false });\n\n  /* Drag on the environment (never on panels/links) = look around, gentle return. */\n  var dragX = 0, dragY = 0;\n  addEventListener('pointerdown', function (e) {\n    if (e.target.closest('.panel,.top,.station-nav,a,button')) return;\n    dragging = true; dragX = e.clientX; dragY = e.clientY;\n  });\n  addEventListener('pointermove', function (e) {\n    if (!dragging) return;\n    lookYawT = clamp(lookYawT + (e.clientX - dragX) * 0.0016, -0.45, 0.45);\n    lookPitchT = clamp(lookPitchT + (e.clientY - dragY) * 0.0012, -0.28, 0.28);\n    dragX = e.clientX; dragY = e.clientY;\n  });\n  ['pointerup', 'pointercancel'].forEach(function (t) {\n    addEventListener(t, function () { dragging = false; });\n  });\n\n  /* Progressive world load: info first, ambiance after. */\n  var conn = navigator.connection || {};\n  var slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');\n  var okgl = false;\n  try { okgl = !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { okgl = false; }\n  if (reduce || slow || !okgl || !CFG || !CFG.url) return; /* flat site, zero loss */\n\n  function start() {\n    import(CFG.lib).then(function (SPLAT) { return boot(SPLAT); }).catch(function () { /* stay flat */ });\n  }\n  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });\n  else addEventListener('load', function () { setTimeout(start, 350); });\n\n  function boot(SPLAT) {\n    var host = document.getElementById('world-bg');\n    var renderer = new SPLAT.WebGLRenderer();\n    host.appendChild(renderer.canvas);\n    var scene = new SPLAT.Scene();\n    var camera = new SPLAT.Camera();\n    function size() {\n      var dpr = Math.min(devicePixelRatio || 1, 1.5);\n      var w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);\n      renderer.setSize(w, h); camera.data.setSize(w, h);\n      /* Portrait: tighter FOV. Landscape: wider lateral space. */\n      var aspect = innerWidth / innerHeight;\n      var fovY = aspect < 1 ? 1.02 : 0.86; /* radians, vertical */\n      camera.data.fy = (h / 2) / Math.tan(fovY / 2);\n      camera.data.fx = camera.data.fy;\n      camera.data.near = 0.08; camera.data.far = 80;\n    }\n    size(); addEventListener('resize', size);\n    return SPLAT.Loader.LoadAsync(CFG.url, scene).then(function (splat) {\n      var b = splat.bounds, center = b.center(), sz = b.size();\n      var half = new SPLAT.Vector3(Math.abs(sz.x) / 2, Math.abs(sz.y) / 2, Math.abs(sz.z) / 2);\n      var ld = CFG.lookDir || [0, 0, -1];\n      var fwd = new SPLAT.Vector3(ld[0], ld[1], ld[2]).normalize();\n      var right = fwd.clone().cross(new SPLAT.Vector3(0, 1, 0)).normalize();\n      var hd = Math.min(half.x, half.z);\n      var eye = center.y + (CFG.eyeHeight || 0) * half.y;\n      var camPos = null;\n      document.body.classList.add('world-on');\n      (function loop() {\n        requestAnimationFrame(loop);\n        if (document.hidden) return;\n        lateral += (lateralTarget - lateral) * 0.06;\n        if (!dragging) { lookYawT *= 0.985; lookPitchT *= 0.985; }\n        lookYaw += (lookYawT - lookYaw) * 0.08;\n        lookPitch += (lookPitchT - lookPitch) * 0.08;\n        var along = (-CFG.pathStart + progress * (CFG.pathStart + CFG.pathEnd)) * hd;\n        var target = center.clone()\n          .add(fwd.clone().multiply(along))\n          .add(right.clone().multiply(lateral * CFG.lateralMax * half.x * 2));\n        target = new SPLAT.Vector3(target.x, eye, target.z);\n        if (!camPos) camPos = target.clone();\n        camPos = camPos.lerp(target, 0.07);\n        camera.position = camPos;\n        var look = fwd.clone()\n          .add(right.clone().multiply(Math.tan(lookYaw)))\n          .add(new SPLAT.Vector3(0, -Math.tan(lookPitch), 0)).normalize();\n        camera.rotation = SPLAT.Quaternion.LookRotation(look);\n        renderer.render(scene, camera);\n      })();\n    });\n  }\n})();\n</script>\n".replace("__CFG__", WORLD_CFG) if WORLD else ""
+
+
+
 (HERE / "assets").mkdir(exist_ok=True)
 (HERE / "assets" / "site.css").write_text(
     "/* Generated from data.json design tokens — do not hand-edit. */\n"
-    + _token_css + "\n" + COMPONENT_CSS + MOTION_CSS)
+    + _token_css + "\n" + COMPONENT_CSS + MOTION_CSS + WORLD_CSS)
 
 def _dtc(group, typ):
     return {k: {"$value": v, "$type": typ} for k, v in group.items()}
@@ -253,7 +327,7 @@ def site_header(prefix, current):
     return (f'<header class="top"><a class="brand" href="{prefix or "./"}">{E(D["name"])}</a>'
             f'<nav aria-label="Site">{"".join(links)}</nav></header>')
 
-def site_footer(prefix):
+def site_footer(prefix, extra_script=""):
     return f"""<section class="contact-band" id="contact" aria-labelledby="contact-title">
 <p class="eyebrow">Contact</p>
 <h2 id="contact-title">Get in touch.</h2>
@@ -288,16 +362,19 @@ document.getElementById('reveal').addEventListener('click', function () {{
   slot.appendChild(a);
   this.remove();
 }});{MOTION_JS}
-</script>
+</script>{extra_script}
 </body>
 </html>
 """
 
-def page_head(title, desc, canonical, prefix, ld_obj, og_type="website"):
+def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_class=""):
     ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
     head_gtm = _gtm_head if GTM else ""
     body_gtm = _gtm_body if GTM else ""
     sc = D.get("analytics", {}).get("sc_verification", "")
+    body_open = f'<body class="{body_class}">' if body_class else '<body>'
+    world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"></div>'
+                  '<div class="world-veil" aria-hidden="true"></div>') if body_class == 'world' else ''
     sc_meta = f'<meta name="google-site-verification" content="{E(sc)}">\n' if sc else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -325,8 +402,8 @@ def page_head(title, desc, canonical, prefix, ld_obj, og_type="website"):
 <script type="application/ld+json">{ld}</script>
 {head_gtm}<link rel="stylesheet" href="{prefix}assets/site.css">
 </head>
-<body>
-{body_gtm}<main>
+{body_open}
+{body_gtm}{world_host}<main>
 """
 
 person = {
@@ -575,13 +652,18 @@ work_index = "\n".join(
     + f'{E(p["subtitle"])} · {E(p["period"])}</span></a></li>'
     for p in D["portfolio"]["projects"])
 highlights_html = "\n".join(f"<li>{E(h)}</li>" for h in D["highlights"])
+support_index = "\n".join(
+    f'<li><a href="work/#{p["id"]}"><span class="n">{p["index"]}</span>'
+    f'<span class="t">{E(p["title"])}</span><span class="s">{E(p["subtitle"])} · {E(p["period"])}</span></a></li>'
+    for p in D["portfolio"]["projects"] if p.get("tier") != "flagship")
+flagship = next(p for p in D["portfolio"]["projects"] if p.get("tier") == "flagship")
 if MCP_ENDPOINT:
     mcp_line = f'<a href="{E(MCP_ENDPOINT)}"><code>MCP endpoint</code></a> — Streamable HTTP, read-only'
 else:
     mcp_line = ('<a href="https://github.com/eloigerard/eloigerard.github.io/tree/main/mcp">'
                 '<code>MCP server</code></a> — read-only; deploy the Worker or run stdio locally')
 
-index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile") \
+flat_index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile") \
     + site_header("", "home") + f"""
 <section class="page-hero hero-grid">
 <div>
@@ -621,6 +703,59 @@ technology that knows when to appear.</p>
 <p class="muted">Machine-readable profile for agents and AI: <a href="llms.txt"><code>llms.txt</code></a> · <a href="mcp/canon.json"><code>mcp/canon.json</code></a> · {mcp_line}.</p>
 </section>
 """ + site_footer("")
+
+# World home: same content, stations inside the splat (flag-gated).
+_station_nav = "".join(
+    f'<button type="button" data-station="{i}" aria-current="{"true" if i == 0 else "false"}">{label}</button>'
+    for i, label in enumerate(["Identity", "Immersia", "Work", "About", "Contact"]))
+world_index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile",
+                        body_class="world") + site_header("", "home") + f"""
+<nav class="station-nav" aria-label="Stations">{_station_nav}</nav>
+<p class="world-hint" aria-hidden="true">Scroll to move through the space · drag to look around</p>
+<section class="station" id="station-identity" aria-label="Identity"><div class="panel">
+<section class="page-hero hero-grid">
+<div>
+<p class="eyebrow">{E(D['title'])} · New York</p>
+<h1>{E(D['name'])}</h1>
+<p class="lede">{E(D['headline'])}</p>
+<p class="measure">{E(D['summary'])}</p>
+</div>
+<img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
+</section>
+</div></section>
+<section class="station" id="station-immersia" aria-labelledby="immersia-title"><div class="panel panel--wide">
+<p class="eyebrow">Flagship case study · {E(flagship['period'])} · {E(flagship['place'])}</p>
+<h2 id="immersia-title">{E(flagship['title'])}</h2>
+<p class="subtitle">{E(flagship['subtitle'])}</p>
+<p class="measure">{E(flagship['summary'])}</p>
+<p class="status">{E(flagship['status'])}</p>
+<p class="links"><a href="work/immersia/">Open the case study →</a>
+<a href="work/">All selected work</a></p>
+</div></section>
+<section class="station" id="station-work" aria-labelledby="work"><div class="panel panel--wide">
+<div class="section-head"><h2 id="work">Selected work</h2><a href="work/">Open the portfolio →</a></div>
+<p class="measure">{E(D["portfolio"]["headline"])} Four supporting projects around the
+flagship, one through-line: people in the same place, a story anchored to that place, and
+technology that knows when to appear.</p>
+<ol class="index">
+{support_index}
+</ol>
+</div></section>
+<section class="station" id="station-about" aria-labelledby="about"><div class="panel panel--wide">
+<div class="section-head"><h2 id="about">About &amp; highlights</h2><a href="cv/">Full CV →</a></div>
+<ul class="facts">
+{highlights_html}
+</ul>
+<div class="measure">
+{about_html}
+</div>
+<p class="muted">Machine-readable profile for agents and AI: <a href="llms.txt"><code>llms.txt</code></a> · <a href="mcp/canon.json"><code>mcp/canon.json</code></a> · {mcp_line}.</p>
+</div></section>
+<section class="station" id="station-contact" aria-label="Contact"><div class="panel panel--wide">
+""" + site_footer("", extra_script=WORLD_JS)
+# close the contact station panel/section before </main> in the footer tail
+world_index = world_index.replace("</footer>\n</main>", "</footer></div></section>\n</main>", 1)
+index = world_index if WORLD else flat_index
 (HERE / "index.html").write_text(index)
 
 cv = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", person, "profile") \
