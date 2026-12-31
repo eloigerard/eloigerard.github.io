@@ -36,7 +36,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) --><main>
 <header class="top"><a class="brand" href="./">Eloi Gerard</a><nav aria-label="Site"><a href="work/">Work</a><a href="cv/">CV</a><a href="#contact">Contact</a><button type="button" class="ambient" id="ambient" aria-pressed="false" title="Toggle ambient spatial sound">Ambient</button></nav></header>
-<section class="page-hero hero-grid">
+<section class="page-hero hero-room" id="hero-room">
+<div class="room-canvas" id="room-canvas" aria-hidden="true"></div>
+<div class="room-veil" aria-hidden="true"></div>
+<div class="room-copy">
+<p class="eyebrow">Creator/designer — XR, smart glasses and co-present group experiences · New York</p>
+<h1>Eloi Gerard</h1>
+<p class="lede">Experiences for people who are physically together, augmented by place-anchored media, live voice and personal AI agents.</p>
+<p class="room-hint" id="room-hint">Loading the room…</p>
+</div>
+<div class="room-stations" id="room-stations"><a class="station" href="work/#immersia" data-id="immersia" aria-label="Immersia — open case study"><span class="st-n">01</span><span class="st-t">Immersia</span></a><a class="station" href="work/#anna" data-id="anna" aria-label="Anna — open case study"><span class="st-n">02</span><span class="st-t">Anna</span></a><a class="station" href="work/#bhutan" data-id="bhutan" aria-label="Bhutan: A Kingdom of Happiness — open case study"><span class="st-n">03</span><span class="st-t">Bhutan: A Kingdom of Happiness</span></a><a class="station" href="work/#drift-king" data-id="drift-king" aria-label="The Drift King: A Legend Is Born — open case study"><span class="st-n">04</span><span class="st-t">The Drift King: A Legend Is Born</span></a><a class="station" href="work/#under-the-skin" data-id="under-the-skin" aria-label="Under the Skin — open case study"><span class="st-n">05</span><span class="st-t">Under the Skin</span></a></div>
+<div class="room-fallback"><div class="hero-grid">
 <div>
 <p class="eyebrow">Creator/designer — XR, smart glasses and co-present group experiences · New York</p>
 <h1>Eloi Gerard</h1>
@@ -44,6 +54,73 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="measure">Creator and designer of experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.</p>
 </div>
 <img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
+</div></div>
+<noscript><style>.room-copy,.room-canvas,.room-veil,.room-stations{display:none}.room-fallback{display:block}</style></noscript>
+<script type="module">
+import * as SPLAT from "https://esm.sh/gsplat@1.2.9";
+const sec=document.getElementById('hero-room');
+const host=document.getElementById('room-canvas');
+const wrap=document.getElementById('room-stations');
+const hint=document.getElementById('room-hint');
+const CFG={"url": "assets/room-room.splat", "anchors": [{"id": "immersia", "ox": 0.1, "oy": 0.6, "oz": 0.55}, {"id": "anna", "ox": 0.55, "oy": 0.35, "oz": 0.35}, {"id": "bhutan", "ox": -0.5, "oy": 0.42, "oz": 0.45}, {"id": "drift-king", "ox": 0.35, "oy": 0.12, "oz": 0.72}, {"id": "under-the-skin", "ox": -0.3, "oy": 0.52, "oz": 0.62}], "lookDir": [0.5, 0.0, 1], "insideFrac": 0.5};
+const V=(x,y,z)=>new SPLAT.Vector3(x,y,z);
+function fail(){ if(sec) sec.classList.add('room-failed'); }
+let okgl=false; try{ const c=document.createElement('canvas'); okgl=!!(window.WebGL2RenderingContext && c.getContext('webgl2')); }catch(e){ okgl=false; }
+if(!okgl){ fail(); } else { boot(); }
+async function boot(){
+  let renderer,scene,camera,controls,splat;
+  try{
+    renderer=new SPLAT.WebGLRenderer();
+    host.appendChild(renderer.canvas);
+    scene=new SPLAT.Scene();
+    camera=new SPLAT.Camera();
+  }catch(e){ fail(); return; }
+  function size(){ const r=host.getBoundingClientRect(); if(r.width&&r.height){ renderer.setSize(r.width,r.height); camera.data.setSize(r.width,r.height);} }
+  size(); addEventListener('resize',size);
+  if(hint) hint.textContent='Loading the room…';
+  try{ splat=await SPLAT.Loader.LoadAsync(CFG.url,scene,function(p){ if(hint) hint.textContent='Loading the room… '+Math.round(p*100)+'%'; }); }
+  catch(e){ fail(); return; }
+  let center,half;
+  try{ const b=splat.bounds; center=b.center(); const sz=b.size(); half=V(Math.abs(sz.x)/2,Math.abs(sz.y)/2,Math.abs(sz.z)/2); }
+  catch(e){ center=V(0,0,0); half=V(3,1.5,3); }
+  const ld=CFG.lookDir||[0.55,-0.04,1]; const f=V(ld[0],ld[1],ld[2]).normalize();
+  const hd=Math.min(half.x,half.z); const frac=CFG.insideFrac||0.42;
+  let camPos=center.clone().add(f.clone().multiply(-frac*hd));
+  let tgt=center.clone().add(f.clone().multiply(frac*hd));
+  if(CFG.camera && CFG.camera.position){ const p=CFG.camera.position; camPos=V(p[0],p[1],p[2]); }
+  if(CFG.camera && CFG.camera.target){ const t=CFG.camera.target; tgt=V(t[0],t[1],t[2]); }
+  camera.position=camPos;
+  controls=new SPLAT.OrbitControls(camera,renderer.canvas);
+  controls.setCameraTarget(tgt);
+  if(hint) hint.textContent='Drag to look around · scroll to move in';
+  const els=Array.prototype.slice.call(wrap.querySelectorAll('.station'));
+  const UP=V(0,1,0);
+  const anchors=CFG.anchors.map(a=>center.clone().add(V(a.ox*half.x,a.oy*half.y,a.oz*half.z)));
+  function project(p){
+    const pos=camera.position;
+    const fwd=tgt.clone().subtract(pos).normalize();
+    const rel=p.clone().subtract(pos);
+    const zc=rel.dot(fwd);
+    if(zc<=0.05) return null;
+    const right=fwd.clone().cross(UP).normalize();
+    const up=right.clone().cross(fwd).normalize();
+    const xc=rel.dot(right), yc=rel.dot(up), d=camera.data;
+    return { x:d.width/2+(xc/zc)*d.fx, y:d.height/2-(yc/zc)*d.fy };
+  }
+  function loop(){
+    controls.update();
+    renderer.render(scene,camera);
+    const r=host.getBoundingClientRect();
+    for(var i=0;i<els.length;i++){ const a=anchors[i]; if(!a) continue;
+      const s=project(a);
+      if(s && s.x>-60 && s.x<r.width+60 && s.y>-60 && s.y<r.height+60){ els[i].style.left=s.x+'px'; els[i].style.top=s.y+'px'; els[i].classList.add('on'); }
+      else els[i].classList.remove('on');
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+</script>
 </section>
 
 <section class="block" aria-labelledby="work">
