@@ -235,17 +235,16 @@ SPLAT = D.get("splat", {})
 # one street per menu city later (Brussels/Shanghai/LA/NY); prototype = NY on
 # every non-CV page. Splat code/config kept behind its flag, not loaded.
 BG = D.get("background", {})
-# v7 (Eloi 2026-12-31): for now, the place photos already made, one per main
-# menu; improve later. Fixed photo + slow Ken Burns scrubbed by stations.
-BG_PLACES = BG.get("places", {}) if BG.get("mode") == "photo" else {}
-BG_PHOTO = bool(BG.get("enabled") and BG_PLACES)
-def bg_place(page):
-    return BG_PLACES.get(page) if BG_PHOTO else None
-_FV = BG.get("future_video", BG)
-BG_CITY = _FV.get("cities", {}).get(_FV.get("default_city", ""), {})
-BG_VIDEO = bool(BG.get("enabled") and BG.get("mode") in ("video", "sprite")
-                and (BG_CITY.get("video") or BG_CITY.get("sprite")))
-WORLD = bool(BG_PHOTO or BG_VIDEO or SPLAT.get("enabled"))
+# v11 (Eloi 2026-12-31): ONE street for the whole site, independent of the
+# menu. The AI night-street frame series (sprite) is the only background:
+# every forward navigation advances one step through it, backward walks it
+# back, end of series loops. Place photos survive as media-card thumbs only.
+BG_STREET = BG.get("street", {}) if BG.get("mode") == "sprite" else {}
+BG_SPRITE = bool(BG.get("enabled") and BG_STREET.get("sprite"))
+BG_THUMBS = BG.get("media_thumbs", {})
+def bg_presence(page):
+    return BG_STREET.get("page_presence", {}).get(page, BG_STREET.get("presence", 0.94))
+WORLD = bool(BG_SPRITE or SPLAT.get("enabled"))
 _g = SPLAT.get("grade", {})
 _grade = ("filter:grayscale(%s) sepia(%s) saturate(%s) contrast(%s) brightness(%s);"
           % (_g.get("grayscale", 0), _g.get("sepia", 0), _g.get("saturate", 1),
@@ -260,7 +259,8 @@ background:linear-gradient(180deg,var(--color-bg-soft),var(--color-bg))}
 body.world-on .world-bg canvas{opacity:1}
 .world-media{position:absolute;inset:-3%;will-change:transform}
 .world-media img,.world-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
-.world-media img{opacity:0;transition:opacity 1.4s ease;filter:grayscale(1) contrast(1.08) brightness(.86)}
+.world-media img{opacity:0;transition:opacity 1.4s ease;filter:grayscale(1) contrast(1.08) brightness(1.12)}
+.world-media canvas{filter:brightness(1.38) contrast(1.05)}
 body.world-on .world-media img{opacity:.94}
 .world-media video,.world-media canvas{opacity:0;transition:opacity 1.2s ease}
 body.world-on .world-media video,body.world-on .world-media canvas{opacity:1}
@@ -280,7 +280,8 @@ box-shadow:var(--shadow-md);padding:var(--space-lg) var(--space-2xl);
 will-change:transform,opacity}
 .panel--wide{max-width:46rem}
 .panel .station-title{font-size:var(--text-h2-lg);line-height:1.12;letter-spacing:var(--tracking-tight);margin:0 0 var(--space-md)}
-.panel .project h2,.panel .project--flagship h2{font-size:clamp(1.8rem,3.6vw,2.35rem)}
+.panel .project h2{font-size:var(--text-h2-lg)}
+.panel .project--flagship h2{font-size:var(--text-h1-page)}
 .panel .project .lede{font-size:1.05rem}
 .panel figure svg{max-height:8rem;width:auto;max-width:100%;margin:0 auto}
 .panel .video-embed{width:min(100%,15.5rem);margin:0 auto;display:block}
@@ -356,10 +357,10 @@ padding:var(--space-xl) var(--space-2xl)}
 .panel--wide{max-width:48rem}
 .panel .eyebrow{font-size:var(--text-eyebrow);letter-spacing:var(--tracking-wide);
 margin:0 0 var(--space-lg)}
-.panel .station-title{font-size:clamp(2.5rem,4.8vw,3.7rem);line-height:1.02;
+.panel .station-title{font-size:var(--text-h2-lg);line-height:1.12;
 margin:0 0 var(--space-lg)}
 .panel h1{margin:0 0 var(--space-xl)}
-.panel .lede{font-size:clamp(1.22rem,2.3vw,1.5rem);line-height:1.42;margin:0 0 var(--space-lg)}
+.panel .lede{font-size:var(--text-lede);line-height:1.5;margin:0 0 var(--space-lg)}
 .panel p{margin:0 0 var(--space-md)}
 .panel .detail,.panel .note,.panel .muted,.panel .meta,.panel .place,.panel .when,
 .panel .timeline p,.panel .card p,.panel .skill-list p,.panel .journey .detail{
@@ -380,9 +381,9 @@ font-size:var(--text-small);line-height:1.55;color:var(--color-muted)}
 .panel .journey .meta{display:inline;margin-right:.6rem}
 .panel .journey h3{display:inline}
 .panel .journey .detail{margin:.2rem 0 0}
-.panel .station-title{font-size:2.05rem;line-height:1.05;margin:0 0 var(--space-lg)}
+.panel .station-title{font-size:1.625rem;line-height:1.12;margin:0 0 var(--space-lg)}
 .panel .eyebrow{margin:0 0 var(--space-lg)}
-.panel .lede{font-size:1.05rem;margin:0 0 var(--space-md)}
+.panel .lede{font-size:1.0625rem;margin:0 0 var(--space-md)}
 .panel .facts li{padding-top:.32rem;padding-bottom:.32rem}
 .panel footer{margin-top:var(--space-lg)}
 .plain-index li{grid-template-columns:2.2rem 1fr}.plain-index .s{display:none}
@@ -430,9 +431,10 @@ clamp(1.25rem,4vh,3rem) calc(var(--layout-gutter) + clamp(10.5rem,15vw,13.5rem))
 .panel{width:100%;max-width:clamp(44rem,64vw,58rem);
 padding:clamp(1.75rem,4.5vh,3.25rem) clamp(2rem,4vw,4rem)}
 .panel--wide{max-width:clamp(48rem,70vw,64rem)}
-.panel .lede{max-width:56ch}
+.panel .lede{max-width:62ch}
+.panel p{max-width:68ch}
 .panel .video-embed{width:min(100%,26rem)}
-.hero-grid img{width:clamp(9rem,16vw,15rem);height:clamp(9rem,16vw,15rem)}
+.hero-grid img{width:clamp(7rem,12vw,10rem);height:clamp(7rem,12vw,10rem)}
 @media(min-width:1800px){.panel{max-width:62rem}.panel--wide{max-width:68rem}}
 @media(max-width:1100px){.station{padding-left:calc(var(--layout-gutter) + 10rem)}
 .panel{max-width:min(52rem,100%)}}
@@ -476,6 +478,7 @@ gap:var(--space-sm);margin:var(--space-lg) 0 0}
    the card emerges from depth at the anchor reached. No-JS keeps the
    stacked, scrollable stations (SEO / zero information loss). */
 body.world-on .world-media img{opacity:var(--bg-presence,.94)}
+body.world-on .world-media canvas{opacity:var(--bg-presence,.94)}
 body.world-stage{overflow:hidden;height:100svh}
 body.world-stage main{position:fixed;inset:0;z-index:2}
 body.world-stage .station{position:absolute;inset:0;height:100svh;
@@ -509,17 +512,14 @@ backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);ma
 def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     if not WORLD:
         return ""
-    _place = bg_place(page) if not solid else None
     cfg = json.dumps({
-        "photo": (prefix + _place["image"]) if _place else "",
-        "drift": (_place or {}).get("drift", 0),
         "transition": BG.get("transition", {}),
-        "video": (prefix + BG_CITY.get("video", "")) if (BG_VIDEO and not solid and BG_CITY.get("video")) else "",
-        "sprite": (prefix + BG_CITY.get("sprite", "")) if (BG_VIDEO and not solid and BG_CITY.get("sprite")) else "",
-        "frames": BG_CITY.get("frames", 60), "cols": BG_CITY.get("cols", 5),
-        "fw": BG_CITY.get("frame_width", 960), "fh": BG_CITY.get("frame_height", 540),
-        "duration": BG_CITY.get("duration", 10),
-        "lib": SPLAT.get("lib", "") if (SPLAT.get("enabled") and not BG_PHOTO and not BG_VIDEO) else "", "url": (prefix + SPLAT.get("url", "")) if (SPLAT.get("enabled") and not BG_PHOTO and not BG_VIDEO) else "",
+        "sprite": (prefix + BG_STREET.get("sprite", "")) if (BG_SPRITE and not solid) else "",
+        "frames": BG_STREET.get("frames", 60), "cols": BG_STREET.get("cols", 5),
+        "fw": BG_STREET.get("frame_width", 960), "fh": BG_STREET.get("frame_height", 540),
+        "stepFrames": BG_STREET.get("frames_per_step", 6),
+        "presence": bg_presence(page),
+        "lib": SPLAT.get("lib", "") if (SPLAT.get("enabled") and not BG_SPRITE) else "", "url": (prefix + SPLAT.get("url", "")) if (SPLAT.get("enabled") and not BG_SPRITE) else "",
         "next": next_url, "prev": prev_url,
     })
     return """<script>
@@ -543,6 +543,27 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
   var TR = CFG.transition || {};
   var anchors = TR.anchors && TR.anchors.length ? TR.anchors : [[50, 46]];
   var bgProgress = 0, plunge = 0, focalX = 50, focalY = 46;
+  /* v11: one street, independent of the menu. Global step counter persisted
+     across pages: forward navigation = +1 step through the frame series,
+     backward = -1 step, end of series loops to the start (short fade). */
+  var STEP = CFG.stepFrames || 6, FRAMES = CFG.frames || 60;
+  var streetPos = 0;
+  try { streetPos = parseFloat(sessionStorage.getItem('streetPos')) || 0; } catch (e) {}
+  var streetFrom = streetPos, streetTo = streetPos, streetCross = false;
+  function wrapFrame(f) { return ((Math.round(f) % FRAMES) + FRAMES) % FRAMES; }
+  function saveStreet() {
+    try { sessionStorage.setItem('streetPos', String(streetTo)); } catch (e) {}
+    document.body.dataset.streetFrame = wrapFrame(streetTo);
+    document.body.dataset.streetPos = streetTo;
+  }
+  function stepStreet(dir) {
+    streetFrom = streetTo; streetTo = streetTo + dir * STEP;
+    streetCross = Math.floor(streetFrom / FRAMES) !== Math.floor(streetTo / FRAMES)
+      || (dir > 0 && wrapFrame(streetTo) < wrapFrame(streetFrom))
+      || (dir < 0 && wrapFrame(streetTo) > wrapFrame(streetFrom));
+    saveStreet();
+  }
+  saveStreet();
   function anchor(i) { return anchors[((i % anchors.length) + anchors.length) % anchors.length]; }
   function syncNav(best) {
     navBtns.forEach(function (b) { b.setAttribute('aria-current', +b.dataset.station === best ? 'true' : 'false'); });
@@ -553,7 +574,7 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
   function show(i) {
     current = i;
     progress = stations.length > 1 ? i / (stations.length - 1) : 0;
-    bgProgress = progress; plunge = 0;
+    bgProgress = 0; plunge = 0; streetPos = streetTo;
     var a = anchor(i); focalX = a[0]; focalY = a[1];
     stations.forEach(function (s, j) {
       s.classList.toggle('is-current', j === i);
@@ -570,15 +591,19 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
   function cross(dir) {
     var url = dir > 0 ? CFG.next : CFG.prev;
     if (!url) return false;
+    stepStreet(dir);
+    try { sessionStorage.setItem('streetAnim',
+      JSON.stringify({ from: streetFrom, to: streetTo, dir: dir })); } catch (e) {}
     location.href = url;
     return true;
   }
-  function goTo(i) {
+  function goTo(i, forceDir) {
     if (paging) return;
     if (i > stations.length - 1) { cross(1); return; }
     if (i < 0) { cross(-1); return; }
-    if (i === current) { show(i); return; }
-    var from = current, dir = i > from ? 1 : -1;
+    if (i === current && !forceDir) { show(i); return; }
+    var from = current, dir = forceDir || (i > from ? 1 : -1);
+    stepStreet(dir);
     var outS = stations[from], inS = stations[i];
     var outP = panels[from], inP = panels[i];
     var aFrom = anchor(from), aTo = anchor(i);
@@ -598,6 +623,7 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
       var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       bgProgress = pFrom + (pTo - pFrom) * e;
       progress = bgProgress;
+      streetPos = reduce ? streetTo : streetFrom + (streetTo - streetFrom) * e;
       plunge = reduce ? 0 : Math.sin(Math.PI * e);
       focalX = aFrom[0] + (aTo[0] - aFrom[0]) * e;
       focalY = aFrom[1] + (aTo[1] - aFrom[1]) * e;
@@ -618,10 +644,24 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
                    inP.style.opacity = e.toFixed(3); }
       }
       if (k < 1) pageAnim = requestAnimationFrame(step);
-      else { paging = false; wheelLockUntil = performance.now() + 160; show(i); }
+      else { paging = false; wheelLockUntil = performance.now() + 160;
+             streetPos = streetTo; show(i); }
     })(t0);
   }
   navBtns.forEach(function (b) { b.addEventListener('click', function () { goTo(+b.dataset.station); }); });
+  /* v11: clicking any main-menu item advances one step in the street,
+     wherever you are in the menu. The next page plays the step on arrival. */
+  document.querySelectorAll('.station-nav a[href]').forEach(function (a) {
+    if (a.target === '_blank') return;
+    a.addEventListener('click', function (e) {
+      if (a.getAttribute('aria-current') === 'page') {
+        e.preventDefault(); goTo(0, 1); return;
+      }
+      stepStreet(1);
+      try { sessionStorage.setItem('streetAnim',
+        JSON.stringify({ from: streetFrom, to: streetTo, dir: 1 })); } catch (err) {}
+    });
+  });
 
   addEventListener('wheel', function (e) {
     if (e.ctrlKey) return; /* pinch zoom stays native */
@@ -661,6 +701,11 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
       if (st) { e.preventDefault(); goTo(stations.indexOf(st)); history.replaceState(null, '', '#' + id); }
     });
   });
+  addEventListener('popstate', function () {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var st = el && el.closest('.station');
+    if (st && stations.indexOf(st) !== current) goTo(stations.indexOf(st));
+  });
   var startAt = 0;
   if (location.hash === '#last' && stations.length) startAt = stations.length - 1;
   else if (location.hash.length > 1) {
@@ -669,6 +714,60 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     if (st0) startAt = stations.indexOf(st0);
   }
   show(startAt);
+  (function arrive() {
+    var anim = null;
+    try { anim = JSON.parse(sessionStorage.getItem('streetAnim') || 'null');
+          sessionStorage.removeItem('streetAnim'); } catch (e) {}
+    var navType = '';
+    try { navType = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e) {}
+    if (!anim && navType === 'back_forward') { stepStreet(-1);
+      anim = { from: streetFrom, to: streetTo, dir: -1 }; }
+    /* History direction tracking: bfcache restores (browser back/forward)
+       do not re-run this script, so pageshow compares nav ids. */
+    var navId = 0;
+    try { navId = (parseInt(sessionStorage.getItem('streetNavSeq'), 10) || 0) + 1;
+          sessionStorage.setItem('streetNavSeq', String(navId));
+          sessionStorage.setItem('streetNavLast', String(navId));
+          history.replaceState(Object.assign({}, history.state, { streetNav: navId }), '');
+    } catch (e) {}
+    addEventListener('pageshow', function (ev) {
+      if (!ev.persisted) return;
+      var id = history.state && history.state.streetNav, last = 0;
+      try { last = parseInt(sessionStorage.getItem('streetNavLast'), 10) || 0;
+            if (id) sessionStorage.setItem('streetNavLast', String(id)); } catch (e) {}
+      if (!id || id === last) return;
+      var dir = id < last ? -1 : 1;
+      stepStreet(dir);
+      var t0 = performance.now(), dur = reduce ? 180 : (TR.duration_ms || 620);
+      (function step(t) {
+        var k = clamp((t - t0) / dur, 0, 1);
+        var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        streetPos = reduce ? streetTo : streetFrom + (streetTo - streetFrom) * e;
+        plunge = reduce ? 0 : Math.sin(Math.PI * e);
+        if (k < 1) requestAnimationFrame(step);
+        else { streetPos = streetTo; plunge = 0; }
+      })(t0);
+    });
+    if (!anim) return;
+    streetFrom = anim.from; streetTo = anim.to; streetPos = anim.from;
+    streetCross = Math.floor(anim.from / FRAMES) !== Math.floor(anim.to / FRAMES);
+    saveStreet();
+    var panel = panels[startAt], dur = reduce ? 180 : (TR.duration_ms || 620), t0 = performance.now();
+    (function step(t) {
+      var k = clamp((t - t0) / dur, 0, 1);
+      var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      streetPos = reduce ? streetTo : streetFrom + (streetTo - streetFrom) * e;
+      plunge = reduce ? 0 : Math.sin(Math.PI * e);
+      if (panel && !reduce) {
+        var sc = anim.dir > 0 ? (TR.incoming_scale || 0.84) : (TR.outgoing_scale || 1.16);
+        panel.style.transform = 'scale(' + (sc + (1 - sc) * e).toFixed(3) + ')';
+        panel.style.opacity = e.toFixed(3);
+      }
+      if (k < 1) requestAnimationFrame(step);
+      else { streetPos = streetTo; plunge = 0;
+             if (panel) { panel.style.transform = ''; panel.style.opacity = ''; } }
+    })(t0);
+  })();
 
   /* Touch: swipe past the last/first station continues into the next page. */
   var touchY = null;
@@ -729,32 +828,18 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     if (!dragging) { parXT *= 0.96; parYT *= 0.96; }
     parX += ((parXT + lateral * 14) - parX) * 0.08;
     parY += (parYT - parY) * 0.08;
-    var kb = reduce ? 1.04 : 1.05 + bgProgress * 0.09 + plunge * ((CFG.transition || {}).background_plunge || 0.14);
-    var driftX = reduce ? 0 : (bgProgress - 0.5) * (CFG.drift || 0);
+    var kb = reduce ? 1.04 : 1.05 + plunge * ((CFG.transition || {}).background_plunge || 0.14);
+    var driftX = 0;
     var focalTX = (50 - focalX) * 1.1 * plunge, focalTY = (46 - focalY) * 0.8 * plunge;
     if (media) media.style.transform = 'translate(' + (parX + driftX + focalTX).toFixed(1) + 'px,' + (parY + focalTY).toFixed(1) + 'px) scale(' + kb.toFixed(3) + ')';
-    dispT = targetT(); /* paging animation already eases progress: frame tracks scroll */
-    if (spriteReady) drawFrame(Math.round(progress * (CFG.frames - 1)));
-    if (vidReady && vid && !vid.seeking && Math.abs(vid.currentTime - dispT) > 0.03) {
-      try { vid.currentTime = dispT; } catch (e) { /* not seekable yet */ }
-    }
+    if (spriteReady) drawFrame(wrapFrame(streetPos));
+    if (canvas && spriteReady) canvas.style.opacity =
+      ((CFG.presence || 0.94) * (streetCross && plunge > 0 ? 1 - 0.55 * plunge : 1)).toFixed(3);
   }
   (function loop() { requestAnimationFrame(loop); tick(); })();
   setInterval(tick, 120); /* scrub survives rAF throttling */
   addEventListener('scroll', tick, { passive: true });
-  if (CFG.photo) {
-    if (slow || document.body.classList.contains('world-solid')) return;
-    var loadPhoto = function () {
-      var img = media && media.querySelector('img');
-      if (!img) return;
-      img.onload = function () { document.body.classList.add('world-on'); tick(); };
-      img.src = CFG.photo;
-    };
-    if ('requestIdleCallback' in window) requestIdleCallback(loadPhoto, { timeout: 1800 });
-    else addEventListener('load', function () { setTimeout(loadPhoto, 250); });
-    return;
-  }
-  if (reduce || slow || document.body.classList.contains('world-solid')) return;
+  if (slow || document.body.classList.contains('world-solid')) return;
   if (CFG.sprite) {
     var loadSprite = function () {
       spriteImg = new Image();
@@ -766,17 +851,6 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     else addEventListener('load', function () { setTimeout(loadSprite, 350); });
     return;
   }
-  if (!CFG.video || !vid) return;
-  function startVideo() {
-    vid.addEventListener('canplay', function () {
-      vidReady = true; dispT = targetT();
-      try { vid.currentTime = dispT; } catch (e) {}
-      document.body.classList.add('world-on');
-    }, { once: true });
-    vid.src = CFG.video; vid.load();
-  }
-  if ('requestIdleCallback' in window) requestIdleCallback(startVideo, { timeout: 2500 });
-  else addEventListener('load', function () { setTimeout(startVideo, 350); });
 })();
 </script>
 """.replace("__CFG__", cfg)
@@ -817,8 +891,7 @@ def site_header(prefix, current):
 
 def footer_html(prefix, solid=False, page="home"):
     """Discreet footer: machine-readable detail, legal minimum, place credit."""
-    _pl = bg_place(page) if not solid else None
-    credit = f"<p>{E(_pl['credit'])}</p>" if (_pl and _pl.get('credit')) else (f"<p>{E(BG_CITY['credit'])}</p>" if (BG_VIDEO and not solid and BG_CITY.get('credit')) else "")
+    credit = f"<p>{E(BG_STREET['credit'])}</p>" if (BG_SPRITE and not solid and BG_STREET.get('credit')) else ""
     return f"""<footer class="site-footer">
 <p>{E(D['footer']['note'])}</p>
 <nav aria-label="Machine-readable">
@@ -876,7 +949,7 @@ def media_card(url, kind, title, meta="", thumb="", prefix=""):
             + '</div></a>')
 
 def place_thumb(page_key, prefix=""):
-    pl = BG_PLACES.get(page_key) or {}
+    pl = BG_THUMBS.get(page_key) or {}
     return (prefix + pl["image"]) if pl.get("image") else ""
 
 # World shell: left station menu (pages + stations), no top bar.
@@ -942,17 +1015,13 @@ def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_cl
     body_gtm = _gtm_body if GTM else ""
     sc = D.get("analytics", {}).get("sc_verification", "")
     body_open = f'<body class="{body_class}">' if body_class else '<body>'
-    _place = bg_place(page)
-    if body_class.startswith('world') and 'world-solid' not in body_class and _place:
+    if body_class.startswith('world') and 'world-solid' not in body_class and BG_SPRITE:
         world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media" '
-                      f'style="--bg-presence:{_place.get("presence", 0.94)}">'
-                      f'<img alt="" decoding="async" fetchpriority="low" style="object-position:{E(_place.get("position", "50% 50%"))}">'
+                      f'style="--bg-presence:{bg_presence(page)}">'
+                      f'<img src="{prefix}{BG_STREET["poster"]}" alt="" decoding="async" '
+                      f'fetchpriority="low" style="opacity:{bg_presence(page)}">'
+                      '<canvas></canvas>'
                       '</div></div><div class="world-veil" aria-hidden="true"></div>')
-    elif body_class.startswith('world') and 'world-solid' not in body_class and BG_VIDEO:
-        world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media">'
-                      f'<img src="{prefix}{BG_CITY["poster"]}" alt="">'
-                      + ('<canvas></canvas>' if BG_CITY.get('sprite') else '')
-                      + '</div></div><div class="world-veil" aria-hidden="true"></div>')
     elif body_class.startswith('world'):
         world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"></div>'
                       '<div class="world-veil" aria-hidden="true"></div>')

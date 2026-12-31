@@ -265,9 +265,9 @@
       "wide": "1180px"
     },
     "leading": {
-      "body": "1.7",
-      "display": "1.04",
-      "heading": "1.15"
+      "body": "1.55",
+      "display": "1.08",
+      "heading": "1.12"
     },
     "name": "Eloi Gerard — D9 L'ange / le guide (dark, sans, lieu fixe)",
     "radius": {
@@ -292,18 +292,18 @@
     },
     "text": {
       "base": "17px",
-      "caption": ".74rem",
-      "display": "clamp(3.2rem, 9vw, 6.8rem)",
-      "eyebrow": ".68rem",
-      "h1-page": "clamp(2.4rem, 5.5vw, 4.2rem)",
-      "h2": "1.5rem",
-      "h2-lg": "clamp(2.2rem, 4.5vw, 3.4rem)",
-      "h3": "1.08rem",
-      "index": "1.55rem",
-      "lede": "clamp(1.15rem, 2.4vw, 1.45rem)",
-      "small": ".82rem",
-      "subtitle": "1.12rem",
-      "title": "2.6rem"
+      "caption": ".6875rem",
+      "display": "clamp(2.5rem,5vw,3.25rem)",
+      "eyebrow": ".6875rem",
+      "h1-page": "clamp(2rem,4vw,2.625rem)",
+      "h2": "1.625rem",
+      "h2-lg": "clamp(1.75rem,3vw,2.125rem)",
+      "h3": "1.125rem",
+      "index": "1.375rem",
+      "lede": "clamp(1.125rem,1.6vw,1.3125rem)",
+      "small": ".85rem",
+      "subtitle": "1.1875rem",
+      "title": "2.125rem"
     },
     "tracking": {
       "meta": ".06em",
@@ -728,96 +728,8 @@
   ],
   "background": {
     "enabled": true,
-    "mode": "photo",
-    "note": "v10 (Eloi 2026-12-31): place photos, one per main menu, CV included (reused Brooklyn brownstones, discreet presence, print stays white). Station change = advance through the place, Street-View style: background plunges toward the next station anchor, card emerges from depth at the point reached (AR-glasses feel). Improve later: night-street video per city.",
-    "places": {
-      "home": {
-        "label": "New York",
-        "image": "assets/home-ny.webp",
-        "position": "50% 42%",
-        "drift": -14,
-        "credit": "Background: a New York street at night. Photo by Matteo Modica (Unsplash), graded black-and-white. The text is the site; the street is only where it stands."
-      },
-      "work": {
-        "label": "Shanghai",
-        "image": "assets/work-shanghai.webp",
-        "position": "50% 50%",
-        "drift": 14,
-        "credit": "Background: the Bund, Shanghai. Photo via Pexels, graded black-and-white. The text is the site; the place is only where it stands."
-      },
-      "press": {
-        "label": "Brussels",
-        "image": "assets/press-brussels.webp",
-        "position": "50% 46%",
-        "drift": -10,
-        "credit": "Background: the Grand-Place, Brussels. Photo by François Genon (Unsplash), graded black-and-white. The text is the site; the place is only where it stands."
-      },
-      "expertise": {
-        "label": "New York",
-        "image": "assets/expertise-ny-intersection.webp",
-        "position": "50% 50%",
-        "drift": 12,
-        "credit": "Background: an AI-generated New York intersection at night, graded black-and-white. The text is the site; the street is only where it stands."
-      },
-      "recognition": {
-        "label": "Brussels",
-        "image": "assets/recognition-brussels.webp",
-        "position": "58% 42%",
-        "drift": 10,
-        "credit": "Background: the Grand-Place, Brussels, closer in. Photo by François Genon (Unsplash), graded black-and-white. The text is the site; the place is only where it stands."
-      },
-      "education": {
-        "label": "Shanghai",
-        "image": "assets/education-shanghai.webp",
-        "position": "38% 50%",
-        "drift": -12,
-        "credit": "Background: the Bund, Shanghai, closer in. Photo via Pexels, graded black-and-white. The text is the site; the place is only where it stands."
-      },
-      "contact": {
-        "label": "New York",
-        "image": "assets/contact-ny-brownstones.webp",
-        "position": "50% 50%",
-        "drift": -12,
-        "credit": "Background: an AI-generated Brooklyn brownstone street at night, graded black-and-white. The text is the site; the street is only where it stands."
-      },
-      "cv": {
-        "label": "New York",
-        "image": "assets/contact-ny-brownstones.webp",
-        "position": "50% 50%",
-        "drift": -8,
-        "presence": 0.5,
-        "credit": "Background: an AI-generated Brooklyn brownstone street at night, graded black-and-white. The text is the site; the street is only where it stands."
-      }
-    },
-    "future_video": {
-      "mode": "sprite",
-      "default_city": "new-york",
-      "cities": {
-        "new-york": {
-          "label": "New York",
-          "poster": "assets/ny-night-poster.jpg",
-          "duration": 10,
-          "credit": "Background: an AI-generated night walk through a New York street, graded black-and-white; scrolling walks it, station by station. The text is the site; the street is only where it stands.",
-          "sprite": "assets/ny-night-sprite.webp",
-          "frames": 60,
-          "cols": 5,
-          "rows": 12,
-          "frame_width": 960,
-          "frame_height": 540
-        }
-      },
-      "page_city": {
-        "home": "new-york",
-        "work": "new-york",
-        "press": "new-york",
-        "expertise": "new-york",
-        "recognition": "new-york",
-        "education": "new-york",
-        "contact": "new-york",
-        "cv": null
-      },
-      "note": "v6 NY sprite prototype, not loaded in v7; per-city night-street videos later."
-    },
+    "mode": "sprite",
+    "note": "v11 (Eloi 2026-12-31): ONE street for the whole site, independent of the menu. Every forward navigation (menu click, sub-menu click, scroll down, next section) advances one step through the AI night-street frame series; scroll up / back walks it backward; end of series loops to the start. Card emerges at the point reached (AR-glasses feel).",
     "transition": {
       "mode": "advance",
       "duration_ms": 620,
@@ -851,6 +763,48 @@
         ]
       ],
       "note": "One anchor per station, cycling: successive geographic points along the place. Forward = plunge in, card emerges at the anchor; backward = exact reverse. Reduced motion = simple fade."
+    },
+    "street": {
+      "label": "New York",
+      "sprite": "assets/ny-night-sprite.webp",
+      "poster": "assets/ny-night-poster.jpg",
+      "frames": 60,
+      "cols": 5,
+      "rows": 12,
+      "frame_width": 960,
+      "frame_height": 540,
+      "frames_per_step": 6,
+      "presence": 0.94,
+      "page_presence": {
+        "cv": 0.55
+      },
+      "credit": "Background: an AI-generated night walk through a New York street, graded black-and-white. Every step forward walks it further; the text is the site, the street is only where it stands."
+    },
+    "media_thumbs": {
+      "home": {
+        "image": "assets/home-ny.webp"
+      },
+      "work": {
+        "image": "assets/work-shanghai.webp"
+      },
+      "press": {
+        "image": "assets/press-brussels.webp"
+      },
+      "expertise": {
+        "image": "assets/expertise-ny-intersection.webp"
+      },
+      "recognition": {
+        "image": "assets/recognition-brussels.webp"
+      },
+      "education": {
+        "image": "assets/education-shanghai.webp"
+      },
+      "contact": {
+        "image": "assets/contact-ny-brownstones.webp"
+      },
+      "cv": {
+        "image": "assets/contact-ny-brownstones.webp"
+      }
     }
   }
 }

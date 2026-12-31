@@ -113,30 +113,31 @@ if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v5 additions")
 
-# v7: one place photo per main menu (Eloi 2026-12-31, improve later);
-# CV solid zero media; no sprite/splat loaded; honest credits in footer.
-check(D["background"]["mode"] == "photo", "v7: photo background mode")
-_places = {"index.html": ("home-ny.webp", "Matteo Modica"),
-           "work/index.html": ("work-shanghai.webp", "Pexels"),
-           "work/immersia/index.html": ("work-shanghai.webp", "Pexels"),
-           "press/index.html": ("press-brussels.webp", "François Genon"),
-           "expertise/index.html": ("expertise-ny-intersection.webp", "AI-generated"),
-           "recognition/index.html": ("recognition-brussels.webp", "François Genon"),
-           "education/index.html": ("education-shanghai.webp", "Pexels"),
-           "contact/index.html": ("contact-ny-brownstones.webp", "AI-generated")}
-for rel, (img, credit) in _places.items():
+# v11 (Eloi 2026-12-31): ONE street for the whole site, independent of the
+# menu. Every forward navigation advances one step through the frame series,
+# backward walks it back, end of series loops. No per-menu photo backgrounds.
+check(D["background"]["mode"] == "sprite", "v11: sprite street mode")
+_st = D["background"].get("street", {})
+check(_st.get("frames") == 60 and 1 <= _st.get("frames_per_step", 0) <= 12,
+      "v11: street frames/step config missing")
+check("places" not in D["background"] and "future_video" not in D["background"],
+      "v11: per-menu places / future_video config must be cleaned")
+for rel in ["index.html", "work/index.html", "work/immersia/index.html",
+            "press/index.html", "expertise/index.html", "recognition/index.html",
+            "education/index.html", "contact/index.html", "cv/index.html"]:
     t = (HERE / rel).read_text()
-    check(img in t, f"v7: {rel} missing its menu photo {img}")
-    check(credit in t, f"v7: {rel} missing photo credit {credit}")
-    check("ny-night-sprite" not in t and "gsplat" not in t and "chapel-nave" not in t,
-          f"v7: {rel} still loads sprite/splat")
-    check((HERE / "assets" / img).exists(), f"v7: asset missing {img}")
-check('class="world-media"' in cv and "contact-ny-brownstones.webp" in cv,
-      "v10: CV must reuse an existing place photo")
+    check("ny-night-sprite.webp" in t and "ny-night-poster.jpg" in t
+          and "<canvas></canvas>" in t, f"v11: {rel} missing street sprite/poster/canvas")
+    check("AI-generated night walk" in t, f"v11: {rel} missing single street credit")
+    check("Matteo Modica" not in t and "François Genon" not in t,
+          f"v11: {rel} still credits a per-menu place photo")
+    for _m in ("streetPos", "stepStreet", "streetAnim", "wrapFrame"):
+        check(_m in t, f"v11: {rel} missing step-counter marker {_m}")
+check((HERE / "assets/ny-night-sprite.webp").exists(), "v11: sprite asset missing")
 check("Scroll to move through the place" not in home, "v9: hint must be gone")
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
-print("validator OK v7 additions")
+print("validator OK v11 street additions")
 
 # --- v8: main D9 validator controls integrated (cc2de08) ---
 check(set(D["design"]["font"]) == {"sans"}, f"D9 font keys drift: {list(D['design']['font'])}")
@@ -194,11 +195,9 @@ print("validator OK v9 additions")
 # v10 (Eloi 2026-12-31): CV has a background too (existing photo reused,
 # discreet presence, print stays white); station change = advance through
 # the place (Street View / AR glasses), anchors per station, no descent.
-_cv_place = D["background"]["places"].get("cv") or {}
-check(_cv_place.get("image") == D["background"]["places"]["contact"]["image"],
-      "v10: CV background must reuse an existing photo, no new asset")
-check(0 < _cv_place.get("presence", 1) < 0.8, "v10: CV presence must stay discreet")
-check("AI-generated" in cv, "v10: CV photo credit missing")
+check(0 < D["background"]["street"].get("page_presence", {}).get("cv", 1) < 0.8,
+      "v11: CV street presence must stay discreet")
+check("AI-generated" in cv, "v11: CV street credit missing")
 check("print-only" in cv and ".world-bg,.world-veil" in css,
       "v10: print CV must stay complete on white, background hidden")
 _tr = D["background"].get("transition", {})
@@ -222,3 +221,18 @@ for _sel in (".facts li", ".skill-list li", ".journey li", ".plain-index li", ".
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v10 list additions")
+
+# v11 type (Eloi 2026-12-31): modular scale ratio ~1.25 on 17px base,
+# editorial titles, no display enormity (name on home excepted, capped).
+_txt = D["design"]["text"]
+check(_txt["base"] == "17px" and _txt["display"] == "clamp(2.5rem,5vw,3.25rem)",
+      f"v11 type: base/display drift {_txt}")
+check(_txt["h2-lg"] == "clamp(1.75rem,3vw,2.125rem)" and _txt["lede"].endswith("1.3125rem)"),
+      "v11 type: station title / lede drift")
+check(D["design"]["leading"] == {"body": "1.55", "display": "1.08", "heading": "1.12"},
+      "v11 type: leading drift")
+check("clamp(2.5rem,4.8vw,3.7rem)" not in css and "6.8rem" not in css,
+      "v11 type: old oversized display still in CSS")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v11 type additions")

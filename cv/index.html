@@ -44,7 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVK3MP8W"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) --><div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media" style="--bg-presence:0.5"><img alt="" decoding="async" fetchpriority="low" style="object-position:50% 50%"></div></div><div class="world-veil" aria-hidden="true"></div><main>
+<!-- End Google Tag Manager (noscript) --><div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media" style="--bg-presence:0.55"><img src="../assets/ny-night-poster.jpg" alt="" decoding="async" fetchpriority="low" style="opacity:0.55"><canvas></canvas></div></div><div class="world-veil" aria-hidden="true"></div><main>
 <nav class="station-nav" aria-label="Site and stations"><a class="nav-brand" href="../">Eloi Gerard</a><span class="nav-group"><a href="../">Home</a></span><span class="nav-group"><a href="../work/">Work</a></span><span class="nav-group"><a href="../press/">Press</a></span><span class="nav-group"><a href="../cv/" aria-current="page">CV</a><span class="nav-sub"><button type="button" data-station="0" aria-current="true">CV</button><span class="nav-group2" data-group="New York"><button type="button" class="nav-subhead" data-station="1" aria-current="false">New York</button><span class="nav-subsub"><button type="button" data-station="1" aria-current="false">Immersia</button></span></span><span class="nav-group2" data-group="Los Angeles"><button type="button" class="nav-subhead" data-station="2" aria-current="false">Los Angeles</button><span class="nav-subsub"><button type="button" data-station="2" aria-current="false">VR publishing and consulting</button></span></span><span class="nav-group2" data-group="Shanghai"><button type="button" class="nav-subhead" data-station="3" aria-current="false">Shanghai</button><span class="nav-subsub"><button type="button" data-station="3" aria-current="false">CrowsNest XR</button><button type="button" data-station="4" aria-current="false">Happy Finish</button><button type="button" data-station="5" aria-current="false">Must Ltd</button></span></span><span class="nav-group2" data-group="Brussels"><button type="button" class="nav-subhead" data-station="6" aria-current="false">Brussels</button><span class="nav-subsub"><button type="button" data-station="6" aria-current="false">Plot Point Prod.</button><button type="button" data-station="7" aria-current="false">Accenture</button><button type="button" data-station="8" aria-current="false">Deloitte</button></span></span></span></span><span class="nav-group"><a href="../expertise/">Expertise</a></span><span class="nav-group"><a href="../recognition/">Recognition</a></span><span class="nav-group"><a href="../education/">Education</a></span><span class="nav-group"><a href="../contact/">Contact</a></span></nav><section class="station" id="station-cv" aria-label="CV"><div class="panel">
 <section class="page-hero page-hero--interior">
 <p class="eyebrow">Curriculum vitae · positions</p>
@@ -113,7 +113,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a href="https://eloi-mcp.citylayertours-site.workers.dev/" target="_blank" rel="noopener noreferrer"><code>MCP endpoint</code></a>
 <a href="../sitemap.xml" target="_blank" rel="noopener noreferrer"><code>sitemap.xml</code></a>
 </nav>
-<p>Background: an AI-generated Brooklyn brownstone street at night, graded black-and-white. The text is the site; the street is only where it stands.</p>
+<p>Background: an AI-generated night walk through a New York street, graded black-and-white. Every step forward walks it further; the text is the site, the street is only where it stands.</p>
 </footer></div></section>
 </main>
 <script>
@@ -133,7 +133,7 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
 </script><script>
 (function () {
   'use strict';
-  var CFG = {"photo": "../assets/contact-ny-brownstones.webp", "drift": -8, "transition": {"mode": "advance", "duration_ms": 620, "incoming_scale": 0.84, "outgoing_scale": 1.16, "background_plunge": 0.14, "anchors": [[62, 46], [50, 44], [40, 46], [50, 42], [60, 48], [46, 44]], "note": "One anchor per station, cycling: successive geographic points along the place. Forward = plunge in, card emerges at the anchor; backward = exact reverse. Reduced motion = simple fade."}, "video": "", "sprite": "", "frames": 60, "cols": 5, "fw": 960, "fh": 540, "duration": 10, "lib": "", "url": "", "next": "../expertise/", "prev": "../press/#last"};
+  var CFG = {"transition": {"mode": "advance", "duration_ms": 620, "incoming_scale": 0.84, "outgoing_scale": 1.16, "background_plunge": 0.14, "anchors": [[62, 46], [50, 44], [40, 46], [50, 42], [60, 48], [46, 44]], "note": "One anchor per station, cycling: successive geographic points along the place. Forward = plunge in, card emerges at the anchor; backward = exact reverse. Reduced motion = simple fade."}, "sprite": "../assets/ny-night-sprite.webp", "frames": 60, "cols": 5, "fw": 960, "fh": 540, "stepFrames": 6, "presence": 0.55, "lib": "", "url": "", "next": "../expertise/", "prev": "../press/#last"};
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var stations = Array.prototype.slice.call(document.querySelectorAll('.station'));
   var panels = stations.map(function (s) { return s.querySelector('.panel'); });
@@ -151,6 +151,27 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
   var TR = CFG.transition || {};
   var anchors = TR.anchors && TR.anchors.length ? TR.anchors : [[50, 46]];
   var bgProgress = 0, plunge = 0, focalX = 50, focalY = 46;
+  /* v11: one street, independent of the menu. Global step counter persisted
+     across pages: forward navigation = +1 step through the frame series,
+     backward = -1 step, end of series loops to the start (short fade). */
+  var STEP = CFG.stepFrames || 6, FRAMES = CFG.frames || 60;
+  var streetPos = 0;
+  try { streetPos = parseFloat(sessionStorage.getItem('streetPos')) || 0; } catch (e) {}
+  var streetFrom = streetPos, streetTo = streetPos, streetCross = false;
+  function wrapFrame(f) { return ((Math.round(f) % FRAMES) + FRAMES) % FRAMES; }
+  function saveStreet() {
+    try { sessionStorage.setItem('streetPos', String(streetTo)); } catch (e) {}
+    document.body.dataset.streetFrame = wrapFrame(streetTo);
+    document.body.dataset.streetPos = streetTo;
+  }
+  function stepStreet(dir) {
+    streetFrom = streetTo; streetTo = streetTo + dir * STEP;
+    streetCross = Math.floor(streetFrom / FRAMES) !== Math.floor(streetTo / FRAMES)
+      || (dir > 0 && wrapFrame(streetTo) < wrapFrame(streetFrom))
+      || (dir < 0 && wrapFrame(streetTo) > wrapFrame(streetFrom));
+    saveStreet();
+  }
+  saveStreet();
   function anchor(i) { return anchors[((i % anchors.length) + anchors.length) % anchors.length]; }
   function syncNav(best) {
     navBtns.forEach(function (b) { b.setAttribute('aria-current', +b.dataset.station === best ? 'true' : 'false'); });
@@ -161,7 +182,7 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
   function show(i) {
     current = i;
     progress = stations.length > 1 ? i / (stations.length - 1) : 0;
-    bgProgress = progress; plunge = 0;
+    bgProgress = 0; plunge = 0; streetPos = streetTo;
     var a = anchor(i); focalX = a[0]; focalY = a[1];
     stations.forEach(function (s, j) {
       s.classList.toggle('is-current', j === i);
@@ -178,15 +199,19 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
   function cross(dir) {
     var url = dir > 0 ? CFG.next : CFG.prev;
     if (!url) return false;
+    stepStreet(dir);
+    try { sessionStorage.setItem('streetAnim',
+      JSON.stringify({ from: streetFrom, to: streetTo, dir: dir })); } catch (e) {}
     location.href = url;
     return true;
   }
-  function goTo(i) {
+  function goTo(i, forceDir) {
     if (paging) return;
     if (i > stations.length - 1) { cross(1); return; }
     if (i < 0) { cross(-1); return; }
-    if (i === current) { show(i); return; }
-    var from = current, dir = i > from ? 1 : -1;
+    if (i === current && !forceDir) { show(i); return; }
+    var from = current, dir = forceDir || (i > from ? 1 : -1);
+    stepStreet(dir);
     var outS = stations[from], inS = stations[i];
     var outP = panels[from], inP = panels[i];
     var aFrom = anchor(from), aTo = anchor(i);
@@ -206,6 +231,7 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
       var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       bgProgress = pFrom + (pTo - pFrom) * e;
       progress = bgProgress;
+      streetPos = reduce ? streetTo : streetFrom + (streetTo - streetFrom) * e;
       plunge = reduce ? 0 : Math.sin(Math.PI * e);
       focalX = aFrom[0] + (aTo[0] - aFrom[0]) * e;
       focalY = aFrom[1] + (aTo[1] - aFrom[1]) * e;
@@ -226,10 +252,24 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
                    inP.style.opacity = e.toFixed(3); }
       }
       if (k < 1) pageAnim = requestAnimationFrame(step);
-      else { paging = false; wheelLockUntil = performance.now() + 160; show(i); }
+      else { paging = false; wheelLockUntil = performance.now() + 160;
+             streetPos = streetTo; show(i); }
     })(t0);
   }
   navBtns.forEach(function (b) { b.addEventListener('click', function () { goTo(+b.dataset.station); }); });
+  /* v11: clicking any main-menu item advances one step in the street,
+     wherever you are in the menu. The next page plays the step on arrival. */
+  document.querySelectorAll('.station-nav a[href]').forEach(function (a) {
+    if (a.target === '_blank') return;
+    a.addEventListener('click', function (e) {
+      if (a.getAttribute('aria-current') === 'page') {
+        e.preventDefault(); goTo(0, 1); return;
+      }
+      stepStreet(1);
+      try { sessionStorage.setItem('streetAnim',
+        JSON.stringify({ from: streetFrom, to: streetTo, dir: 1 })); } catch (err) {}
+    });
+  });
 
   addEventListener('wheel', function (e) {
     if (e.ctrlKey) return; /* pinch zoom stays native */
@@ -269,6 +309,11 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
       if (st) { e.preventDefault(); goTo(stations.indexOf(st)); history.replaceState(null, '', '#' + id); }
     });
   });
+  addEventListener('popstate', function () {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var st = el && el.closest('.station');
+    if (st && stations.indexOf(st) !== current) goTo(stations.indexOf(st));
+  });
   var startAt = 0;
   if (location.hash === '#last' && stations.length) startAt = stations.length - 1;
   else if (location.hash.length > 1) {
@@ -277,6 +322,60 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
     if (st0) startAt = stations.indexOf(st0);
   }
   show(startAt);
+  (function arrive() {
+    var anim = null;
+    try { anim = JSON.parse(sessionStorage.getItem('streetAnim') || 'null');
+          sessionStorage.removeItem('streetAnim'); } catch (e) {}
+    var navType = '';
+    try { navType = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e) {}
+    if (!anim && navType === 'back_forward') { stepStreet(-1);
+      anim = { from: streetFrom, to: streetTo, dir: -1 }; }
+    /* History direction tracking: bfcache restores (browser back/forward)
+       do not re-run this script, so pageshow compares nav ids. */
+    var navId = 0;
+    try { navId = (parseInt(sessionStorage.getItem('streetNavSeq'), 10) || 0) + 1;
+          sessionStorage.setItem('streetNavSeq', String(navId));
+          sessionStorage.setItem('streetNavLast', String(navId));
+          history.replaceState(Object.assign({}, history.state, { streetNav: navId }), '');
+    } catch (e) {}
+    addEventListener('pageshow', function (ev) {
+      if (!ev.persisted) return;
+      var id = history.state && history.state.streetNav, last = 0;
+      try { last = parseInt(sessionStorage.getItem('streetNavLast'), 10) || 0;
+            if (id) sessionStorage.setItem('streetNavLast', String(id)); } catch (e) {}
+      if (!id || id === last) return;
+      var dir = id < last ? -1 : 1;
+      stepStreet(dir);
+      var t0 = performance.now(), dur = reduce ? 180 : (TR.duration_ms || 620);
+      (function step(t) {
+        var k = clamp((t - t0) / dur, 0, 1);
+        var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        streetPos = reduce ? streetTo : streetFrom + (streetTo - streetFrom) * e;
+        plunge = reduce ? 0 : Math.sin(Math.PI * e);
+        if (k < 1) requestAnimationFrame(step);
+        else { streetPos = streetTo; plunge = 0; }
+      })(t0);
+    });
+    if (!anim) return;
+    streetFrom = anim.from; streetTo = anim.to; streetPos = anim.from;
+    streetCross = Math.floor(anim.from / FRAMES) !== Math.floor(anim.to / FRAMES);
+    saveStreet();
+    var panel = panels[startAt], dur = reduce ? 180 : (TR.duration_ms || 620), t0 = performance.now();
+    (function step(t) {
+      var k = clamp((t - t0) / dur, 0, 1);
+      var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      streetPos = reduce ? streetTo : streetFrom + (streetTo - streetFrom) * e;
+      plunge = reduce ? 0 : Math.sin(Math.PI * e);
+      if (panel && !reduce) {
+        var sc = anim.dir > 0 ? (TR.incoming_scale || 0.84) : (TR.outgoing_scale || 1.16);
+        panel.style.transform = 'scale(' + (sc + (1 - sc) * e).toFixed(3) + ')';
+        panel.style.opacity = e.toFixed(3);
+      }
+      if (k < 1) requestAnimationFrame(step);
+      else { streetPos = streetTo; plunge = 0;
+             if (panel) { panel.style.transform = ''; panel.style.opacity = ''; } }
+    })(t0);
+  })();
 
   /* Touch: swipe past the last/first station continues into the next page. */
   var touchY = null;
@@ -337,32 +436,18 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
     if (!dragging) { parXT *= 0.96; parYT *= 0.96; }
     parX += ((parXT + lateral * 14) - parX) * 0.08;
     parY += (parYT - parY) * 0.08;
-    var kb = reduce ? 1.04 : 1.05 + bgProgress * 0.09 + plunge * ((CFG.transition || {}).background_plunge || 0.14);
-    var driftX = reduce ? 0 : (bgProgress - 0.5) * (CFG.drift || 0);
+    var kb = reduce ? 1.04 : 1.05 + plunge * ((CFG.transition || {}).background_plunge || 0.14);
+    var driftX = 0;
     var focalTX = (50 - focalX) * 1.1 * plunge, focalTY = (46 - focalY) * 0.8 * plunge;
     if (media) media.style.transform = 'translate(' + (parX + driftX + focalTX).toFixed(1) + 'px,' + (parY + focalTY).toFixed(1) + 'px) scale(' + kb.toFixed(3) + ')';
-    dispT = targetT(); /* paging animation already eases progress: frame tracks scroll */
-    if (spriteReady) drawFrame(Math.round(progress * (CFG.frames - 1)));
-    if (vidReady && vid && !vid.seeking && Math.abs(vid.currentTime - dispT) > 0.03) {
-      try { vid.currentTime = dispT; } catch (e) { /* not seekable yet */ }
-    }
+    if (spriteReady) drawFrame(wrapFrame(streetPos));
+    if (canvas && spriteReady) canvas.style.opacity =
+      ((CFG.presence || 0.94) * (streetCross && plunge > 0 ? 1 - 0.55 * plunge : 1)).toFixed(3);
   }
   (function loop() { requestAnimationFrame(loop); tick(); })();
   setInterval(tick, 120); /* scrub survives rAF throttling */
   addEventListener('scroll', tick, { passive: true });
-  if (CFG.photo) {
-    if (slow || document.body.classList.contains('world-solid')) return;
-    var loadPhoto = function () {
-      var img = media && media.querySelector('img');
-      if (!img) return;
-      img.onload = function () { document.body.classList.add('world-on'); tick(); };
-      img.src = CFG.photo;
-    };
-    if ('requestIdleCallback' in window) requestIdleCallback(loadPhoto, { timeout: 1800 });
-    else addEventListener('load', function () { setTimeout(loadPhoto, 250); });
-    return;
-  }
-  if (reduce || slow || document.body.classList.contains('world-solid')) return;
+  if (slow || document.body.classList.contains('world-solid')) return;
   if (CFG.sprite) {
     var loadSprite = function () {
       spriteImg = new Image();
@@ -374,17 +459,6 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
     else addEventListener('load', function () { setTimeout(loadSprite, 350); });
     return;
   }
-  if (!CFG.video || !vid) return;
-  function startVideo() {
-    vid.addEventListener('canplay', function () {
-      vidReady = true; dispT = targetT();
-      try { vid.currentTime = dispT; } catch (e) {}
-      document.body.classList.add('world-on');
-    }, { once: true });
-    vid.src = CFG.video; vid.load();
-  }
-  if ('requestIdleCallback' in window) requestIdleCallback(startVideo, { timeout: 2500 });
-  else addEventListener('load', function () { setTimeout(startVideo, 350); });
 })();
 </script>
 
