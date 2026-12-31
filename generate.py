@@ -55,7 +55,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-text);
 font:var(--text-base)/var(--leading-body) var(--font-sans);font-weight:var(--weight-light);
 font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 main{max-width:var(--layout-wide);margin:0 auto;padding:var(--space-2xl) var(--layout-gutter) var(--space-4xl)}
-.brand,h1,h2,h3,.lede,.index .t,.project h2,.cols h2{font-family:var(--font-display);
+.brand,h1,h2,h3,.lede,.index .t,.project h2,.cols h2{font-family:var(--font-sans);
 font-optical-sizing:auto;line-height:var(--leading-heading)}
 h1,h2,h3,.brand,.index .t,.project h2,.cols h2{font-weight:var(--weight-light)}
 h1{font-size:var(--text-display);line-height:var(--leading-display);
@@ -316,7 +316,7 @@ padding:var(--space-md) var(--space-sm);border-bottom:var(--border-width) solid 
 display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start;
 max-height:96svh;overflow-y:auto;scrollbar-width:none;
 font-family:var(--font-sans);font-size:var(--text-caption)}
-.station-nav .nav-brand{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:var(--font-display);font-weight:var(--weight-bold);
+.station-nav .nav-brand{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:var(--font-sans);font-weight:var(--weight-bold);
 font-size:1.05rem;color:var(--color-text);text-decoration:none;margin-bottom:var(--space-sm);
 text-shadow:0 1px 12px var(--color-bg)}
 .station-nav .nav-group{display:flex;flex-direction:column;gap:var(--space-xs);align-items:flex-start}
@@ -346,14 +346,47 @@ padding:.35rem 1rem;pointer-events:none;white-space:nowrap;
 backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .6s ease}
 body.world-deep .world-hint{opacity:0}
 body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:none;cursor:grabbing}
+
+/* v8: latest D9 design integrated from main; gold revised darker, finer rule */
+.panel{border-width:.5px}
+.station-nav a,.station-nav button{border-width:.5px}
+@media print{:root{--color-accent:__PRINT_GOLD__}}
+/* v8 hierarchy: + amplified hierarchy (Eloi:
+   the important more important, the less important less; void doubled) */
+.panel{max-width:44rem;background:color-mix(in oklab,var(--color-surface),transparent 42%);
+padding:var(--space-xl) var(--space-2xl)}
+.panel--wide{max-width:48rem}
+.panel .eyebrow{font-size:var(--text-eyebrow);letter-spacing:var(--tracking-wide);
+margin:0 0 var(--space-lg)}
+.panel .station-title{font-size:clamp(2.5rem,4.8vw,3.7rem);line-height:1.02;
+margin:0 0 var(--space-lg)}
+.panel h1{margin:0 0 var(--space-xl)}
+.panel .lede{font-size:clamp(1.22rem,2.3vw,1.5rem);line-height:1.42;margin:0 0 var(--space-lg)}
+.panel p{margin:0 0 var(--space-md)}
+.panel .detail,.panel .note,.panel .muted,.panel .meta,.panel .place,.panel .when,
+.panel .timeline p,.panel .card p,.panel .skill-list p,.panel .journey .detail{
+font-size:var(--text-small);line-height:1.55;color:var(--color-muted)}
+.panel .facts li,.panel .skill-list li,.panel .journey li{padding-top:var(--space-sm);padding-bottom:var(--space-sm)}
+.panel .timeline li{margin:var(--space-lg) 0}
+.plain-index li{padding:var(--space-lg) var(--space-sm)}
+.plain-index .n{font-size:.74rem}
+.plain-index .t{font-size:var(--text-index)}
+.plain-index .s{font-size:.76rem;letter-spacing:var(--tracking-meta)}
+.panel footer,.panel .site-footer{font-size:.72rem;color:var(--color-muted);margin-top:var(--space-2xl)}
+.panel h3{font-size:1rem;margin:0 0 var(--space-sm)}
+.hero-grid{gap:var(--space-3xl)}
 @media(orientation:portrait){
 .station{padding:var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 6.2rem)}
-.panel{max-width:100%;padding:var(--space-lg) var(--space-lg)}
+.panel{max-width:100%;padding:var(--space-md) var(--space-lg)}
 .panel .journey{grid-template-columns:1fr}
 .panel .journey .meta{display:inline;margin-right:.6rem}
 .panel .journey h3{display:inline}
 .panel .journey .detail{margin:.2rem 0 0}
-.panel .station-title{font-size:1.85rem}
+.panel .station-title{font-size:2.05rem;line-height:1.05;margin:0 0 var(--space-lg)}
+.panel .eyebrow{margin:0 0 var(--space-lg)}
+.panel .lede{font-size:1.05rem;margin:0 0 var(--space-md)}
+.panel .facts li{padding-top:.32rem;padding-bottom:.32rem}
+.panel footer{margin-top:var(--space-lg)}
 .plain-index li{grid-template-columns:2.2rem 1fr}.plain-index .s{display:none}
 .station-nav{left:var(--space-sm);font-size:.68rem;max-width:6.4rem;gap:var(--space-xs)}
 .station-nav .nav-sub{margin-left:var(--space-sm)}
@@ -375,7 +408,7 @@ body.world main{position:static}
 .panel{opacity:1!important;transform:none!important;max-height:none;overflow:visible;background:transparent;border:0;box-shadow:none;
 backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);max-width:none}
 .print-only{display:block}}
-""".replace("__GRADE__", _grade)) if WORLD else ""
+""".replace("__GRADE__", _grade).replace("__PRINT_GOLD__", DSN.get("accent_print", ""))) if WORLD else ""
 
 def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     if not WORLD:

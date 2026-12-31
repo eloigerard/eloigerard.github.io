@@ -51,7 +51,7 @@ for rel in ["profile.json", "portfolio.json", "agent-card.json", "mcp/canon.json
 # D9 "L'ange / le guide": dark everywhere, single gold accent, Archivo only,
 # place filtered deep black-and-white, portrait B&W -> colour, CV solid.
 pal = D["design"]["color"]["dark"]
-check(pal == {"accent": "#d8b25c", "bg": "#000000", "bg-soft": "#0a0a0a",
+check(pal == {"accent": "#a98a3f", "bg": "#000000", "bg-soft": "#0a0a0a",
               "line": "#3a382f", "muted": "#9a958a", "on-accent": "#000000",
               "panel": "#0a0a0a", "surface": "#0a0a0a", "text": "#f2efe9"},
       f"D9 palette drift: {pal}")
@@ -137,3 +137,21 @@ check("Scroll to move through the place" in home, "v7: hint must say move throug
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v7 additions")
+
+# --- v8: main D9 validator controls integrated (cc2de08) ---
+check(set(D["design"]["font"]) == {"sans"}, f"D9 font keys drift: {list(D['design']['font'])}")
+for _bf in ("Fraunces", "Newsreader", "Schibsted", "Georgia", "font-serif", ", serif"):
+    check(_bf not in css, f"D9 banned font in site.css: {_bf}")
+    check(_bf not in home, f"D9 banned font in home: {_bf}")
+check((HERE / "assets/night-street.jpg").exists(), "D9 background photo missing")
+check(D["design"]["radius"]["panel"] == "2px" and D["design"]["shadow"]["md"] == "none",
+      "D9 latest design tokens (sharp corners, no shadow) drift")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v8 additions")
+
+check("#d8b25c" not in css and "#d8b25c" not in home, "D9 revised gold: old #d8b25c forbidden")
+check("#8f722f" in css, "D9 revised gold: print gold #8f722f missing")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v8 gold revision")
