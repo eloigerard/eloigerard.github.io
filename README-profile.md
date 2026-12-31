@@ -84,7 +84,7 @@ Project management, strategy and design; collaboration system for Bridgestone Eu
 
 - **Université de Namur** — Master of Arts, Business Administration and Management (2002–2004).
 - **UCLouvain Saint-Louis Bruxelles** — Bachelor of Arts, Economics (2000–2002).
-- **INSAS** — Sound engineering, attended, never completed; no degree.
+- **INSAS** — Sound engineering studies at the Brussels film school.
 
 ## Languages
 

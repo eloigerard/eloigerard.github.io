@@ -181,7 +181,72 @@
     },
     {
       "name": "INSAS",
-      "detail": "Sound engineering, attended, never completed; no degree"
+      "detail": "Sound engineering studies at the Brussels film school"
+    }
+  ],
+  "press": [
+    {
+      "group": "Interviews",
+      "title": "Creating customer interactions through immersive video content in China",
+      "source": "China Paradigm podcast (Daxue Consulting)",
+      "date": "17 April 2020",
+      "kind": "Podcast interview",
+      "url": "https://chinaparadigm.com/creating-customer-interactions-immersive-video-content-china/",
+      "text": "A long interview on China's VR ecosystem, digital adoption and the CrowsNest case studies, recorded in Shanghai."
+    },
+    {
+      "group": "Interviews",
+      "title": "CrowsNest's Anna is the future of hospitality",
+      "source": "The Ghost Howls",
+      "date": "22 December 2020",
+      "kind": "Interview / article",
+      "url": "https://skarredghost.com/2020/12/22/crowsnests-anna-ar-hospitality-hotels/amp/",
+      "text": "Tony 'Skarredghost' talks with Eloi about Anna, the multilingual virtual concierge piloted in Shanghai hotels."
+    },
+    {
+      "group": "Articles",
+      "title": "A metaverse with Chinese characteristics is a clean and compliant metaverse",
+      "source": "Reuters (via BusinessWorld)",
+      "date": "26 January 2022",
+      "kind": "News analysis, quoted",
+      "url": "https://bworldonline.com/technology/2022/01/26/425835/analysis-a-metaverse-with-chinese-characteristics-is-a-clean-and-compliant-metaverse/",
+      "text": "Reuters quotes Eloi, after ten years working in China, on why a regulated metaverse sits at odds with what made virtual worlds free."
+    },
+    {
+      "group": "Articles",
+      "title": "5 Founders Bringing the Physical and Digital Worlds Closer Together",
+      "source": "The San Francisco Tribune",
+      "date": "2 December 2026",
+      "kind": "Founders profile",
+      "url": "https://thesanfranciscotribune.com/5-founders-bringing-the-physical-and-digital-worlds-closer-together/",
+      "text": "A profile of Immersia: synchronized multimedia for guided groups, on guest phones and compatible smart glasses."
+    },
+    {
+      "group": "Articles",
+      "title": "Labbrand Hosts Event on Applications of Virtual Reality",
+      "source": "Labbrand",
+      "date": "3 May 2016",
+      "kind": "Event report",
+      "url": "https://www.labbrand.com/news/lab-news/labbrand-develops-brand-strategy-and-chinese-brand-identities-for-thomas-cook-group-and-its-brands.html",
+      "text": "Labbrand's Shanghai seminar 'Beyond the Virtual Hype', with Eloi speaking for Crow's Nest, its VR partner."
+    },
+    {
+      "group": "Talks & video",
+      "title": "XR-Story panel in AltspaceVR: CES and XR in China",
+      "source": "The Ghost Howls / XR-Story",
+      "date": "25 January 2019",
+      "kind": "Panel in VR, recorded",
+      "url": "https://skarredghost.com/2019/01/23/join-me-on-altspacevr-to-learn-about-ces-and-china/",
+      "text": "A panel inside virtual reality with Eloi, creator of the XR-Story community, on XR news and the Chinese market."
+    },
+    {
+      "group": "Talks & video",
+      "title": "CrowsNest XR on YouTube",
+      "source": "YouTube",
+      "date": "2015–2021",
+      "kind": "Video channel",
+      "url": "https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg",
+      "text": "Showreels and 360° films from the Shanghai studio: Bhutan, Thomas Cook, Anna and the brand campaigns."
     }
   ],
   "portfolio": {

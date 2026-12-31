@@ -19,7 +19,8 @@ tiers = [p.get("tier") for p in D["portfolio"]["projects"]]
 check(tiers == ["flagship"] + ["supporting"] * 4, f"portfolio tiers drift: {tiers}")
 
 outputs = ["index.html", "work/index.html", "work/immersia/index.html", "cv/index.html",
-           "contact/index.html", "profile.json", "portfolio.json", "llms.txt", "agent-card.json",
+           "press/index.html", "expertise/index.html", "recognition/index.html",
+           "education/index.html", "contact/index.html", "profile.json", "portfolio.json", "llms.txt", "agent-card.json",
            "mcp/canon.json", "work.md", "assets/site.css"]
 banned = ["Ambient", "AudioContext", "reviewed in batches", "Work with me",
           "Creator/designer — XR", "spatial_audio"]
@@ -33,7 +34,9 @@ contact = (HERE / "contact/index.html").read_text()
 check("Get in touch." in contact, "contact heading drift")
 check('aria-current="page">Contact' in contact, "contact not in main menu")
 check(home.count('class="station"') >= 7, "home stations shrank")
-for rel in ["index.html", "work/index.html", "cv/index.html", "contact/index.html"]:
+for rel in ["index.html", "work/index.html", "press/index.html", "cv/index.html",
+            "expertise/index.html", "recognition/index.html", "education/index.html",
+            "contact/index.html"]:
     t = (HERE / rel).read_text()
     check(t.count("<h1") == 1, f"{rel} must have exactly one h1")
     check('rel="canonical"' in t and 'property="og:title"' in t, f"{rel} missing SEO head")
@@ -74,8 +77,9 @@ check("overflow-y:auto" not in css.split(".station-nav")[0].split(".panel{")[-1]
 check(".panel{width:min(var(--layout-wide),100%);max-width:42rem;overflow:visible" in css,
       "v4: panel overflow:visible missing")
 _machine = (".txt", ".json", ".xml", ".md")
-for rel in ["index.html", "work/index.html", "work/immersia/index.html",
-            "cv/index.html", "contact/index.html"]:
+for rel in ["index.html", "work/index.html", "work/immersia/index.html", "press/index.html",
+            "cv/index.html", "expertise/index.html", "recognition/index.html",
+            "education/index.html", "contact/index.html"]:
     t = (HERE / rel).read_text()
     for panel in re.findall(r'<div class="panel[^"]*">(.*?)</div></section>', t, re.S):
         for href in re.findall(r'<a [^>]*href="([^"]+)"', panel):
@@ -88,3 +92,22 @@ for rel in ["index.html", "work/index.html", "work/immersia/index.html",
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK: D1-D9 conformance on", len(outputs), "outputs")
+
+# v5: 3-level menu, CV positions by city period (no Hong Kong, no Elsewhere),
+# Expertise/Recognition/Education/Press as main-menu pages, print CV complete.
+check("Elsewhere" not in cv, "v5: CV Elsewhere must be gone")
+check("data-group=\"Hong Kong\"" not in cv and "Made in My Street" not in cv.split("application/ld+json")[0], "v5: CV must ignore Hong Kong")
+for city in ["New York", "Los Angeles", "Shanghai", "Brussels"]:
+    check(f'data-group="{city}"' in cv, f"v5: CV period group missing: {city}")
+check("print-only" in cv and "Television Academy" in cv, "v5: print CV must stay complete")
+for rel, label in [("press/index.html","Press"),("expertise/index.html","Expertise"),
+                   ("recognition/index.html","Recognition"),("education/index.html","Education")]:
+    t = (HERE / rel).read_text()
+    check(f'aria-current="page">{label}' in t, f"v5: {label} not current in main menu")
+    check(t.count('class="station"') >= 3, f"v5: {label} stations too few")
+check('data-group="Immersia"' in work and "nav-subsub" in work, "v5: Work 3-level menu missing")
+check(len(D.get("press", [])) >= 5, "v5: press items missing in data.json")
+check(all(p["url"].startswith("http") for p in D.get("press", [])), "v5: press urls must be real external")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v5 additions")

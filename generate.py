@@ -303,6 +303,14 @@ text-shadow:0 1px 12px var(--color-bg)}
 margin-left:var(--space-lg);padding-left:var(--space-sm);
 border-left:var(--border-width) solid var(--color-line)}
 .station-nav .nav-sub button{font-size:.92em;padding:.22rem .65rem;font-weight:var(--weight-semibold)}
+.station-nav{gap:var(--space-xs)}
+.station-nav .nav-group2{display:flex;flex-direction:column;gap:var(--space-xs);align-items:flex-start}
+.station-nav .nav-subsub{display:none;flex-direction:column;gap:var(--space-xs);align-items:flex-start;
+margin-left:var(--space-lg);padding-left:var(--space-sm);border-left:var(--border-width) solid var(--color-line)}
+.station-nav .nav-group2.open .nav-subsub{display:flex}
+.station-nav .nav-subsub button,.station-nav .nav-subsub a{font-size:.88em;padding:.18rem .6rem;font-weight:var(--weight-regular)}
+.station-nav button.nav-subhead[aria-current="true"]{color:var(--color-accent);background:color-mix(in oklab,var(--color-surface),transparent 18%);border-color:var(--color-accent)}
+.print-only{display:none}
 .station-nav a,.station-nav button{background:color-mix(in oklab,var(--color-surface),transparent 18%);
 color:var(--color-muted);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-pill);padding:.32rem .8rem;font-weight:var(--weight-semibold);
@@ -328,6 +336,7 @@ body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:n
 .plain-index li{grid-template-columns:2.2rem 1fr}.plain-index .s{display:none}
 .station-nav{left:var(--space-sm);font-size:.68rem;max-width:6.4rem;gap:var(--space-xs)}
 .station-nav .nav-sub{margin-left:var(--space-sm)}
+.station-nav .nav-subsub{margin-left:var(--space-sm)}
 .station-nav a,.station-nav button{text-align:left;line-height:1.25}
 .station-nav .nav-brand{font-size:.85rem;max-width:4.6rem;line-height:1.15}
 .station-nav a,.station-nav button{padding:.24rem .5rem}
@@ -343,7 +352,8 @@ html:has(body.world){scroll-snap-type:none}}
 body.world main{position:static}
 .station{height:auto;display:block;padding:0}
 .panel{opacity:1!important;transform:none!important;max-height:none;overflow:visible;background:transparent;border:0;box-shadow:none;
-backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);max-width:none}}
+backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);max-width:none}
+.print-only{display:block}}
 """.replace("__GRADE__", _grade)) if WORLD else ""
 
 def world_js(prefix="", next_url="", prev_url=""):
@@ -387,7 +397,10 @@ def world_js(prefix="", next_url="", prev_url=""):
       }
     });
     if (!paging) current = best;
-    navBtns.forEach(function (b, i) { b.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+    navBtns.forEach(function (b) { b.setAttribute('aria-current', +b.dataset.station === best ? 'true' : 'false'); });
+    var grp = stations[best] && stations[best].dataset.group;
+    document.querySelectorAll('.station-nav .nav-group2').forEach(function (el) {
+      el.classList.toggle('open', el.dataset.group === grp); });
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
@@ -420,7 +433,7 @@ def world_js(prefix="", next_url="", prev_url=""):
              wheelLockUntil = performance.now() + 180; onScroll(); }
     })(t0);
   }
-  navBtns.forEach(function (b, i) { b.addEventListener('click', function () { goTo(i); }); });
+  navBtns.forEach(function (b) { b.addEventListener('click', function () { goTo(+b.dataset.station); }); });
 
   addEventListener('wheel', function (e) {
     if (e.ctrlKey) return; /* pinch zoom stays native */
@@ -648,21 +661,40 @@ def site_footer(prefix, extra_script=""):
 
 
 # World shell: left station menu (pages + stations), no top bar.
-def world_nav(prefix, page, labels, extra_sub=()):
-    pages = [("Home", "", "home"), ("Work", "work/", "work"),
-             ("CV", "cv/", "cv"), ("Contact", "contact/", "contact")]
+PAGES = [("Home", "", "home"), ("Work", "work/", "work"), ("Press", "press/", "press"),
+         ("CV", "cv/", "cv"), ("Expertise", "expertise/", "expertise"),
+         ("Recognition", "recognition/", "recognition"),
+         ("Education", "education/", "education"), ("Contact", "contact/", "contact")]
+
+def world_nav(prefix, page, sections, extra_sub=()):
+    """3-level left menu: page -> group (project / period / type) -> stations.
+    Only the group holding the current station is unfolded (JS follows scroll);
+    flat pages keep a single sub level. extra_sub: (group, label, href) menu links."""
     groups = []
-    for label, href, key in pages:
+    for label, href, key in PAGES:
         url = prefix + href if href else (prefix or "./")
         cur = ' aria-current="page"' if key == page else ""
         group = f'<span class="nav-group"><a href="{url}"{cur}>{label}</a>'
         if key == page:
-            items = []
-            for i, lab in enumerate(labels):
+            items, open_group = [], None
+            for i, sec in enumerate(sections):
+                lab, grp = sec[0], (sec[4] if len(sec) > 4 else None)
+                if grp and grp != open_group:
+                    if open_group is not None:
+                        items.append("</span></span>")
+                    open_group = grp
+                    items.append(f'<span class="nav-group2" data-group="{E(grp)}">'
+                                 f'<button type="button" class="nav-subhead" data-station="{i}" '
+                                 f'aria-current="false">{E(grp)}</button><span class="nav-subsub">')
+                elif not grp and open_group is not None:
+                    items.append("</span></span>"); open_group = None
                 items.append(f'<button type="button" data-station="{i}" aria-current="{"true" if i == 0 else "false"}">{E(lab)}</button>')
-                for after, elab, ehref in extra_sub:
-                    if after == i:
+                for egrp, elab, ehref in extra_sub:
+                    if egrp == grp and (i + 1 >= len(sections) or
+                                        (sections[i + 1][4] if len(sections[i + 1]) > 4 else None) != grp):
                         items.append(f'<a href="{prefix}{ehref}">{E(elab)}</a>')
+            if open_group is not None:
+                items.append("</span></span>")
             group += f'<span class="nav-sub">{"".join(items)}</span>'
         group += "</span>"
         groups.append(group)
@@ -672,14 +704,16 @@ def world_nav(prefix, page, labels, extra_sub=()):
             '<p class="world-hint" aria-hidden="true">Scroll to move through the space · drag to look around</p>')
 
 def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra_sub=()):
-    """sections: [(label, id, html, wide)]. Contact is its own page now;
-    the discreet footer rides inside the last panel of each page."""
-    labels = [label for label, _id, _html, _wide in sections]
-    body = world_nav(prefix, page, labels, extra_sub)
-    for i, (label, sid, html, wide) in enumerate(sections):
+    """sections: [(label, id, html, wide[, group])]. The discreet footer rides
+    inside the last panel of each page."""
+    body = world_nav(prefix, page, sections, extra_sub)
+    for i, sec in enumerate(sections):
+        label, sid, html, wide = sec[:4]
+        grp = sec[4] if len(sec) > 4 else None
         cls = "panel panel--wide" if wide else "panel"
         foot = footer_html(prefix) if i == len(sections) - 1 else ""
-        body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}">'
+        gattr = f' data-group="{E(grp)}"' if grp else ""
+        body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}"{gattr}>'
                  f'<div class="{cls}">{html}{foot}</div></section>\n')
     body += closing_scripts(extra_script=world_js(prefix, next_url, prev_url))
     return head + body
@@ -760,7 +794,7 @@ person = {
                                   "period": p["period"], "role": p["role"],
                                   "url": D["url"] + "work/#" + p["id"]}
                                  for p in D["portfolio"]["projects"]]},
-    "x-pages": {"home": D["url"], "work": D["url"] + "work/", "cv": D["url"] + "cv/", "contact": D["url"] + "contact/"},
+    "x-pages": {"home": D["url"], "work": D["url"] + "work/", "press": D["url"] + "press/", "cv": D["url"] + "cv/", "expertise": D["url"] + "expertise/", "recognition": D["url"] + "recognition/", "education": D["url"] + "education/", "contact": D["url"] + "contact/"},
     "x-experience": D["experience"], "x-highlights": D["highlights"],
     "x-representative": D["representative"], "x-disclosure": D["disclosure"],
     "x-contact": {**D["contact"], "mcp": MCP_ENDPOINT},
@@ -786,7 +820,7 @@ canon = {
     "about": D["about"], "highlights": D["highlights"],
     "experience": D["experience"], "skills": D["skills"],
     "recognition": D["recognition"], "affiliations": D["affiliations"],
-    "education": D["education"],
+    "education": D["education"], "press": D.get("press", []),
     "portfolio": {"title": D["portfolio"]["title"], "headline": D["portfolio"]["headline"],
                   "intro": D["portfolio"]["intro"], "note": D["portfolio"]["note"],
                   "projects": D["portfolio"]["projects"]},
@@ -906,7 +940,7 @@ llms = f"""# {D['name']}
 
 """ + "\n".join(f"- {p['title']} — {p['subtitle']} ({p['period']}, {p['role']}): {p['summary']} {D['url']}work/#{p['id']}" for p in D["portfolio"]["projects"]) + f"""
 
-Pages: home {D['url']} · portfolio {D['url']}work/ · CV {D['url']}cv/ · contact {D['url']}contact/
+Pages: home {D['url']} · portfolio {D['url']}work/ · press {D['url']}press/ · CV {D['url']}cv/ · expertise {D['url']}expertise/ · recognition {D['url']}recognition/ · education {D['url']}education/ · contact {D['url']}contact/
 
 Portfolio: {D['url']}work/ · portfolio.json: {D['url']}portfolio.json · work.md: {D['url']}work.md
 
@@ -955,6 +989,10 @@ Disclosure: public — {D['disclosure']['public']} Qualified — {D['disclosure'
     f"<url><loc>{D['url']}cv/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>\n"
     f"<url><loc>{D['url']}work/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>\n"
     f"<url><loc>{D['url']}work/immersia/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n"
+    f"<url><loc>{D['url']}press/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n"
+    f"<url><loc>{D['url']}expertise/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n"
+    f"<url><loc>{D['url']}recognition/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n"
+    f"<url><loc>{D['url']}education/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n"
     f"<url><loc>{D['url']}contact/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n"
     "</urlset>\n")
 (HERE / "robots.txt").write_text(
@@ -1099,21 +1137,6 @@ home_sections = [
 <ul class="facts">
 {highlights_html}
 </ul>""", False),
-    ("Affiliations", "affiliations", f"""
-<p class="eyebrow">Affiliations &amp; recognition</p>
-<h2 class="station-title">Member, founder</h2>
-<ul class="plain">
-{affil_html}
-</ul>
-<ul class="facts">
-{recog_html}
-</ul>""", False),
-    ("Expertise", "expertise", f"""
-<p class="eyebrow">Expertise</p>
-<h2 class="station-title">Areas of expertise</h2>
-<ul class="skill-list">
-{expertise_html}
-</ul>""", False),
 ]
 world_index = assemble_world("", "home",
     page_head(f"{D['name']} — {D['title']}", D["seo"]["home"], D["url"], "", person, "profile",
@@ -1128,74 +1151,48 @@ def exp_station(items):
         f'<li><div class="when">{E(e["period"])}<span>{E(e["place"])}</span></div>'
         f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(e["detail"])}</p></div></li>'
         for e in items)
+# v5: CV = positions only, grouped in city periods (Hong Kong ignored).
+# Expertise / Recognition / Education are main-menu pages; the print CV stays
+# complete via a print-only block assembled from the same data.
+_periods = [("New York", "2024–present"), ("Los Angeles", "2021–2024"),
+            ("Shanghai", "2012–2021"), ("Brussels", "2004–2012")]
 cv_sections = [
     ("CV", "cv", f"""
 <section class="page-hero page-hero--interior">
-<p class="eyebrow">Curriculum vitae</p>
+<p class="eyebrow">Curriculum vitae · positions</p>
 <h1>{E(D['name'])}</h1>
 <p class="lede">{E(D['title'])}.</p>
 <p class="place">New York · Brussels → Shanghai → Los Angeles → New York</p>
 <p class="detail">{E(D['languages'])}</p>
 </section>""", False),
-    ("2024–now", "exp-now", f"""
-<p class="eyebrow">Experience · New York</p>
-<h2 class="station-title">2024–present</h2>
-<ol class="timeline">
-{exp_station(D["experience"][:1])}
-</ol>""", True),
-    ("2015–2024", "exp-mid", f"""
-<p class="eyebrow">Experience · Los Angeles, Shanghai</p>
-<h2 class="station-title">2015–2024</h2>
-<ol class="timeline">
-{exp_station(D["experience"][1:4])}
-</ol>""", True),
-    ("2008–2015", "exp-early", f"""
-<p class="eyebrow">Experience · Hong Kong, Shanghai, Brussels</p>
-<h2 class="station-title">2008–2015</h2>
-<ol class="timeline">
-{exp_station(D["experience"][4:7])}
-</ol>""", True),
-    ("2004–2008", "exp-first", f"""
-<p class="eyebrow">Experience · Brussels</p>
-<h2 class="station-title">2004–2008</h2>
-<ol class="timeline">
-{exp_station(D["experience"][7:])}
-</ol>""", True),
-    ("Expertise", "expertise", f"""
-<p class="eyebrow">Expertise</p>
-<h2 class="station-title">Areas of expertise</h2>
-<ul class="skill-list">
-{expertise_html}
-</ul>""", False),
-    ("Recognition", "recognition", """
-<p class="eyebrow">Recognition</p>
-<h2 class="station-title">Affiliations &amp; recognition</h2>
-<ul class="plain">
-""" + "\n".join(f"<li><strong>{E(a['name'])}</strong> — {E(a['detail'])}</li>" for a in D["affiliations"]) + """
-</ul>
-<ul class="facts">
-""" + "\n".join(f"<li>{E(r)}</li>" for r in D["recognition"]) + """
-</ul>""", False),
-    ("Education", "education", f"""
-<p class="eyebrow">Education</p>
-<h2 class="station-title">Education</h2>
-<ul class="plain">
-""" + "\n".join(f"<li><strong>{E(e['name'])}</strong> — {E(e['detail'])}</li>" for e in D["education"]) + f"""
-</ul>
-<p class="detail"><strong>Languages.</strong> {E(D['languages'])}</p>""", False),
-    ("Elsewhere", "elsewhere", """
-<p class="eyebrow">Elsewhere</p>
-<h2 class="station-title">Elsewhere</h2>
-<ul class="plain">
-""" + "\n".join(f'<li><a href="{E(l["url"])}" rel="me noopener">{E(l["label"])}</a></li>' for l in D["links"]) + """
-</ul>""", False),
 ]
+for _city, _span in _periods:
+    for _e in [e for e in D["experience"] if e["place"] == _city]:
+        _short = _e["role"].split(",")[-1].strip() if "," in _e["role"] else _e["role"]
+        cv_sections.append((_short, "exp-" + _e["period"].replace("–", "-") + "-" + _city.lower().replace(" ", "-"), f"""
+<p class="eyebrow">{E(_city)} · {E(_span)}</p>
+<h2 class="station-title">{E(_e['role'])}</h2>
+<p class="meta">{E(_e['period'])} · {E(_city)}</p>
+<p class="lede">{E(_e['detail'])}</p>""", False, _city))
+_print_extra = f"""
+<div class="print-only">
+<h2>Expertise</h2>
+<ul>{''.join(f"<li><strong>{E(s['name'])}</strong> — {E(s['description'])}</li>" for s in D['skills'])}</ul>
+<h2>Affiliations &amp; recognition</h2>
+<ul>{''.join(f"<li><strong>{E(a['name'])}</strong> — {E(a['detail'])}</li>" for a in D['affiliations'])}
+{''.join(f"<li>{E(r)}</li>" for r in D['recognition'])}</ul>
+<h2>Education</h2>
+<ul>{''.join(f"<li><strong>{E(e['name'])}</strong> — {E(e['detail'])}</li>" for e in D['education'])}</ul>
+<p><strong>Languages.</strong> {E(D['languages'])}</p>
+</div>"""
+_lab, _sid, _html, _wide, _grp = cv_sections[-1]
+cv_sections[-1] = (_lab, _sid, _html + _print_extra, _wide, _grp)
 if WORLD:
     cv = assemble_world("../", "cv",
         page_head(f"{D['name']} — CV", D["seo"]["cv"], D["url"] + "cv/", "../",
                   [person, breadcrumb([("Home", D["url"]), ("CV", D["url"] + "cv/")])],
-                  "profile", body_class="world world-solid", next_href="../contact/"), cv_sections,
-        next_url="../contact/", prev_url="../work/#last")
+                  "profile", body_class="world world-solid", next_href="../expertise/"), cv_sections,
+        next_url="../expertise/", prev_url="../press/#last")
 else:
     cv = cv_head_flat + site_header("../", "cv") + "".join(
         f'<section class="block">{html}</section>' for _l, _i, html, _w in cv_sections) + site_footer("../")
@@ -1322,28 +1319,28 @@ for p in PF["projects"]:
 <p class="links">{links}</p>
 </article>"""
     projects_html += _head + _decision + _built
-    project_sections.append((short, p["id"], _head, False))
-    project_sections.append((short + " · decision", p["id"] + "-decision", _decision, False))
+    project_sections.append(("Overview", p["id"], _head, False, short))
+    project_sections.append(("Decision", p["id"] + "-decision", _decision, False, short))
     if len(p["built"]) > 4:
         half = (len(p["built"]) + 1) // 2
         b1 = "\n".join(f"<li>{E(b)}</li>" for b in p["built"][:half])
         b2 = "\n".join(f"<li>{E(b)}</li>" for b in p["built"][half:])
-        project_sections.append((short + " · built", p["id"] + "-built", f"""
+        project_sections.append(("Built", p["id"] + "-built", f"""
 <article class="project project--{tier}">
 <p class="eyebrow">{E(short)} · built</p>
 <h2 class="station-title">What is built</h2>
 <ul class="facts">{b1}</ul>
-</article>""", False))
-        project_sections.append((short + " · built II", p["id"] + "-built-2", f"""
+</article>""", False, short))
+        project_sections.append(("Built II", p["id"] + "-built-2", f"""
 <article class="project project--{tier}">
 <p class="eyebrow">{E(short)} · built</p>
 <h2 class="station-title">Built, and where it landed</h2>
 <ul class="facts">{b2}</ul>
 <p class="status">{E(p['status'])}</p>
 <p class="links">{links}</p>
-</article>""", False))
+</article>""", False, short))
     else:
-        project_sections.append((short + " · built", p["id"] + "-built", _built, False))
+        project_sections.append(("Built", p["id"] + "-built", _built, False, short))
 
 work_sections = [
     ("Work", "work", f"""
@@ -1359,9 +1356,9 @@ if WORLD:
     work_html = assemble_world("../", "work",
         page_head(f"{D['name']} — {PF['title']}: {PF['headline']}", D["seo"]["work"], WORK_URL, "../",
                   [portfolio_ld, breadcrumb([("Home", D["url"]), ("Work", WORK_URL)])],
-                  body_class="world", next_href="../cv/"), work_sections,
-        next_url="../cv/", prev_url="../#last",
-        extra_sub=[(4, "Immersia case", "work/immersia/")])
+                  body_class="world", next_href="../press/"), work_sections,
+        next_url="../press/", prev_url="../#last",
+        extra_sub=[("Immersia", "Case study", "work/immersia/")])
 else:
     work_html = work_head(f"{D['name']} — {PF['title']}: {PF['headline']}", PF["intro"], WORK_URL, portfolio_ld) + f"""
 <section class="page-hero page-hero--interior">
@@ -1396,24 +1393,24 @@ im_sections = [
 <p class="lede">{E(im['summary'])}</p>
 <p class="role">{E(im['role'])} · {E(im['kind'])}</p>
 </section>
-<figure>{motif_svg('rings')}<figcaption>One shared moment, four surfaces. The guide conducts; the place remains the main screen.</figcaption></figure>""", False),
-    ("Problem & decision", "problem", f"""
+<figure>{motif_svg('rings')}<figcaption>One shared moment, four surfaces. The guide conducts; the place remains the main screen.</figcaption></figure>""", False, "Immersia"),
+    ("Decision", "problem", f"""
 <p class="eyebrow">Immersia · the decision</p>
 <h2 class="station-title">Problem, then decision</h2>
 <p><strong>The problem.</strong> {E(im['problem'])}</p>
-<p><strong>The decision.</strong> {E(im['decision'])}</p>""", False),
+<p><strong>The decision.</strong> {E(im['decision'])}</p>""", False, "Immersia"),
     ("Surfaces", "surfaces", f"""
 <p class="eyebrow">Immersia · surfaces</p>
 <h2 class="station-title">Four surfaces, one attention</h2>
-<ul class="skill-list">{surfaces_html}</ul>""", False),
+<ul class="skill-list">{surfaces_html}</ul>""", False, "Immersia"),
     ("Principles", "principles", f"""
 <p class="eyebrow">Immersia · principles</p>
 <h2 class="station-title">Design principles</h2>
-<ul class="skill-list">{principles_html}</ul>""", False),
+<ul class="skill-list">{principles_html}</ul>""", False, "Immersia"),
     ("Built", "built", f"""
 <p class="eyebrow">Immersia · built</p>
 <h2 class="station-title">What is built</h2>
-<ul class="facts">{built_html}</ul>""", False),
+<ul class="facts">{built_html}</ul>""", False, "Immersia"),
     ("Status", "status", f"""
 <p class="eyebrow">Immersia · status</p>
 <h2 class="station-title">Status, honestly</h2>
@@ -1421,7 +1418,7 @@ im_sections = [
 <p class="detail">City Layer Tours is the New York field brand inside Immersia — real guided
 groups on real streets are the test bed, including smart-glasses early access, which stays
 very experimental.</p>
-<p class="links">{links_html}</p>""", False),
+<p class="links">{links_html}</p>""", False, "Immersia"),
 ]
 if WORLD:
     immersia_html = assemble_world("../../", "work",
@@ -1429,14 +1426,120 @@ if WORLD:
                   WORK_URL + "immersia/", "../../",
                   [im_ld, breadcrumb([("Home", D["url"]), ("Work", WORK_URL),
                                       ("Immersia", WORK_URL + "immersia/")])],
-                  body_class="world", next_href="../../cv/"), im_sections,
-        next_url="../../cv/", prev_url="../#last")
+                  body_class="world", next_href="../../press/"), im_sections,
+        next_url="../../press/", prev_url="../#last")
 else:
     immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
                                WORK_URL + "immersia/", im_ld, "../../") + "".join(
         html for _l, _i, html, _w in im_sections) + site_footer("../../")
 (HERE / "work" / "immersia").mkdir(exist_ok=True)
 (HERE / "work" / "immersia" / "index.html").write_text(immersia_html)
+
+
+# ---------- Press / Expertise / Recognition / Education (v5 main menu) ----------
+def simple_page(key, title, desc, sections, next_url, prev_url, ld_extra=None):
+    url = D["url"] + key + "/"
+    ld = [person, breadcrumb([("Home", D["url"]), (title, url)])] + (ld_extra or [])
+    if WORLD:
+        html = assemble_world("../", key,
+            page_head(f"{D['name']} — {title}", desc, url, "../", ld, "profile",
+                      body_class="world", next_href=next_url), sections,
+            next_url=next_url, prev_url=prev_url)
+    else:
+        html = page_head(f"{D['name']} — {title}", desc, url, "../", ld, "profile") \
+            + site_header("../", key) + "".join(
+                f'<section class="block">{s[2]}</section>' for s in sections) + site_footer("../")
+    (HERE / key).mkdir(exist_ok=True)
+    (HERE / key / "index.html").write_text(html)
+    return html
+
+press_sections = [("Press", "press", f"""
+<section class="page-hero page-hero--interior">
+<p class="eyebrow">Press</p>
+<h1>Interviews, articles, talks</h1>
+<p class="lede">What others have written and recorded about the work — from Shanghai VR
+to Immersia in New York. Every item links to its source.</p>
+</section>""", False)]
+for _p in D.get("press", []):
+    press_sections.append((_p["source"].split(" (")[0], "press-" + _p["title"][:24].lower().replace(" ", "-").replace("'", ""), f"""
+<p class="eyebrow">{E(_p['kind'])} · {E(_p['date'])}</p>
+<h2 class="station-title">{E(_p['title'])}</h2>
+<p class="meta">{E(_p['source'])}</p>
+<p class="lede">{E(_p['text'])}</p>
+<p class="links"><a href="{E(_p['url'])}" rel="noopener">Read at the source ↗</a></p>""", False, _p["group"]))
+press_ld = {"@context": "https://schema.org", "@type": "ItemList",
+            "name": f"{D['name']} — Press", "url": D["url"] + "press/",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                                 "item": {"@type": "Article", "headline": p["title"],
+                                          "url": p["url"], "publisher": p["source"]}}
+                                for i, p in enumerate(D.get("press", []))]}
+simple_page("press", "Press", D["seo"]["press"], press_sections,
+            "../cv/", "../work/#last", [press_ld])
+
+expertise_sections = [("Expertise", "expertise", f"""
+<section class="page-hero page-hero--interior">
+<p class="eyebrow">Expertise</p>
+<h1>Areas of expertise</h1>
+<p class="lede">Four areas, one through-line: people physically together, a place,
+and technology that augments their shared attention.</p>
+</section>""", False)]
+for _s in D["skills"]:
+    _tags = " · ".join(t.replace("-", " ") for t in _s.get("tags", []))
+    expertise_sections.append((_s["name"].split(",")[0], "exp-" + _s["id"], f"""
+<p class="eyebrow">Expertise</p>
+<h2 class="station-title">{E(_s['name'])}</h2>
+<p class="lede">{E(_s['description'])}</p>
+<p class="detail">{E(SC.get('expertise_short', {}).get(_s['id'], ''))}</p>
+<p class="meta">{E(_tags)}</p>""", False))
+simple_page("expertise", "Expertise", D["seo"]["expertise"], expertise_sections,
+            "../recognition/", "../cv/#last")
+
+recognition_sections = [
+    ("Recognition", "recognition", f"""
+<section class="page-hero page-hero--interior">
+<p class="eyebrow">Recognition</p>
+<h1>Member, founder, laureate</h1>
+<p class="lede">Affiliations held today, and the work that was selected and awarded
+along the way.</p>
+</section>""", False),
+    ("Television Academy", "tv-academy", f"""
+<p class="eyebrow">Affiliation</p>
+<h2 class="station-title">Television Academy</h2>
+<p class="lede">Voting member, Interactive Media peer group — the Emmys' home for
+interactive and immersive work.</p>""", False, "Affiliations"),
+    ("XR-Story", "xr-story", f"""
+<p class="eyebrow">Affiliation</p>
+<h2 class="station-title">XR-Story</h2>
+<p class="lede">Founder (2018) of a community of 500 XR professionals, connecting
+China's XR scene with the rest of the world.</p>""", False, "Affiliations"),
+]
+for _r in D["recognition"]:
+    _name = _r.split(" — ")[0].split(" (")[0]
+    recognition_sections.append((_name, "rec-" + _name.lower().replace(" ", "-"), f"""
+<p class="eyebrow">Award / selection</p>
+<h2 class="station-title">{E(_name)}</h2>
+<p class="lede">{E(_r)}</p>""", False, "Awards"))
+simple_page("recognition", "Recognition", D["seo"]["recognition"], recognition_sections,
+            "../education/", "../expertise/#last")
+
+education_sections = [("Education", "education", f"""
+<section class="page-hero page-hero--interior">
+<p class="eyebrow">Education</p>
+<h1>Business, economics, sound</h1>
+<p class="lede">A business education in Belgium, then film and XR learned by
+producing — across Brussels, Shanghai, Los Angeles and New York.</p>
+</section>""", False)]
+for _e in D["education"]:
+    education_sections.append((_e["name"].split()[-1], "edu-" + _e["name"].lower().replace(" ", "-"), f"""
+<p class="eyebrow">Education</p>
+<h2 class="station-title">{E(_e['name'])}</h2>
+<p class="lede">{E(_e['detail'])}</p>""", False))
+education_sections.append(("Languages", "languages", f"""
+<p class="eyebrow">Languages</p>
+<h2 class="station-title">Languages</h2>
+<p class="lede">{E(D['languages'])}</p>""", False))
+simple_page("education", "Education", D["seo"]["education"], education_sections,
+            "../contact/", "../recognition/#last")
 
 # ---------- Contact (/contact/) ----------
 contact_sections = [
@@ -1483,7 +1586,7 @@ if WORLD:
         page_head(f"{D['name']} — Contact", D["seo"]["contact"], D["url"] + "contact/", "../",
                   [person, breadcrumb([("Home", D["url"]), ("Contact", D["url"] + "contact/")])],
                   "profile", body_class="world"), contact_sections,
-        prev_url="../cv/#last")
+        prev_url="../education/#last")
 else:
     contact_html = page_head(f"{D['name']} — Contact", D["seo"]["contact"],
                              D["url"] + "contact/", "../", person, "profile") \
@@ -1507,4 +1610,4 @@ for p in PF["projects"]:
 md += [f"Canonical: {WORK_URL} · Machine-readable: {D['url']}portfolio.json", ""]
 (HERE / "work.md").write_text("\n".join(md))
 
-print("generated: index.html cv/ contact/ profile/ work/ profile.json llms.txt agent-card.json README-profile.md sitemap.xml robots.txt portfolio.json work.md assets/site.css design-tokens.json")
+print("generated: index.html work/ press/ cv/ expertise/ recognition/ education/ contact/ profile/ work/ profile.json llms.txt agent-card.json README-profile.md sitemap.xml robots.txt portfolio.json work.md assets/site.css design-tokens.json")

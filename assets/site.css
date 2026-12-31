@@ -222,6 +222,14 @@ text-shadow:0 1px 12px var(--color-bg)}
 margin-left:var(--space-lg);padding-left:var(--space-sm);
 border-left:var(--border-width) solid var(--color-line)}
 .station-nav .nav-sub button{font-size:.92em;padding:.22rem .65rem;font-weight:var(--weight-semibold)}
+.station-nav{gap:var(--space-xs)}
+.station-nav .nav-group2{display:flex;flex-direction:column;gap:var(--space-xs);align-items:flex-start}
+.station-nav .nav-subsub{display:none;flex-direction:column;gap:var(--space-xs);align-items:flex-start;
+margin-left:var(--space-lg);padding-left:var(--space-sm);border-left:var(--border-width) solid var(--color-line)}
+.station-nav .nav-group2.open .nav-subsub{display:flex}
+.station-nav .nav-subsub button,.station-nav .nav-subsub a{font-size:.88em;padding:.18rem .6rem;font-weight:var(--weight-regular)}
+.station-nav button.nav-subhead[aria-current="true"]{color:var(--color-accent);background:color-mix(in oklab,var(--color-surface),transparent 18%);border-color:var(--color-accent)}
+.print-only{display:none}
 .station-nav a,.station-nav button{background:color-mix(in oklab,var(--color-surface),transparent 18%);
 color:var(--color-muted);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-pill);padding:.32rem .8rem;font-weight:var(--weight-semibold);
@@ -247,6 +255,7 @@ body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:n
 .plain-index li{grid-template-columns:2.2rem 1fr}.plain-index .s{display:none}
 .station-nav{left:var(--space-sm);font-size:.68rem;max-width:6.4rem;gap:var(--space-xs)}
 .station-nav .nav-sub{margin-left:var(--space-sm)}
+.station-nav .nav-subsub{margin-left:var(--space-sm)}
 .station-nav a,.station-nav button{text-align:left;line-height:1.25}
 .station-nav .nav-brand{font-size:.85rem;max-width:4.6rem;line-height:1.15}
 .station-nav a,.station-nav button{padding:.24rem .5rem}
@@ -262,4 +271,5 @@ html:has(body.world){scroll-snap-type:none}}
 body.world main{position:static}
 .station{height:auto;display:block;padding:0}
 .panel{opacity:1!important;transform:none!important;max-height:none;overflow:visible;background:transparent;border:0;box-shadow:none;
-backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);max-width:none}}
+backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);max-width:none}
+.print-only{display:block}}

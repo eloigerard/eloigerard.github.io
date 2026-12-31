@@ -78,7 +78,7 @@
     {
       "@type": "EducationalOrganization",
       "name": "INSAS",
-      "description": "Sound engineering, attended, never completed; no degree"
+      "description": "Sound engineering studies at the Brussels film school"
     }
   ],
   "award": [
@@ -131,7 +131,11 @@
   "x-pages": {
     "home": "https://eloigerard.github.io/",
     "work": "https://eloigerard.github.io/work/",
+    "press": "https://eloigerard.github.io/press/",
     "cv": "https://eloigerard.github.io/cv/",
+    "expertise": "https://eloigerard.github.io/expertise/",
+    "recognition": "https://eloigerard.github.io/recognition/",
+    "education": "https://eloigerard.github.io/education/",
     "contact": "https://eloigerard.github.io/contact/"
   },
   "x-experience": [
