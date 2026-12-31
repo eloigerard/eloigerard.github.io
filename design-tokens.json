@@ -3,7 +3,7 @@
   "color": {
     "light": {
       "accent": {
-        "$value": "#d8b25c",
+        "$value": "#a98a3f",
         "$type": "color"
       },
       "bg": {
@@ -41,7 +41,7 @@
     },
     "dark": {
       "accent": {
-        "$value": "#d8b25c",
+        "$value": "#a98a3f",
         "$type": "color"
       },
       "bg": {

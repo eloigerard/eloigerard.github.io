@@ -44,7 +44,7 @@ design = D["design"]
 for scheme in ("dark", "light"):
     c = design["color"][scheme]
     check(c["bg"] == "#000000", f"D9 {scheme} bg not black: {c['bg']}")
-    check(c["accent"] == "#d8b25c", f"D9 {scheme} accent not gold: {c['accent']}")
+    check(c["accent"] == "#a98a3f", f"D9 {scheme} accent not gold: {c['accent']}")
     check(c["text"] == "#f2efe9", f"D9 {scheme} text drift: {c['text']}")
 check(set(design["font"]) == {"sans"}, f"D9 font keys drift: {list(design['font'])}")
 check("Archivo" in design["font"]["sans"], "D9 sans is not Archivo")

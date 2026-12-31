@@ -229,7 +229,7 @@
     },
     "color": {
       "dark": {
-        "accent": "#d8b25c",
+        "accent": "#a98a3f",
         "bg": "#000000",
         "bg-soft": "#0a0a0a",
         "line": "#3a382f",
@@ -240,7 +240,7 @@
         "text": "#f2efe9"
       },
       "light": {
-        "accent": "#d8b25c",
+        "accent": "#a98a3f",
         "bg": "#000000",
         "bg-soft": "#0a0a0a",
         "line": "#3a382f",
