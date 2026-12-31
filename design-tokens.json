@@ -1,86 +1,86 @@
 {
-  "$description": "Eloi Gerard — site design system v1.1.0 — single token source for every page; rendered stylesheet: assets/site.css",
+  "$description": "Eloi Gerard — D9 L'ange / le guide (dark, sans, lieu fixe) v2.0.0 — single token source for every page; rendered stylesheet: assets/site.css",
   "color": {
     "light": {
       "accent": {
-        "$value": "#8a5a1e",
+        "$value": "#d8b25c",
         "$type": "color"
       },
       "bg": {
-        "$value": "#faf9f7",
+        "$value": "#000000",
+        "$type": "color"
+      },
+      "bg-soft": {
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "line": {
-        "$value": "#e3ded4",
+        "$value": "#3a382f",
         "$type": "color"
       },
       "muted": {
-        "$value": "#5c564d",
+        "$value": "#9a958a",
         "$type": "color"
       },
       "on-accent": {
-        "$value": "#ffffff",
+        "$value": "#000000",
         "$type": "color"
       },
       "panel": {
-        "$value": "#f1ece2",
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "surface": {
-        "$value": "#ffffff",
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "text": {
-        "$value": "#1c1a17",
+        "$value": "#f2efe9",
         "$type": "color"
       }
     },
     "dark": {
       "accent": {
-        "$value": "#d9a45b",
+        "$value": "#d8b25c",
         "$type": "color"
       },
       "bg": {
-        "$value": "#141311",
+        "$value": "#000000",
+        "$type": "color"
+      },
+      "bg-soft": {
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "line": {
-        "$value": "#2e2b26",
+        "$value": "#3a382f",
         "$type": "color"
       },
       "muted": {
-        "$value": "#a89f91",
+        "$value": "#9a958a",
         "$type": "color"
       },
       "on-accent": {
-        "$value": "#141311",
+        "$value": "#000000",
         "$type": "color"
       },
       "panel": {
-        "$value": "#201d18",
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "surface": {
-        "$value": "#1d1b18",
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "text": {
-        "$value": "#ece7dd",
+        "$value": "#f2efe9",
         "$type": "color"
       }
     }
   },
   "font": {
-    "display": {
-      "$value": "Fraunces, 'Newsreader', Georgia, serif",
-      "$type": "fontFamily"
-    },
     "sans": {
-      "$value": "'Schibsted Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
-      "$type": "fontFamily"
-    },
-    "serif": {
-      "$value": "Newsreader, Georgia, 'Times New Roman', serif",
+      "$value": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
       "$type": "fontFamily"
     }
   },
@@ -94,35 +94,35 @@
       "$type": "dimension"
     },
     "display": {
-      "$value": "clamp(2.6rem, 7vw, 5.2rem)",
+      "$value": "clamp(3.2rem, 9vw, 6.8rem)",
       "$type": "dimension"
     },
     "eyebrow": {
-      "$value": ".78rem",
+      "$value": ".76rem",
       "$type": "dimension"
     },
     "h1-page": {
-      "$value": "clamp(2rem, 4.5vw, 3.05rem)",
+      "$value": "clamp(2.4rem, 5.5vw, 4.2rem)",
       "$type": "dimension"
     },
     "h2": {
-      "$value": "1.35rem",
+      "$value": "1.5rem",
       "$type": "dimension"
     },
     "h2-lg": {
-      "$value": "clamp(1.9rem, 4vw, 2.9rem)",
+      "$value": "clamp(2.2rem, 4.5vw, 3.4rem)",
       "$type": "dimension"
     },
     "h3": {
-      "$value": "1.05rem",
+      "$value": "1.08rem",
       "$type": "dimension"
     },
     "index": {
-      "$value": "1.25rem",
+      "$value": "1.55rem",
       "$type": "dimension"
     },
     "lede": {
-      "$value": "clamp(1.1rem, 2.2vw, 1.35rem)",
+      "$value": "clamp(1.15rem, 2.4vw, 1.45rem)",
       "$type": "dimension"
     },
     "small": {
@@ -130,7 +130,7 @@
       "$type": "dimension"
     },
     "subtitle": {
-      "$value": "1.15rem",
+      "$value": "1.12rem",
       "$type": "dimension"
     },
     "title": {
@@ -140,73 +140,85 @@
   },
   "leading": {
     "body": {
-      "$value": "1.65",
+      "$value": "1.7",
       "$type": "number"
     },
     "display": {
-      "$value": "1.12",
+      "$value": "1.04",
       "$type": "number"
     },
     "heading": {
-      "$value": "1.2",
+      "$value": "1.15",
       "$type": "number"
     }
   },
   "tracking": {
     "meta": {
-      "$value": ".04em",
+      "$value": ".06em",
       "$type": "dimension"
     },
     "normal": {
-      "$value": ".02em",
+      "$value": ".01em",
       "$type": "dimension"
     },
     "tight": {
-      "$value": "-.02em",
+      "$value": "-.025em",
       "$type": "dimension"
     },
     "wide": {
-      "$value": ".16em",
+      "$value": ".22em",
       "$type": "dimension"
     }
   },
   "weight": {
     "bold": {
-      "$value": "700",
+      "$value": "600",
+      "$type": "fontWeight"
+    },
+    "light": {
+      "$value": "300",
+      "$type": "fontWeight"
+    },
+    "medium": {
+      "$value": "500",
+      "$type": "fontWeight"
+    },
+    "regular": {
+      "$value": "400",
       "$type": "fontWeight"
     },
     "semibold": {
-      "$value": "600",
+      "$value": "500",
       "$type": "fontWeight"
     }
   },
   "space": {
     "2xl": {
-      "$value": "2.5rem",
+      "$value": "3rem",
       "$type": "dimension"
     },
     "3xl": {
-      "$value": "3.5rem",
+      "$value": "5rem",
       "$type": "dimension"
     },
     "4xl": {
-      "$value": "4.5rem",
+      "$value": "7.5rem",
       "$type": "dimension"
     },
     "lg": {
-      "$value": "1.25rem",
+      "$value": "1.5rem",
       "$type": "dimension"
     },
     "md": {
-      "$value": ".85rem",
+      "$value": ".9rem",
       "$type": "dimension"
     },
     "sm": {
-      "$value": ".45rem",
+      "$value": ".5rem",
       "$type": "dimension"
     },
     "xl": {
-      "$value": "1.75rem",
+      "$value": "2.25rem",
       "$type": "dimension"
     },
     "xs": {
@@ -216,11 +228,11 @@
   },
   "radius": {
     "card": {
-      "$value": "14px",
+      "$value": "2px",
       "$type": "dimension"
     },
     "panel": {
-      "$value": "18px",
+      "$value": "2px",
       "$type": "dimension"
     },
     "pill": {
@@ -233,34 +245,34 @@
     }
   },
   "shadow": {
-    "sm": {
-      "$value": "0 1px 2px rgba(28,26,23,.06),0 1px 1px rgba(28,26,23,.04)",
+    "md": {
+      "$value": "none",
       "$type": "shadow"
     },
-    "md": {
-      "$value": "0 10px 30px -12px rgba(28,26,23,.22),0 2px 6px rgba(28,26,23,.06)",
+    "sm": {
+      "$value": "none",
       "$type": "shadow"
     }
   },
   "layout": {
     "avatar": {
-      "$value": "160px",
+      "$value": "240px",
       "$type": "dimension"
     },
     "card-min": {
-      "$value": "230px",
+      "$value": "260px",
       "$type": "dimension"
     },
     "card-min-lg": {
-      "$value": "300px",
+      "$value": "320px",
       "$type": "dimension"
     },
     "gutter": {
-      "$value": "1.25rem",
+      "$value": "1.5rem",
       "$type": "dimension"
     },
     "measure": {
-      "$value": "44rem",
+      "$value": "42rem",
       "$type": "dimension"
     },
     "reading": {
@@ -268,17 +280,17 @@
       "$type": "dimension"
     },
     "when": {
-      "$value": "150px",
+      "$value": "160px",
       "$type": "dimension"
     },
     "wide": {
-      "$value": "1120px",
+      "$value": "1180px",
       "$type": "dimension"
     }
   },
   "border": {
     "focus": {
-      "$value": "3px",
+      "$value": "2px",
       "$type": "dimension"
     },
     "width": {

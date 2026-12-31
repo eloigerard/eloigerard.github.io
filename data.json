@@ -224,97 +224,100 @@
   },
   "design": {
     "border": {
-      "focus": "3px",
+      "focus": "2px",
       "width": "1px"
     },
     "color": {
       "dark": {
-        "accent": "#d9a45b",
-        "bg": "#141311",
-        "line": "#2e2b26",
-        "muted": "#a89f91",
-        "on-accent": "#141311",
-        "panel": "#201d18",
-        "surface": "#1d1b18",
-        "text": "#ece7dd"
+        "accent": "#d8b25c",
+        "bg": "#000000",
+        "bg-soft": "#0a0a0a",
+        "line": "#3a382f",
+        "muted": "#9a958a",
+        "on-accent": "#000000",
+        "panel": "#0a0a0a",
+        "surface": "#0a0a0a",
+        "text": "#f2efe9"
       },
       "light": {
-        "accent": "#8a5a1e",
-        "bg": "#faf9f7",
-        "line": "#e3ded4",
-        "muted": "#5c564d",
-        "on-accent": "#ffffff",
-        "panel": "#f1ece2",
-        "surface": "#ffffff",
-        "text": "#1c1a17"
+        "accent": "#d8b25c",
+        "bg": "#000000",
+        "bg-soft": "#0a0a0a",
+        "line": "#3a382f",
+        "muted": "#9a958a",
+        "on-accent": "#000000",
+        "panel": "#0a0a0a",
+        "surface": "#0a0a0a",
+        "text": "#f2efe9"
       }
     },
     "font": {
-      "display": "Fraunces, 'Newsreader', Georgia, serif",
-      "sans": "'Schibsted Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
-      "serif": "Newsreader, Georgia, 'Times New Roman', serif"
+      "sans": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
     },
     "layout": {
-      "avatar": "160px",
-      "card-min": "230px",
-      "card-min-lg": "300px",
-      "gutter": "1.25rem",
-      "measure": "44rem",
+      "avatar": "240px",
+      "card-min": "260px",
+      "card-min-lg": "320px",
+      "gutter": "1.5rem",
+      "measure": "42rem",
       "reading": "760px",
-      "when": "150px",
-      "wide": "1120px"
+      "when": "160px",
+      "wide": "1180px"
     },
     "leading": {
-      "body": "1.65",
-      "display": "1.12",
-      "heading": "1.2"
+      "body": "1.7",
+      "display": "1.04",
+      "heading": "1.15"
     },
-    "name": "Eloi Gerard — site design system",
+    "name": "Eloi Gerard — D9 L'ange / le guide (dark, sans, lieu fixe)",
     "radius": {
-      "card": "14px",
-      "panel": "18px",
+      "card": "2px",
+      "panel": "2px",
       "pill": "999px",
       "round": "50%"
     },
     "shadow": {
-      "sm": "0 1px 2px rgba(28,26,23,.06),0 1px 1px rgba(28,26,23,.04)",
-      "md": "0 10px 30px -12px rgba(28,26,23,.22),0 2px 6px rgba(28,26,23,.06)"
+      "md": "none",
+      "sm": "none"
     },
     "space": {
-      "2xl": "2.5rem",
-      "3xl": "3.5rem",
-      "4xl": "4.5rem",
-      "lg": "1.25rem",
-      "md": ".85rem",
-      "sm": ".45rem",
-      "xl": "1.75rem",
+      "2xl": "3rem",
+      "3xl": "5rem",
+      "4xl": "7.5rem",
+      "lg": "1.5rem",
+      "md": ".9rem",
+      "sm": ".5rem",
+      "xl": "2.25rem",
       "xs": ".3rem"
     },
     "text": {
       "base": "17px",
       "caption": ".82rem",
-      "display": "clamp(2.6rem, 7vw, 5.2rem)",
-      "eyebrow": ".78rem",
-      "h1-page": "clamp(2rem, 4.5vw, 3.05rem)",
-      "h2": "1.35rem",
-      "h2-lg": "clamp(1.9rem, 4vw, 2.9rem)",
-      "h3": "1.05rem",
-      "index": "1.25rem",
-      "lede": "clamp(1.1rem, 2.2vw, 1.35rem)",
+      "display": "clamp(3.2rem, 9vw, 6.8rem)",
+      "eyebrow": ".76rem",
+      "h1-page": "clamp(2.4rem, 5.5vw, 4.2rem)",
+      "h2": "1.5rem",
+      "h2-lg": "clamp(2.2rem, 4.5vw, 3.4rem)",
+      "h3": "1.08rem",
+      "index": "1.55rem",
+      "lede": "clamp(1.15rem, 2.4vw, 1.45rem)",
       "small": ".92rem",
-      "subtitle": "1.15rem",
+      "subtitle": "1.12rem",
       "title": "2.6rem"
     },
     "tracking": {
-      "meta": ".04em",
-      "normal": ".02em",
-      "tight": "-.02em",
-      "wide": ".16em"
+      "meta": ".06em",
+      "normal": ".01em",
+      "tight": "-.025em",
+      "wide": ".22em"
     },
-    "version": "1.1.0",
+    "version": "2.0.0",
     "weight": {
-      "bold": "700",
-      "semibold": "600"
+      "bold": "600",
+      "light": "300",
+      "medium": "500",
+      "regular": "400",
+      "semibold": "500"
     }
   },
   "site": {
