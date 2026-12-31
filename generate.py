@@ -237,9 +237,17 @@ SPLAT = D.get("splat", {})
 # one street per menu city later (Brussels/Shanghai/LA/NY); prototype = NY on
 # every non-CV page. Splat code/config kept behind its flag, not loaded.
 BG = D.get("background", {})
-BG_CITY = BG.get("cities", {}).get(BG.get("default_city", ""), {})
-BG_VIDEO = BG.get("enabled") and BG.get("mode") in ("video", "sprite") and (BG_CITY.get("video") or BG_CITY.get("sprite"))
-WORLD = bool(BG_VIDEO or SPLAT.get("enabled"))
+# v7 (Eloi 2026-12-31): for now, the place photos already made, one per main
+# menu; improve later. Fixed photo + slow Ken Burns scrubbed by stations.
+BG_PLACES = BG.get("places", {}) if BG.get("mode") == "photo" else {}
+BG_PHOTO = bool(BG.get("enabled") and BG_PLACES)
+def bg_place(page):
+    return BG_PLACES.get(page) if BG_PHOTO else None
+_FV = BG.get("future_video", BG)
+BG_CITY = _FV.get("cities", {}).get(_FV.get("default_city", ""), {})
+BG_VIDEO = bool(BG.get("enabled") and BG.get("mode") in ("video", "sprite")
+                and (BG_CITY.get("video") or BG_CITY.get("sprite")))
+WORLD = bool(BG_PHOTO or BG_VIDEO or SPLAT.get("enabled"))
 _g = SPLAT.get("grade", {})
 _grade = ("filter:grayscale(%s) sepia(%s) saturate(%s) contrast(%s) brightness(%s);"
           % (_g.get("grayscale", 0), _g.get("sepia", 0), _g.get("saturate", 1),
@@ -254,18 +262,20 @@ background:linear-gradient(180deg,var(--color-bg-soft),var(--color-bg))}
 body.world-on .world-bg canvas{opacity:1}
 .world-media{position:absolute;inset:-3%;will-change:transform}
 .world-media img,.world-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+.world-media img{opacity:0;transition:opacity 1.4s ease;filter:grayscale(1) contrast(1.08) brightness(.86)}
+body.world-on .world-media img{opacity:.94}
 .world-media video,.world-media canvas{opacity:0;transition:opacity 1.2s ease}
 body.world-on .world-media video,body.world-on .world-media canvas{opacity:1}
 .world-media canvas{position:absolute;inset:0;width:100%;height:100%}
 .world-veil{position:fixed;inset:0;z-index:1;pointer-events:none;
-background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 30%),color-mix(in oklab,var(--color-bg),transparent 62%) 30%,color-mix(in oklab,var(--color-bg),transparent 62%) 70%,color-mix(in oklab,var(--color-bg),transparent 25%))}
+background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 14%),color-mix(in oklab,var(--color-bg),transparent 44%) 32%,color-mix(in oklab,var(--color-bg),transparent 44%) 68%,color-mix(in oklab,var(--color-bg),transparent 10%))}
 body.world main{position:relative;z-index:2;max-width:none;padding:0}
 .station{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;
 display:grid;place-items:center;
 padding:var(--space-xl) var(--space-2xl) var(--space-xl) calc(var(--layout-gutter) + 11rem)}
 /* v4: cards never scroll — one idea per station, sized to fit, void around */
 .panel{width:min(var(--layout-wide),100%);max-width:42rem;overflow:visible;
-background:color-mix(in oklab,var(--color-surface),transparent 38%);
+background:color-mix(in oklab,var(--color-surface),transparent 30%);
 backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 border:var(--border-width) solid var(--color-line);border-radius:var(--radius-panel);
 box-shadow:var(--shadow-md);padding:var(--space-lg) var(--space-2xl);
@@ -356,7 +366,7 @@ body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:n
 body.world-solid{background:var(--color-bg)}
 body.world-solid .world-bg,body.world-solid .world-veil{display:none}
 body.world-solid .panel{background:var(--color-bg-soft)}
-@media(prefers-reduced-motion:reduce){.world-bg canvas,.world-media video{transition:none}
+@media(prefers-reduced-motion:reduce){.world-bg canvas,.world-media video,.world-media img{transition:none}
 html:has(body.world){scroll-snap-type:none}}
 @media print{html:has(body.world){scroll-snap-type:none}
 .world-bg,.world-veil,.station-nav,.world-hint,.site-footer{display:none!important}
@@ -367,16 +377,19 @@ backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);ma
 .print-only{display:block}}
 """.replace("__GRADE__", _grade)) if WORLD else ""
 
-def world_js(prefix="", next_url="", prev_url="", solid=False):
+def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     if not WORLD:
         return ""
+    _place = bg_place(page) if not solid else None
     cfg = json.dumps({
+        "photo": (prefix + _place["image"]) if _place else "",
+        "drift": (_place or {}).get("drift", 0),
         "video": (prefix + BG_CITY.get("video", "")) if (BG_VIDEO and not solid and BG_CITY.get("video")) else "",
         "sprite": (prefix + BG_CITY.get("sprite", "")) if (BG_VIDEO and not solid and BG_CITY.get("sprite")) else "",
         "frames": BG_CITY.get("frames", 60), "cols": BG_CITY.get("cols", 5),
         "fw": BG_CITY.get("frame_width", 960), "fh": BG_CITY.get("frame_height", 540),
         "duration": BG_CITY.get("duration", 10),
-        "lib": "" if BG_VIDEO else SPLAT.get("lib", ""), "url": "" if BG_VIDEO else prefix + SPLAT.get("url", ""),
+        "lib": SPLAT.get("lib", "") if (SPLAT.get("enabled") and not BG_PHOTO and not BG_VIDEO) else "", "url": (prefix + SPLAT.get("url", "")) if (SPLAT.get("enabled") and not BG_PHOTO and not BG_VIDEO) else "",
         "next": next_url, "prev": prev_url,
     })
     return """<script>
@@ -555,7 +568,9 @@ def world_js(prefix="", next_url="", prev_url="", solid=False):
     if (!dragging) { parXT *= 0.96; parYT *= 0.96; }
     parX += ((parXT + lateral * 14) - parX) * 0.08;
     parY += (parYT - parY) * 0.08;
-    if (media) media.style.transform = 'translate(' + parX.toFixed(1) + 'px,' + parY.toFixed(1) + 'px) scale(1.04)';
+    var kb = reduce ? 1.04 : 1.05 + progress * 0.09;
+    var driftX = reduce ? 0 : (progress - 0.5) * (CFG.drift || 0);
+    if (media) media.style.transform = 'translate(' + (parX + driftX).toFixed(1) + 'px,' + parY.toFixed(1) + 'px) scale(' + kb.toFixed(3) + ')';
     dispT = targetT(); /* paging animation already eases progress: frame tracks scroll */
     if (spriteReady) drawFrame(Math.round(progress * (CFG.frames - 1)));
     if (vidReady && vid && !vid.seeking && Math.abs(vid.currentTime - dispT) > 0.03) {
@@ -565,6 +580,18 @@ def world_js(prefix="", next_url="", prev_url="", solid=False):
   (function loop() { requestAnimationFrame(loop); tick(); })();
   setInterval(tick, 120); /* scrub survives rAF throttling */
   addEventListener('scroll', tick, { passive: true });
+  if (CFG.photo) {
+    if (slow || document.body.classList.contains('world-solid')) return;
+    var loadPhoto = function () {
+      var img = media && media.querySelector('img');
+      if (!img) return;
+      img.onload = function () { document.body.classList.add('world-on'); tick(); };
+      img.src = CFG.photo;
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(loadPhoto, { timeout: 1800 });
+    else addEventListener('load', function () { setTimeout(loadPhoto, 250); });
+    return;
+  }
   if (reduce || slow || document.body.classList.contains('world-solid')) return;
   if (CFG.sprite) {
     var loadSprite = function () {
@@ -626,9 +653,10 @@ def site_header(prefix, current):
     return (f'<header class="top"><a class="brand" href="{prefix or "./"}">{E(D["name"])}</a>'
             f'<nav aria-label="Site">{"".join(links)}</nav></header>')
 
-def footer_html(prefix, solid=False):
+def footer_html(prefix, solid=False, page="home"):
     """Discreet footer: machine-readable detail, legal minimum, place credit."""
-    credit = f"<p>{E(BG_CITY['credit'])}</p>" if (BG_VIDEO and not solid and BG_CITY.get('credit')) else (f"<p>{E(D['splat']['credit'])}</p>" if WORLD and D.get('splat', {}).get('credit') else "")
+    _pl = bg_place(page) if not solid else None
+    credit = f"<p>{E(_pl['credit'])}</p>" if (_pl and _pl.get('credit')) else (f"<p>{E(BG_CITY['credit'])}</p>" if (BG_VIDEO and not solid and BG_CITY.get('credit')) else "")
     return f"""<footer class="site-footer">
 <p>{E(D['footer']['note'])}</p>
 <nav aria-label="Machine-readable">
@@ -709,7 +737,7 @@ def world_nav(prefix, page, sections, extra_sub=()):
     return (f'<nav class="station-nav" aria-label="Site and stations">'
             f'<a class="nav-brand" href="{prefix or "./"}">{E(D["name"])}</a>'
             + "".join(groups) + '</nav>'
-            '<p class="world-hint" aria-hidden="true">Scroll to walk through the space · drag to look around</p>')
+            '<p class="world-hint" aria-hidden="true">Scroll to move through the place · drag to look around</p>')
 
 def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra_sub=()):
     """sections: [(label, id, html, wide[, group])]. The discreet footer rides
@@ -719,20 +747,25 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
         label, sid, html, wide = sec[:4]
         grp = sec[4] if len(sec) > 4 else None
         cls = "panel panel--wide" if wide else "panel"
-        foot = footer_html(prefix, solid=(page == "cv")) if i == len(sections) - 1 else ""
+        foot = footer_html(prefix, solid=(page == "cv"), page=page) if i == len(sections) - 1 else ""
         gattr = f' data-group="{E(grp)}"' if grp else ""
         body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}"{gattr}>'
                  f'<div class="{cls}">{html}{foot}</div></section>\n')
-    body += closing_scripts(extra_script=world_js(prefix, next_url, prev_url, solid=(page == "cv")))
+    body += closing_scripts(extra_script=world_js(prefix, next_url, prev_url, solid=(page == "cv"), page=page))
     return head + body
 
-def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_class="", next_href=""):
+def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_class="", next_href="", page="home"):
     ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
     head_gtm = _gtm_head if GTM else ""
     body_gtm = _gtm_body if GTM else ""
     sc = D.get("analytics", {}).get("sc_verification", "")
     body_open = f'<body class="{body_class}">' if body_class else '<body>'
-    if body_class.startswith('world') and 'world-solid' not in body_class and BG_VIDEO:
+    _place = bg_place(page)
+    if body_class.startswith('world') and 'world-solid' not in body_class and _place:
+        world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media">'
+                      f'<img alt="" decoding="async" fetchpriority="low" style="object-position:{E(_place.get("position", "50% 50%"))}">'
+                      '</div></div><div class="world-veil" aria-hidden="true"></div>')
+    elif body_class.startswith('world') and 'world-solid' not in body_class and BG_VIDEO:
         world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media">'
                       f'<img src="{prefix}{BG_CITY["poster"]}" alt="">'
                       + ('<canvas></canvas>' if BG_CITY.get('sprite') else '')
@@ -1156,7 +1189,7 @@ home_sections = [
 ]
 world_index = assemble_world("", "home",
     page_head(f"{D['name']} — {D['title']}", D["seo"]["home"], D["url"], "", person, "profile",
-              body_class="world", next_href="work/"), home_sections,
+              body_class="world", next_href="work/", page="home"), home_sections,
     next_url="work/")
 index = world_index if WORLD else flat_index
 (HERE / "index.html").write_text(index)
@@ -1207,7 +1240,7 @@ if WORLD:
     cv = assemble_world("../", "cv",
         page_head(f"{D['name']} — CV", D["seo"]["cv"], D["url"] + "cv/", "../",
                   [person, breadcrumb([("Home", D["url"]), ("CV", D["url"] + "cv/")])],
-                  "profile", body_class="world world-solid", next_href="../expertise/"), cv_sections,
+                  "profile", body_class="world world-solid", next_href="../expertise/", page="cv"), cv_sections,
         next_url="../expertise/", prev_url="../press/#last")
 else:
     cv = cv_head_flat + site_header("../", "cv") + "".join(
@@ -1372,7 +1405,7 @@ if WORLD:
     work_html = assemble_world("../", "work",
         page_head(f"{D['name']} — {PF['title']}: {PF['headline']}", D["seo"]["work"], WORK_URL, "../",
                   [portfolio_ld, breadcrumb([("Home", D["url"]), ("Work", WORK_URL)])],
-                  body_class="world", next_href="../press/"), work_sections,
+                  body_class="world", next_href="../press/", page="work"), work_sections,
         next_url="../press/", prev_url="../#last",
         extra_sub=[("Immersia", "Case study", "work/immersia/")])
 else:
@@ -1442,7 +1475,7 @@ if WORLD:
                   WORK_URL + "immersia/", "../../",
                   [im_ld, breadcrumb([("Home", D["url"]), ("Work", WORK_URL),
                                       ("Immersia", WORK_URL + "immersia/")])],
-                  body_class="world", next_href="../../press/"), im_sections,
+                  body_class="world", next_href="../../press/", page="work"), im_sections,
         next_url="../../press/", prev_url="../#last")
 else:
     immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
@@ -1459,7 +1492,7 @@ def simple_page(key, title, desc, sections, next_url, prev_url, ld_extra=None):
     if WORLD:
         html = assemble_world("../", key,
             page_head(f"{D['name']} — {title}", desc, url, "../", ld, "profile",
-                      body_class="world", next_href=next_url), sections,
+                      body_class="world", next_href=next_url, page=key), sections,
             next_url=next_url, prev_url=prev_url)
     else:
         html = page_head(f"{D['name']} — {title}", desc, url, "../", ld, "profile") \
@@ -1601,7 +1634,7 @@ if WORLD:
     contact_html = assemble_world("../", "contact",
         page_head(f"{D['name']} — Contact", D["seo"]["contact"], D["url"] + "contact/", "../",
                   [person, breadcrumb([("Home", D["url"]), ("Contact", D["url"] + "contact/")])],
-                  "profile", body_class="world"), contact_sections,
+                  "profile", body_class="world", page="contact"), contact_sections,
         prev_url="../education/#last")
 else:
     contact_html = page_head(f"{D['name']} — Contact", D["seo"]["contact"],

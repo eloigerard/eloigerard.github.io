@@ -728,32 +728,88 @@
  ],
  "background": {
   "enabled": true,
-  "mode": "sprite",
-  "default_city": "new-york",
-  "note": "v6 prototype (Eloi 2026-12-31): AI night-street walk scrubbed by scroll; one street per menu city planned (Brussels, Shanghai, Los Angeles, New York), prototype validates NY on every non-CV page first. Source 10s 1280x720 generated video. Web asset chosen at measurement: single WebP sprite, 60 frames at 6fps, 960x540 each, D9 grade baked (grayscale, contrast 1.10, brightness -0.10), 1,361,918 B + poster 30,496 B. Video scrub rejected after measurement on Eloi's Mac: H.264 GOP6 960x540 was 1,765,663 B but seeks took seconds in Chrome headless on the saturated Mac; sprite frame swap is instant and lighter. CV stays solid, no media. Splat config kept, enabled=false, not loaded.",
-  "cities": {
-   "new-york": {
+  "mode": "photo",
+  "note": "v7 (Eloi 2026-12-31): for now, the place photos already made, one per main menu; improve later (one night-street video per city planned: Brussels, Shanghai, Los Angeles, New York). Fixed photo, slow Ken Burns scrubbed by station progress, D9 deep black-and-white grade with the place kept recognisable. CV solid, zero media. v6 sprite config kept below as future_video, not loaded. Splat config kept, enabled=false, not loaded.",
+  "places": {
+   "home": {
     "label": "New York",
-    "poster": "assets/ny-night-poster.jpg",
-    "duration": 10,
-    "credit": "Background: an AI-generated night walk through a New York street, graded black-and-white; scrolling walks it, station by station. The text is the site; the street is only where it stands.",
-    "sprite": "assets/ny-night-sprite.webp",
-    "frames": 60,
-    "cols": 5,
-    "rows": 12,
-    "frame_width": 960,
-    "frame_height": 540
-   }
-  },
-  "page_city": {
-   "home": "new-york",
-   "work": "new-york",
-   "press": "new-york",
-   "expertise": "new-york",
-   "recognition": "new-york",
-   "education": "new-york",
-   "contact": "new-york",
+    "image": "assets/home-ny.webp",
+    "position": "50% 42%",
+    "drift": -14,
+    "credit": "Background: a New York street at night. Photo by Matteo Modica (Unsplash), graded black-and-white. The text is the site; the street is only where it stands."
+   },
+   "work": {
+    "label": "Shanghai",
+    "image": "assets/work-shanghai.webp",
+    "position": "50% 50%",
+    "drift": 14,
+    "credit": "Background: the Bund, Shanghai. Photo via Pexels, graded black-and-white. The text is the site; the place is only where it stands."
+   },
+   "press": {
+    "label": "Brussels",
+    "image": "assets/press-brussels.webp",
+    "position": "50% 46%",
+    "drift": -10,
+    "credit": "Background: the Grand-Place, Brussels. Photo by François Genon (Unsplash), graded black-and-white. The text is the site; the place is only where it stands."
+   },
+   "expertise": {
+    "label": "New York",
+    "image": "assets/expertise-ny-intersection.webp",
+    "position": "50% 50%",
+    "drift": 12,
+    "credit": "Background: an AI-generated New York intersection at night, graded black-and-white. The text is the site; the street is only where it stands."
+   },
+   "recognition": {
+    "label": "Brussels",
+    "image": "assets/recognition-brussels.webp",
+    "position": "58% 42%",
+    "drift": 10,
+    "credit": "Background: the Grand-Place, Brussels, closer in. Photo by François Genon (Unsplash), graded black-and-white. The text is the site; the place is only where it stands."
+   },
+   "education": {
+    "label": "Shanghai",
+    "image": "assets/education-shanghai.webp",
+    "position": "38% 50%",
+    "drift": -12,
+    "credit": "Background: the Bund, Shanghai, closer in. Photo via Pexels, graded black-and-white. The text is the site; the place is only where it stands."
+   },
+   "contact": {
+    "label": "New York",
+    "image": "assets/contact-ny-brownstones.webp",
+    "position": "50% 50%",
+    "drift": -12,
+    "credit": "Background: an AI-generated Brooklyn brownstone street at night, graded black-and-white. The text is the site; the street is only where it stands."
+   },
    "cv": null
+  },
+  "future_video": {
+   "mode": "sprite",
+   "default_city": "new-york",
+   "cities": {
+    "new-york": {
+     "label": "New York",
+     "poster": "assets/ny-night-poster.jpg",
+     "duration": 10,
+     "credit": "Background: an AI-generated night walk through a New York street, graded black-and-white; scrolling walks it, station by station. The text is the site; the street is only where it stands.",
+     "sprite": "assets/ny-night-sprite.webp",
+     "frames": 60,
+     "cols": 5,
+     "rows": 12,
+     "frame_width": 960,
+     "frame_height": 540
+    }
+   },
+   "page_city": {
+    "home": "new-york",
+    "work": "new-york",
+    "press": "new-york",
+    "expertise": "new-york",
+    "recognition": "new-york",
+    "education": "new-york",
+    "contact": "new-york",
+    "cv": null
+   },
+   "note": "v6 NY sprite prototype, not loaded in v7; per-city night-street videos later."
   }
  }
 }

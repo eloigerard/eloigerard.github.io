@@ -167,18 +167,20 @@ background:linear-gradient(180deg,var(--color-bg-soft),var(--color-bg))}
 body.world-on .world-bg canvas{opacity:1}
 .world-media{position:absolute;inset:-3%;will-change:transform}
 .world-media img,.world-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+.world-media img{opacity:0;transition:opacity 1.4s ease;filter:grayscale(1) contrast(1.08) brightness(.86)}
+body.world-on .world-media img{opacity:.94}
 .world-media video,.world-media canvas{opacity:0;transition:opacity 1.2s ease}
 body.world-on .world-media video,body.world-on .world-media canvas{opacity:1}
 .world-media canvas{position:absolute;inset:0;width:100%;height:100%}
 .world-veil{position:fixed;inset:0;z-index:1;pointer-events:none;
-background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 30%),color-mix(in oklab,var(--color-bg),transparent 62%) 30%,color-mix(in oklab,var(--color-bg),transparent 62%) 70%,color-mix(in oklab,var(--color-bg),transparent 25%))}
+background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 14%),color-mix(in oklab,var(--color-bg),transparent 44%) 32%,color-mix(in oklab,var(--color-bg),transparent 44%) 68%,color-mix(in oklab,var(--color-bg),transparent 10%))}
 body.world main{position:relative;z-index:2;max-width:none;padding:0}
 .station{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;
 display:grid;place-items:center;
 padding:var(--space-xl) var(--space-2xl) var(--space-xl) calc(var(--layout-gutter) + 11rem)}
 /* v4: cards never scroll — one idea per station, sized to fit, void around */
 .panel{width:min(var(--layout-wide),100%);max-width:42rem;overflow:visible;
-background:color-mix(in oklab,var(--color-surface),transparent 38%);
+background:color-mix(in oklab,var(--color-surface),transparent 30%);
 backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 border:var(--border-width) solid var(--color-line);border-radius:var(--radius-panel);
 box-shadow:var(--shadow-md);padding:var(--space-lg) var(--space-2xl);
@@ -269,7 +271,7 @@ body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:n
 body.world-solid{background:var(--color-bg)}
 body.world-solid .world-bg,body.world-solid .world-veil{display:none}
 body.world-solid .panel{background:var(--color-bg-soft)}
-@media(prefers-reduced-motion:reduce){.world-bg canvas,.world-media video{transition:none}
+@media(prefers-reduced-motion:reduce){.world-bg canvas,.world-media video,.world-media img{transition:none}
 html:has(body.world){scroll-snap-type:none}}
 @media print{html:has(body.world){scroll-snap-type:none}
 .world-bg,.world-veil,.station-nav,.world-hint,.site-footer{display:none!important}

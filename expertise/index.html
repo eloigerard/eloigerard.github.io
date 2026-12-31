@@ -44,8 +44,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVK3MP8W"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) --><div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media"><img src="../assets/ny-night-poster.jpg" alt=""><canvas></canvas></div></div><div class="world-veil" aria-hidden="true"></div><main>
-<nav class="station-nav" aria-label="Site and stations"><a class="nav-brand" href="../">Eloi Gerard</a><span class="nav-group"><a href="../">Home</a></span><span class="nav-group"><a href="../work/">Work</a></span><span class="nav-group"><a href="../press/">Press</a></span><span class="nav-group"><a href="../cv/">CV</a></span><span class="nav-group"><a href="../expertise/" aria-current="page">Expertise</a><span class="nav-sub"><button type="button" data-station="0" aria-current="true">Expertise</button><button type="button" data-station="1" aria-current="false">Co-present and live experience design</button><button type="button" data-station="2" aria-current="false">XR</button><button type="button" data-station="3" aria-current="false">AI agents</button><button type="button" data-station="4" aria-current="false">Creative technology and product leadership</button></span></span><span class="nav-group"><a href="../recognition/">Recognition</a></span><span class="nav-group"><a href="../education/">Education</a></span><span class="nav-group"><a href="../contact/">Contact</a></span></nav><p class="world-hint" aria-hidden="true">Scroll to walk through the space · drag to look around</p><section class="station" id="station-expertise" aria-label="Expertise"><div class="panel">
+<!-- End Google Tag Manager (noscript) --><div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media"><img alt="" decoding="async" fetchpriority="low" style="object-position:50% 50%"></div></div><div class="world-veil" aria-hidden="true"></div><main>
+<nav class="station-nav" aria-label="Site and stations"><a class="nav-brand" href="../">Eloi Gerard</a><span class="nav-group"><a href="../">Home</a></span><span class="nav-group"><a href="../work/">Work</a></span><span class="nav-group"><a href="../press/">Press</a></span><span class="nav-group"><a href="../cv/">CV</a></span><span class="nav-group"><a href="../expertise/" aria-current="page">Expertise</a><span class="nav-sub"><button type="button" data-station="0" aria-current="true">Expertise</button><button type="button" data-station="1" aria-current="false">Co-present and live experience design</button><button type="button" data-station="2" aria-current="false">XR</button><button type="button" data-station="3" aria-current="false">AI agents</button><button type="button" data-station="4" aria-current="false">Creative technology and product leadership</button></span></span><span class="nav-group"><a href="../recognition/">Recognition</a></span><span class="nav-group"><a href="../education/">Education</a></span><span class="nav-group"><a href="../contact/">Contact</a></span></nav><p class="world-hint" aria-hidden="true">Scroll to move through the place · drag to look around</p><section class="station" id="station-expertise" aria-label="Expertise"><div class="panel">
 <section class="page-hero page-hero--interior">
 <p class="eyebrow">Expertise</p>
 <h1>Areas of expertise</h1>
@@ -86,7 +86,7 @@ and technology that augments their shared attention.</p>
 <a href="https://eloi-mcp.citylayertours-site.workers.dev/"><code>MCP endpoint</code></a>
 <a href="../sitemap.xml"><code>sitemap.xml</code></a>
 </nav>
-<p>Background: an AI-generated night walk through a New York street, graded black-and-white; scrolling walks it, station by station. The text is the site; the street is only where it stands.</p>
+<p>Background: an AI-generated New York intersection at night, graded black-and-white. The text is the site; the street is only where it stands.</p>
 </footer></div></section>
 </main>
 <script>
@@ -106,7 +106,7 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
 </script><script>
 (function () {
   'use strict';
-  var CFG = {"video": "", "sprite": "../assets/ny-night-sprite.webp", "frames": 60, "cols": 5, "fw": 960, "fh": 540, "duration": 10, "lib": "", "url": "", "next": "../recognition/", "prev": "../cv/#last"};
+  var CFG = {"photo": "../assets/expertise-ny-intersection.webp", "drift": 12, "video": "", "sprite": "", "frames": 60, "cols": 5, "fw": 960, "fh": 540, "duration": 10, "lib": "", "url": "", "next": "../recognition/", "prev": "../cv/#last"};
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var stations = Array.prototype.slice.call(document.querySelectorAll('.station'));
   var panels = stations.map(function (s) { return s.querySelector('.panel'); });
@@ -279,7 +279,9 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
     if (!dragging) { parXT *= 0.96; parYT *= 0.96; }
     parX += ((parXT + lateral * 14) - parX) * 0.08;
     parY += (parYT - parY) * 0.08;
-    if (media) media.style.transform = 'translate(' + parX.toFixed(1) + 'px,' + parY.toFixed(1) + 'px) scale(1.04)';
+    var kb = reduce ? 1.04 : 1.05 + progress * 0.09;
+    var driftX = reduce ? 0 : (progress - 0.5) * (CFG.drift || 0);
+    if (media) media.style.transform = 'translate(' + (parX + driftX).toFixed(1) + 'px,' + parY.toFixed(1) + 'px) scale(' + kb.toFixed(3) + ')';
     dispT = targetT(); /* paging animation already eases progress: frame tracks scroll */
     if (spriteReady) drawFrame(Math.round(progress * (CFG.frames - 1)));
     if (vidReady && vid && !vid.seeking && Math.abs(vid.currentTime - dispT) > 0.03) {
@@ -289,6 +291,18 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
   (function loop() { requestAnimationFrame(loop); tick(); })();
   setInterval(tick, 120); /* scrub survives rAF throttling */
   addEventListener('scroll', tick, { passive: true });
+  if (CFG.photo) {
+    if (slow || document.body.classList.contains('world-solid')) return;
+    var loadPhoto = function () {
+      var img = media && media.querySelector('img');
+      if (!img) return;
+      img.onload = function () { document.body.classList.add('world-on'); tick(); };
+      img.src = CFG.photo;
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(loadPhoto, { timeout: 1800 });
+    else addEventListener('load', function () { setTimeout(loadPhoto, 250); });
+    return;
+  }
   if (reduce || slow || document.body.classList.contains('world-solid')) return;
   if (CFG.sprite) {
     var loadSprite = function () {

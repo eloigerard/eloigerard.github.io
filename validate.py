@@ -58,7 +58,7 @@ check(pal == {"accent": "#d8b25c", "bg": "#000000", "bg-soft": "#0a0a0a",
 check(D["design"]["color"]["light"] == pal, "D9: light scheme must equal dark (dark everywhere)")
 check(all("Archivo" in f for f in D["design"]["font"].values()), "D9: Archivo only")
 check(D["splat"]["grade"].get("grayscale") == 1, "D9: splat grade must be grayscale")
-check(D["background"]["mode"] == "sprite" and not D["splat"]["enabled"], "v6: sprite background, splat off")
+check(D["background"]["mode"] in ("sprite","photo") and not D["splat"]["enabled"], "background mode, splat off")
 css = (HERE / "assets/site.css").read_text()
 check("color-scheme:dark" in css and "color-scheme:light" not in css, "D9: color-scheme dark only")
 check("grayscale(1)" in css, "D9: B&W grade / portrait missing in CSS")
@@ -113,15 +113,27 @@ if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v5 additions")
 
-# v6: video background scrubbed by scroll; no splat/gsplat loaded; poster
-# fallback present; CV loads no media; honest AI credit in footer.
-for rel in ["index.html","work/index.html","press/index.html","contact/index.html"]:
-    t=(HERE/rel).read_text()
-    check("ny-night-sprite.webp" in t and "ny-night-poster.jpg" in t, f"v6: {rel} missing sprite/poster")
-    check("gsplat" not in t and "chapel-nave" not in t, f"v6: {rel} still loads splat")
-    check("AI-generated night walk" in t, f"v6: {rel} missing honest place credit")
-check('ny-night' not in cv and 'class="world-media"' not in cv, 'v6: CV must load no background media')
-check("Scroll to walk through the space" in home, "v6: hint must say walk")
+# v7: one place photo per main menu (Eloi 2026-12-31, improve later);
+# CV solid zero media; no sprite/splat loaded; honest credits in footer.
+check(D["background"]["mode"] == "photo", "v7: photo background mode")
+_places = {"index.html": ("home-ny.webp", "Matteo Modica"),
+           "work/index.html": ("work-shanghai.webp", "Pexels"),
+           "work/immersia/index.html": ("work-shanghai.webp", "Pexels"),
+           "press/index.html": ("press-brussels.webp", "François Genon"),
+           "expertise/index.html": ("expertise-ny-intersection.webp", "AI-generated"),
+           "recognition/index.html": ("recognition-brussels.webp", "François Genon"),
+           "education/index.html": ("education-shanghai.webp", "Pexels"),
+           "contact/index.html": ("contact-ny-brownstones.webp", "AI-generated")}
+for rel, (img, credit) in _places.items():
+    t = (HERE / rel).read_text()
+    check(img in t, f"v7: {rel} missing its menu photo {img}")
+    check(credit in t, f"v7: {rel} missing photo credit {credit}")
+    check("ny-night-sprite" not in t and "gsplat" not in t and "chapel-nave" not in t,
+          f"v7: {rel} still loads sprite/splat")
+    check((HERE / "assets" / img).exists(), f"v7: asset missing {img}")
+check('class="world-media"' not in cv and ".webp" not in cv.split("world-media")[0][-2000:],
+      "v7: CV must load no background media")
+check("Scroll to move through the place" in home, "v7: hint must say move through the place")
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
-print("validator OK v6 additions")
+print("validator OK v7 additions")
