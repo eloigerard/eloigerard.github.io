@@ -129,8 +129,10 @@ for rel in ["index.html", "work/index.html", "work/immersia/index.html",
     check("ny-night-sprite.webp" in t and "ny-night-poster.jpg" in t
           and "<canvas></canvas>" in t, f"v11: {rel} missing street sprite/poster/canvas")
     check("AI-generated night walk" in t, f"v11: {rel} missing single street credit")
-    check("Matteo Modica" not in t and "François Genon" not in t,
-          f"v11: {rel} still credits a per-menu place photo")
+    # v12 supersedes: place-photo credits now live in illustration
+    # figcaptions (canon images per station); the street credit stays single.
+    check(t.count("AI-generated night walk") == 1,
+          f"v11/v12: {rel} street credit must appear exactly once")
     for _m in ("streetPos", "stepStreet", "streetAnim", "wrapFrame"):
         check(_m in t, f"v11: {rel} missing step-counter marker {_m}")
 check((HERE / "assets/ny-night-sprite.webp").exists(), "v11: sprite asset missing")
@@ -236,3 +238,19 @@ check("clamp(2.5rem,4.8vw,3.7rem)" not in css and "6.8rem" not in css,
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v11 type additions")
+
+# v12 (Eloi 2026-12-31): canon illustrations per station, config-driven.
+_ill = D.get("illustrations", {}).get("stations", {})
+check(len(_ill) >= 40, f"v12: illustrations shrank to {len(_ill)}")
+for _k, _v in _ill.items():
+    check(bool(_v.get("image")) and bool(_v.get("relevance")), f"v12: {_k} missing image/relevance")
+    if not _v["image"].startswith("http"):
+        check((HERE / _v["image"]).exists(), f"v12: {_k} image missing on disk {_v['image']}")
+check(".illustration" in css and "grayscale(1)" in css, "v12: illustration D9 grade missing")
+_all = "".join((HERE / r).read_text() for r in
+               ["index.html","work/index.html","work/immersia/index.html","press/index.html","cv/index.html",
+                "expertise/index.html","recognition/index.html","education/index.html","contact/index.html"])
+check(_all.count('class="illustration') >= 40, "v12: illustrations not rendered")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v12 illustrations")

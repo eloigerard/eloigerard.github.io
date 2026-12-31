@@ -806,5 +806,295 @@
         "image": "assets/contact-ny-brownstones.webp"
       }
     }
+  },
+  "illustrations": {
+    "note": "v12 (Eloi 2026-12-31): many more canon images illustrating the site, relevance per content, look and feel first, precise validation image by image later. Key = page:station. Remove/replace an entry here to change that station, no code change. Stations absent here have no pertinent canon image yet (notably Los Angeles, Hong Kong, Under the Skin still).",
+    "stations": {
+      "contact:contact": {
+        "caption": "Eloi Gerard",
+        "credit": "Portrait, canon pack",
+        "image": "assets/eloi-waist.webp",
+        "relevance": "Contact = Eloi himself"
+      },
+      "cv:cv": {
+        "caption": "Eloi Gerard",
+        "credit": "Portrait, canon pack",
+        "image": "assets/eloi-full.webp",
+        "relevance": "CV intro portrait"
+      },
+      "cv:exp-2004-2008-brussels": {
+        "caption": "Grand-Place, Brussels",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/press-brussels.webp",
+        "relevance": "Position in Brussels"
+      },
+      "cv:exp-2008-2012-brussels": {
+        "caption": "Grand-Place, Brussels",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/press-brussels.webp",
+        "relevance": "Position in Brussels"
+      },
+      "cv:exp-2008-brussels": {
+        "caption": "Grand-Place, Brussels",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/press-brussels.webp",
+        "relevance": "Position in Brussels"
+      },
+      "cv:exp-2012-2014-shanghai": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "Position in Shanghai"
+      },
+      "cv:exp-2015-2021-shanghai": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "Position in Shanghai"
+      },
+      "cv:exp-2015-shanghai": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "Position in Shanghai"
+      },
+      "cv:exp-2024-present-new-york": {
+        "caption": "New York street at night",
+        "credit": "Photo by Matteo Modica (Unsplash)",
+        "image": "assets/home-ny.webp",
+        "relevance": "Position in New York"
+      },
+      "education:edu-insas": {
+        "caption": "Grand-Place, Brussels",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/press-brussels.webp",
+        "relevance": "INSAS Brussels"
+      },
+      "education:edu-uclouvain-saint-louis-bruxelles": {
+        "caption": "Grand-Place, Brussels, closer",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/recognition-brussels.webp",
+        "relevance": "Saint-Louis Bruxelles"
+      },
+      "education:edu-université-de-namur": {
+        "caption": "Grand-Place, Brussels",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/press-brussels.webp",
+        "relevance": "Belgian education, Brussels Grand-Place"
+      },
+      "education:languages": {
+        "caption": "Shanghai, closer",
+        "credit": "Photo via Pexels",
+        "image": "assets/education-shanghai.webp",
+        "relevance": "Languages across Brussels/Shanghai/New York"
+      },
+      "expertise:exp-ai-agents-mcp": {
+        "caption": "New York street at night",
+        "credit": "Photo by Matteo Modica (Unsplash)",
+        "image": "assets/home-ny.webp",
+        "relevance": "Agents anchored in the city"
+      },
+      "expertise:exp-co-present-experience-design": {
+        "caption": "Brooklyn brownstones at night",
+        "credit": "AI-generated image",
+        "image": "assets/contact-ny-brownstones.webp",
+        "relevance": "Co-present groups in a place"
+      },
+      "expertise:exp-creative-technology-product": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "Creative technology built in Shanghai",
+        "layout": "strip"
+      },
+      "expertise:exp-xr-smart-glasses": {
+        "caption": "New York intersection at night",
+        "credit": "AI-generated image",
+        "image": "assets/expertise-ny-intersection.webp",
+        "relevance": "Smart glasses over a New York intersection"
+      },
+      "home:about": {
+        "caption": "Eloi Gerard",
+        "credit": "Portrait, canon pack",
+        "image": "assets/eloi-waist.webp",
+        "relevance": "About = the guide himself"
+      },
+      "home:field": {
+        "caption": "New York intersection at night",
+        "credit": "AI-generated image",
+        "image": "assets/expertise-ny-intersection.webp",
+        "relevance": "Immersia tested live in New York streets"
+      },
+      "home:highlights": {
+        "caption": "Eloi Gerard",
+        "credit": "Portrait, canon pack",
+        "image": "assets/eloi-studio.webp",
+        "relevance": "Five facts about Eloi",
+        "layout": "strip"
+      },
+      "home:journey": {
+        "caption": "Grand-Place, Brussels",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/press-brussels.webp",
+        "relevance": "Journey starts in Brussels",
+        "layout": "strip"
+      },
+      "home:now": {
+        "caption": "Brooklyn brownstones at night",
+        "credit": "AI-generated image",
+        "image": "assets/contact-ny-brownstones.webp",
+        "relevance": "Immersia now, New York/Brooklyn"
+      },
+      "home:work": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "Selected work spans Shanghai to New York; Bund = CrowsNest years",
+        "layout": "strip"
+      },
+      "press:press": {
+        "caption": "Grand-Place, Brussels",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/press-brussels.webp",
+        "relevance": "Press intro; Brussels origin, Grand-Place"
+      },
+      "press:press-5-founders-bringing-the-": {
+        "caption": "New York intersection at night",
+        "credit": "AI-generated image",
+        "image": "assets/expertise-ny-intersection.webp",
+        "relevance": "US founders article, New York intersection"
+      },
+      "press:press-a-metaverse-with-chinese": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "China/Shanghai XR press"
+      },
+      "press:press-creating-customer-intera": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "China/Shanghai XR press"
+      },
+      "press:press-crowsnest-xr-on-youtube": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "China/Shanghai XR press",
+        "layout": "strip"
+      },
+      "press:press-crowsnests-anna-is-the-": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "China/Shanghai XR press",
+        "layout": "strip"
+      },
+      "press:press-labbrand-hosts-event-on-": {
+        "caption": "Shanghai, closer",
+        "credit": "Photo via Pexels",
+        "image": "assets/education-shanghai.webp",
+        "relevance": "Labbrand Shanghai seminar"
+      },
+      "press:press-xr-story-panel-in-altspa": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "China/Shanghai XR press"
+      },
+      "recognition:rec-best-experience-design": {
+        "caption": "New York intersection at night",
+        "credit": "AI-generated image",
+        "image": "assets/expertise-ny-intersection.webp",
+        "relevance": "FIVARS Los Angeles; no LA image in canon, NY intersection placeholder to validate"
+      },
+      "recognition:rec-best-vr-travel-documentary": {
+        "caption": "Bhutan: A Kingdom of Happiness, 360° film still",
+        "credit": "YouTube thumbnail, canon video",
+        "image": "https://i.ytimg.com/vi/2Oy3NXFyMig/hqdefault.jpg",
+        "relevance": "Bhutan award, film still"
+      },
+      "recognition:rec-under-the-skin": {
+        "caption": "Grand-Place, Brussels, closer",
+        "credit": "Photo by François Genon (Unsplash)",
+        "image": "assets/recognition-brussels.webp",
+        "relevance": "IDFA selection; no film still in canon, Brussels closer crop as placeholder to validate"
+      },
+      "recognition:tv-academy": {
+        "caption": "New York intersection at night",
+        "credit": "AI-generated image",
+        "image": "assets/expertise-ny-intersection.webp",
+        "relevance": "Television Academy, US industry / New York"
+      },
+      "recognition:xr-story": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "XR-Story connects China's XR scene, Shanghai"
+      },
+      "work:anna-decision": {
+        "caption": "Shanghai, closer",
+        "credit": "Photo via Pexels",
+        "image": "assets/education-shanghai.webp",
+        "relevance": "Anna decision, Shanghai hospitality"
+      },
+      "work:bhutan-decision": {
+        "caption": "Bhutan: A Kingdom of Happiness, 360° film still",
+        "credit": "YouTube thumbnail, canon video",
+        "image": "https://i.ytimg.com/vi/2Oy3NXFyMig/hqdefault.jpg",
+        "relevance": "Bhutan film"
+      },
+      "work:built": {
+        "caption": "New York street at night",
+        "credit": "Photo by Matteo Modica (Unsplash)",
+        "image": "assets/home-ny.webp",
+        "relevance": "Built and tested in New York"
+      },
+      "work:drift-king-decision": {
+        "caption": "The Drift King, brand film still",
+        "credit": "YouTube thumbnail, canon video",
+        "image": "https://i.ytimg.com/vi/WLWKnOoIRys/hqdefault.jpg",
+        "relevance": "Drift King film"
+      },
+      "work:immersia-decision": {
+        "caption": "New York intersection at night",
+        "credit": "AI-generated image",
+        "image": "assets/expertise-ny-intersection.webp",
+        "relevance": "Decision: live groups in real streets"
+      },
+      "work:principles": {
+        "caption": "Eloi Gerard",
+        "credit": "Portrait, canon pack",
+        "image": "assets/eloi-waist.webp",
+        "relevance": "Design principles, the designer",
+        "layout": "strip"
+      },
+      "work:problem": {
+        "caption": "New York intersection at night",
+        "credit": "AI-generated image",
+        "image": "assets/expertise-ny-intersection.webp",
+        "relevance": "Problem in real streets",
+        "layout": "strip"
+      },
+      "work:status": {
+        "caption": "Brooklyn brownstones at night",
+        "credit": "AI-generated image",
+        "image": "assets/contact-ny-brownstones.webp",
+        "relevance": "Status, Brooklyn field testing"
+      },
+      "work:surfaces": {
+        "caption": "Brooklyn brownstones at night",
+        "credit": "AI-generated image",
+        "image": "assets/contact-ny-brownstones.webp",
+        "relevance": "Surfaces over Brooklyn streets",
+        "layout": "strip"
+      },
+      "work:work": {
+        "caption": "The Bund, Shanghai",
+        "credit": "Photo via Pexels",
+        "image": "assets/work-shanghai.webp",
+        "relevance": "Portfolio intro, Shanghai origin of the work"
+      }
+    }
   }
 }

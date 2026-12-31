@@ -438,6 +438,21 @@ padding:clamp(1.75rem,4.5vh,3.25rem) clamp(2rem,4vw,4rem)}
 @media(min-width:1800px){.panel{max-width:62rem}.panel--wide{max-width:68rem}}
 @media(max-width:1100px){.station{padding-left:calc(var(--layout-gutter) + 10rem)}
 .panel{max-width:min(52rem,100%)}}
+/* v12 (Eloi 2026-12-31): canon illustrations per station, one D9 format.
+   Banner figure inside the card, deep B&W grade, discreet caption+credit,
+   lazy. Config: data.json illustrations.stations (page:station). */
+.panel .illustration{margin:0 0 var(--space-lg);padding:0;border:0;background:transparent;width:100%}
+.illustration .ill-frame{aspect-ratio:21/8;overflow:hidden;background:var(--color-bg-soft)}
+.illustration img{width:100%;height:100%;object-fit:cover;display:block;
+filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .35s ease}
+.illustration:hover img{filter:grayscale(.25) contrast(1.05) brightness(.95)}
+.illustration figcaption{font-size:.72rem;color:var(--color-muted);margin-top:.45rem}
+.illustration--strip .ill-frame{aspect-ratio:21/3}
+.illustration--strip figcaption{display:none}
+.panel .illustration--strip{margin-bottom:var(--space-md)}
+@media(orientation:portrait){.illustration{margin-bottom:var(--space-md)}
+.illustration .ill-frame{aspect-ratio:21/7}.illustration figcaption{display:none}}
+@media print{.illustration{display:none}}
 /* Canon media: one automatic format — D9 grade, constant ratio, discreet
    caption, lazy. Config lives in data.json; curation cleanup comes later. */
 .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
@@ -1003,6 +1018,16 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
         grp = sec[4] if len(sec) > 4 else None
         cls = "panel panel--wide" if wide else "panel"
         foot = footer_html(prefix, page=page) if i == len(sections) - 1 else ""
+        _ill = D.get("illustrations", {}).get("stations", {}).get(page + ":" + sid)
+        if _ill and _ill.get("image"):
+            _src = _ill["image"] if _ill["image"].startswith("http") else prefix + _ill["image"]
+            _cap = " · ".join(x for x in [_ill.get("caption", ""), _ill.get("credit", "")] if x)
+            _cls = "illustration illustration--strip" if _ill.get("layout") == "strip" else "illustration"
+            html = (f'<figure class="{_cls}"><div class="ill-frame">'
+                    f'<img src="{E(_src)}" alt="{E(_ill.get("caption", ""))}" loading="lazy" '
+                    f'decoding="async"></div>'
+                    + (f'<figcaption>{E(_cap)}</figcaption>' if _cap else "")
+                    + '</figure>') + html
         gattr = f' data-group="{E(grp)}"' if grp else ""
         body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}"{gattr}>'
                  f'<div class="{cls}">{html}{foot}</div></section>\n')
@@ -1662,8 +1687,11 @@ for p in PF["projects"]:
     for _l in p["links"]:
         if _l["url"] in _seen: continue
         _seen.add(_l["url"])
+        _thumb = {"immersia": place_thumb("home"), "anna": place_thumb("work"),
+                  "under-the-skin": place_thumb("recognition")}.get(p["id"], "")
         _cards.append(media_card(_l["url"], "Link", _l["label"],
-                                 _l["url"].split("/")[2]))
+                                 _l["url"].split("/")[2],
+                                 ("../" + _thumb) if _thumb else ""))
     project_sections.append(("Media", p["id"] + "-media", f"""
 <article class="project project--{tier}">
 <p class="eyebrow">{E(short)} · media</p>
@@ -1799,7 +1827,10 @@ to Immersia in New York. Every item links to its source.</p>
 </section>""", False)]
 _press_cards = "".join(
     media_card(_p["url"], _p["kind"], _p["title"],
-               _p["source"] + " · " + _p["date"]) for _p in D.get("press", []))
+               _p["source"] + " · " + _p["date"],
+               "../" + place_thumb("expertise" if "San Francisco" in _p["source"]
+                                   else "education" if "Labbrand" in _p["source"] else "work"))
+    for _p in D.get("press", []))
 press_sections.append(("All press", "press-all", f"""
 <p class="eyebrow">Press · index</p>
 <h2 class="station-title">All of it, at the source</h2>
@@ -1918,7 +1949,7 @@ contact_sections = [
 <p class="eyebrow">Elsewhere</p>
 <h2 class="station-title">Elsewhere</h2>
 <div class="media-grid">
-{''.join(media_card(l["url"], "Profile", l["label"], l["url"].split("/")[2]) for l in D["links"])}
+{''.join(media_card(l["url"], "Profile", l["label"], l["url"].split("/")[2], "../" + place_thumb({"LinkedIn":"contact","GitHub":"expertise","Immersia":"home"}.get(l["label"],"work"))) for l in D["links"])}
 </div>""", True),
     ("For agents", "agents", f"""
 <p class="eyebrow">For agents &amp; AI systems</p>
