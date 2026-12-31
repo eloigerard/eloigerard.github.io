@@ -2,7 +2,9 @@
  "analytics": {
   "ga4_id": "G-6PGHF6NS15",
   "ga4_property": "properties/572089381",
-  "note": "Dedicated GA4 property 'Eloi Gerard' for eloigerard.github.io (created 2026-12-31). The shared product GTM container GTM-KVK3MP8W was removed: it sent personal-site traffic to the City Layer Tours property G-SLJ084JS9Q and loaded a Meta Pixel."
+  "note": "Dedicated GA4 property 'Eloi Gerard' for eloigerard.github.io (created 2026-12-31). The shared product GTM container GTM-KVK3MP8W was removed: it sent personal-site traffic to the City Layer Tours property G-SLJ084JS9Q and loaded a Meta Pixel.",
+  "sc_verification": "RnfE7NE329HDISnYo-uW9yu5cF2-zcpdsUkDuITHW5g",
+  "search_console": "URL-prefix property https://eloigerard.github.io/ verified 2026-12-31 via meta tag (Site Verification API, service account + Eloi as owners)."
  },
  "motion": {
   "view_transitions": true,
