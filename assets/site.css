@@ -155,7 +155,8 @@ animation-timeline:view();animation-range:entry 0% cover 22%}
 @keyframes reveal{from{opacity:0;transform:translateY(1.4rem)}to{opacity:1;transform:none}}
 }}
 
-/* World home: fixed splat environment, DOM panels in space */
+/* World: every page lives inside the splat; DOM panels are the site */
+html:has(body.world){scroll-snap-type:y mandatory}
 body.world{background:var(--color-bg)}
 .world-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
 background:radial-gradient(90% 70% at 50% 32%,color-mix(in oklab,var(--color-accent),transparent 78%),transparent 70%),linear-gradient(180deg,color-mix(in oklab,var(--color-panel),var(--color-bg) 30%),var(--color-bg))}
@@ -164,14 +165,12 @@ body.world-on .world-bg canvas{opacity:1}
 .world-veil{position:fixed;inset:0;z-index:1;pointer-events:none;
 background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 55%),transparent 26%,transparent 72%,color-mix(in oklab,var(--color-bg),transparent 45%))}
 body.world main{position:relative;z-index:2;max-width:none;padding:0}
-body.world .top{position:fixed;top:0;left:0;right:0;z-index:10;
-padding:var(--space-md) var(--layout-gutter);
-background:color-mix(in oklab,var(--color-surface),transparent 14%);
-backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-border-bottom:var(--border-width) solid var(--color-line)}
-.station{min-height:100svh;display:grid;place-items:center;
-padding:calc(var(--space-4xl) + var(--space-xl)) var(--layout-gutter) var(--space-3xl)}
+.station{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;
+display:grid;place-items:center;
+padding:var(--space-xl) var(--layout-gutter) var(--space-xl) calc(var(--layout-gutter) + 10rem)}
 .panel{width:min(var(--layout-wide),100%);max-width:52rem;
+max-height:calc(100svh - var(--space-3xl));overflow-y:auto;overscroll-behavior:contain;
+scrollbar-width:thin;
 background:color-mix(in oklab,var(--color-surface),transparent 10%);
 backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 border:var(--border-width) solid var(--color-line);border-radius:var(--radius-panel);
@@ -179,17 +178,27 @@ box-shadow:var(--shadow-md);padding:var(--space-2xl) var(--space-2xl) var(--spac
 will-change:transform,opacity}
 .panel--wide{max-width:60rem}
 .panel .page-hero{padding:0}
+.panel .page-hero::before{display:none}
 .panel section.block,.panel .contact-band{margin-top:0}
 .panel .section-head{border-top:0;padding-top:0}
+.panel .project{padding:var(--space-lg) 0;border-bottom:0}
 .panel footer{margin-top:var(--space-xl)}
-.station-nav{position:fixed;z-index:10;right:var(--layout-gutter);top:50%;transform:translateY(-50%);
-display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-end;
+.station-nav{position:fixed;z-index:10;left:var(--layout-gutter);top:50%;transform:translateY(-50%);
+display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start;
+max-height:96svh;overflow-y:auto;scrollbar-width:none;
 font-family:var(--font-sans);font-size:var(--text-caption)}
-.station-nav button{background:color-mix(in oklab,var(--color-surface),transparent 18%);
+.station-nav .nav-brand{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:var(--font-display);font-weight:var(--weight-bold);
+font-size:1.05rem;color:var(--color-text);text-decoration:none;margin-bottom:var(--space-sm);
+text-shadow:0 1px 12px var(--color-bg)}
+.station-nav .nav-pages{display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start;
+padding-bottom:var(--space-md);margin-bottom:var(--space-xs);
+border-bottom:var(--border-width) solid var(--color-line)}
+.station-nav a,.station-nav button{background:color-mix(in oklab,var(--color-surface),transparent 18%);
 color:var(--color-muted);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-pill);padding:.32rem .8rem;font-weight:var(--weight-semibold);
-backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
-.station-nav button[aria-current="true"]{color:var(--color-on-accent);background:var(--color-accent);border-color:var(--color-accent)}
+text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
+.station-nav a[aria-current="page"],.station-nav button[aria-current="true"]{
+color:var(--color-on-accent);background:var(--color-accent);border-color:var(--color-accent)}
 .world-hint{position:fixed;z-index:10;left:50%;bottom:var(--space-lg);transform:translateX(-50%);
 font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-muted);
 background:color-mix(in oklab,var(--color-surface),transparent 22%);
@@ -197,10 +206,21 @@ border:var(--border-width) solid var(--color-line);border-radius:var(--radius-pi
 padding:.35rem 1rem;pointer-events:none;white-space:nowrap;
 backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .6s ease}
 body.world-deep .world-hint{opacity:0}
-@media(orientation:portrait){.panel{max-width:100%;padding:var(--space-xl) var(--space-lg) var(--space-lg)}
-.station{padding:calc(var(--space-3xl) + var(--space-xl)) var(--space-md) var(--space-4xl);place-items:start center}
-.station-nav{top:auto;bottom:var(--space-md);right:50%;transform:translateX(50%);flex-direction:row}
-.station-nav button{padding:.28rem .6rem}
+body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:none;cursor:grabbing}
+@media(orientation:portrait){
+.station{padding:var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 5.6rem)}
+.panel{max-width:100%;max-height:calc(100svh - var(--space-xl));
+padding:var(--space-xl) var(--space-lg) var(--space-lg)}
+.station-nav{left:var(--space-sm);font-size:.72rem}
+.station-nav .nav-brand{font-size:.85rem;max-width:4.6rem;line-height:1.15}
+.station-nav a,.station-nav button{padding:.24rem .5rem}
 .world-hint{display:none}
 .panel .hero-grid img{width:calc(var(--layout-avatar)*.62);height:calc(var(--layout-avatar)*.62)}}
-@media(prefers-reduced-motion:reduce){.world-bg canvas{transition:none}}
+@media(prefers-reduced-motion:reduce){.world-bg canvas{transition:none}
+html:has(body.world){scroll-snap-type:none}}
+@media print{html:has(body.world){scroll-snap-type:none}
+.world-bg,.world-veil,.station-nav,.world-hint{display:none!important}
+body.world main{position:static}
+.station{height:auto;display:block;padding:0}
+.panel{opacity:1!important;transform:none!important;max-height:none;overflow:visible;background:transparent;border:0;box-shadow:none;
+backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);max-width:none}}

@@ -236,7 +236,8 @@ _grade = ("filter:sepia(%s) saturate(%s) contrast(%s) brightness(%s);"
           % (_g.get("sepia", 0), _g.get("saturate", 1),
              _g.get("contrast", 1), _g.get("brightness", 1))) if WORLD else ""
 WORLD_CSS = ("""
-/* World home: fixed splat environment, DOM panels in space */
+/* World: every page lives inside the splat; DOM panels are the site */
+html:has(body.world){scroll-snap-type:y mandatory}
 body.world{background:var(--color-bg)}
 .world-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
 background:radial-gradient(90% 70% at 50% 32%,color-mix(in oklab,var(--color-accent),transparent 78%),transparent 70%),linear-gradient(180deg,color-mix(in oklab,var(--color-panel),var(--color-bg) 30%),var(--color-bg))}
@@ -245,14 +246,12 @@ body.world-on .world-bg canvas{opacity:1}
 .world-veil{position:fixed;inset:0;z-index:1;pointer-events:none;
 background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 55%),transparent 26%,transparent 72%,color-mix(in oklab,var(--color-bg),transparent 45%))}
 body.world main{position:relative;z-index:2;max-width:none;padding:0}
-body.world .top{position:fixed;top:0;left:0;right:0;z-index:10;
-padding:var(--space-md) var(--layout-gutter);
-background:color-mix(in oklab,var(--color-surface),transparent 14%);
-backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-border-bottom:var(--border-width) solid var(--color-line)}
-.station{min-height:100svh;display:grid;place-items:center;
-padding:calc(var(--space-4xl) + var(--space-xl)) var(--layout-gutter) var(--space-3xl)}
+.station{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;
+display:grid;place-items:center;
+padding:var(--space-xl) var(--layout-gutter) var(--space-xl) calc(var(--layout-gutter) + 10rem)}
 .panel{width:min(var(--layout-wide),100%);max-width:52rem;
+max-height:calc(100svh - var(--space-3xl));overflow-y:auto;overscroll-behavior:contain;
+scrollbar-width:thin;
 background:color-mix(in oklab,var(--color-surface),transparent 10%);
 backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 border:var(--border-width) solid var(--color-line);border-radius:var(--radius-panel);
@@ -260,17 +259,27 @@ box-shadow:var(--shadow-md);padding:var(--space-2xl) var(--space-2xl) var(--spac
 will-change:transform,opacity}
 .panel--wide{max-width:60rem}
 .panel .page-hero{padding:0}
+.panel .page-hero::before{display:none}
 .panel section.block,.panel .contact-band{margin-top:0}
 .panel .section-head{border-top:0;padding-top:0}
+.panel .project{padding:var(--space-lg) 0;border-bottom:0}
 .panel footer{margin-top:var(--space-xl)}
-.station-nav{position:fixed;z-index:10;right:var(--layout-gutter);top:50%;transform:translateY(-50%);
-display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-end;
+.station-nav{position:fixed;z-index:10;left:var(--layout-gutter);top:50%;transform:translateY(-50%);
+display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start;
+max-height:96svh;overflow-y:auto;scrollbar-width:none;
 font-family:var(--font-sans);font-size:var(--text-caption)}
-.station-nav button{background:color-mix(in oklab,var(--color-surface),transparent 18%);
+.station-nav .nav-brand{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:var(--font-display);font-weight:var(--weight-bold);
+font-size:1.05rem;color:var(--color-text);text-decoration:none;margin-bottom:var(--space-sm);
+text-shadow:0 1px 12px var(--color-bg)}
+.station-nav .nav-pages{display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start;
+padding-bottom:var(--space-md);margin-bottom:var(--space-xs);
+border-bottom:var(--border-width) solid var(--color-line)}
+.station-nav a,.station-nav button{background:color-mix(in oklab,var(--color-surface),transparent 18%);
 color:var(--color-muted);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-pill);padding:.32rem .8rem;font-weight:var(--weight-semibold);
-backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
-.station-nav button[aria-current="true"]{color:var(--color-on-accent);background:var(--color-accent);border-color:var(--color-accent)}
+text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
+.station-nav a[aria-current="page"],.station-nav button[aria-current="true"]{
+color:var(--color-on-accent);background:var(--color-accent);border-color:var(--color-accent)}
 .world-hint{position:fixed;z-index:10;left:50%;bottom:var(--space-lg);transform:translateX(-50%);
 font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-muted);
 background:color-mix(in oklab,var(--color-surface),transparent 22%);
@@ -278,21 +287,232 @@ border:var(--border-width) solid var(--color-line);border-radius:var(--radius-pi
 padding:.35rem 1rem;pointer-events:none;white-space:nowrap;
 backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .6s ease}
 body.world-deep .world-hint{opacity:0}
-@media(orientation:portrait){.panel{max-width:100%;padding:var(--space-xl) var(--space-lg) var(--space-lg)}
-.station{padding:calc(var(--space-3xl) + var(--space-xl)) var(--space-md) var(--space-4xl);place-items:start center}
-.station-nav{top:auto;bottom:var(--space-md);right:50%;transform:translateX(50%);flex-direction:row}
-.station-nav button{padding:.28rem .6rem}
+body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:none;cursor:grabbing}
+@media(orientation:portrait){
+.station{padding:var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 5.6rem)}
+.panel{max-width:100%;max-height:calc(100svh - var(--space-xl));
+padding:var(--space-xl) var(--space-lg) var(--space-lg)}
+.station-nav{left:var(--space-sm);font-size:.72rem}
+.station-nav .nav-brand{font-size:.85rem;max-width:4.6rem;line-height:1.15}
+.station-nav a,.station-nav button{padding:.24rem .5rem}
 .world-hint{display:none}
 .panel .hero-grid img{width:calc(var(--layout-avatar)*.62);height:calc(var(--layout-avatar)*.62)}}
-@media(prefers-reduced-motion:reduce){.world-bg canvas{transition:none}}
+@media(prefers-reduced-motion:reduce){.world-bg canvas{transition:none}
+html:has(body.world){scroll-snap-type:none}}
+@media print{html:has(body.world){scroll-snap-type:none}
+.world-bg,.world-veil,.station-nav,.world-hint{display:none!important}
+body.world main{position:static}
+.station{height:auto;display:block;padding:0}
+.panel{opacity:1!important;transform:none!important;max-height:none;overflow:visible;background:transparent;border:0;box-shadow:none;
+backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);max-width:none}}
 """.replace("__GRADE__", _grade)) if WORLD else ""
-WORLD_CFG = json.dumps({
-    "lib": SPLAT.get("lib", "https://esm.sh/gsplat@1.2.9"),
-    "url": SPLAT.get("url", ""), "lookDir": SPLAT.get("lookDir", [0, 0, -1]),
-    "pathStart": SPLAT.get("pathStart", 0.62), "pathEnd": SPLAT.get("pathEnd", 0.38),
-    "lateralMax": SPLAT.get("lateralMax", 0.16), "eyeHeight": SPLAT.get("eyeHeight", 0.08),
-}) if WORLD else "null"
-WORLD_JS = "<script>\n(function () {\n  'use strict';\n  var CFG = __CFG__;\n  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;\n  var stations = Array.prototype.slice.call(document.querySelectorAll('.station'));\n  var panels = stations.map(function (s) { return s.querySelector('.panel'); });\n  var navBtns = Array.prototype.slice.call(document.querySelectorAll('.station-nav button'));\n  var progress = 0, lateral = 0, lateralTarget = 0;\n  var lookYaw = 0, lookPitch = 0, lookYawT = 0, lookPitchT = 0, dragging = false;\n\n  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }\n  function onScroll() {\n    var max = document.documentElement.scrollHeight - innerHeight;\n    progress = max > 0 ? clamp(scrollY / max, 0, 1) : 0;\n    document.body.classList.toggle('world-deep', progress > 0.04);\n    var mid = innerHeight / 2, best = 0, bestD = 1e9;\n    stations.forEach(function (s, i) {\n      var r = s.getBoundingClientRect();\n      var d = (r.top + r.height / 2 - mid) / innerHeight;\n      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }\n      if (!reduce && panels[i]) {\n        var ad = Math.min(Math.abs(d), 1);\n        panels[i].style.transform = 'translateY(' + (-d * 26).toFixed(1) + 'px) scale(' + (1 - ad * 0.035).toFixed(3) + ')';\n        panels[i].style.opacity = (1 - ad * 0.5).toFixed(3);\n      }\n    });\n    navBtns.forEach(function (b, i) { b.setAttribute('aria-current', i === best ? 'true' : 'false'); });\n  }\n  addEventListener('scroll', onScroll, { passive: true });\n  addEventListener('resize', onScroll);\n  onScroll();\n\n  navBtns.forEach(function (b, i) {\n    b.addEventListener('click', function () {\n      stations[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });\n    });\n  });\n\n  /* Horizontal scroll = lateral camera move (bounded). Vertical stays native. */\n  addEventListener('wheel', function (e) {\n    var dx = e.deltaX, dy = e.deltaY;\n    if (e.shiftKey && Math.abs(dy) > Math.abs(dx)) { dx = dy; }\n    if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 2) {\n      e.preventDefault();\n      lateralTarget = clamp(lateralTarget + dx * 0.0016, -1, 1);\n    }\n  }, { passive: false });\n\n  /* Drag on the environment (never on panels/links) = look around, gentle return. */\n  var dragX = 0, dragY = 0;\n  addEventListener('pointerdown', function (e) {\n    if (e.target.closest('.panel,.top,.station-nav,a,button')) return;\n    dragging = true; dragX = e.clientX; dragY = e.clientY;\n  });\n  addEventListener('pointermove', function (e) {\n    if (!dragging) return;\n    lookYawT = clamp(lookYawT + (e.clientX - dragX) * 0.0016, -0.45, 0.45);\n    lookPitchT = clamp(lookPitchT + (e.clientY - dragY) * 0.0012, -0.28, 0.28);\n    dragX = e.clientX; dragY = e.clientY;\n  });\n  ['pointerup', 'pointercancel'].forEach(function (t) {\n    addEventListener(t, function () { dragging = false; });\n  });\n\n  /* Progressive world load: info first, ambiance after. */\n  var conn = navigator.connection || {};\n  var slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');\n  var okgl = false;\n  try { okgl = !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { okgl = false; }\n  if (reduce || slow || !okgl || !CFG || !CFG.url) return; /* flat site, zero loss */\n\n  function start() {\n    import(CFG.lib).then(function (SPLAT) { return boot(SPLAT); }).catch(function () { /* stay flat */ });\n  }\n  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });\n  else addEventListener('load', function () { setTimeout(start, 350); });\n\n  function boot(SPLAT) {\n    var host = document.getElementById('world-bg');\n    var renderer = new SPLAT.WebGLRenderer();\n    host.appendChild(renderer.canvas);\n    var scene = new SPLAT.Scene();\n    var camera = new SPLAT.Camera();\n    function size() {\n      var dpr = Math.min(devicePixelRatio || 1, 1.5);\n      var w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);\n      renderer.setSize(w, h); camera.data.setSize(w, h);\n      /* Portrait: tighter FOV. Landscape: wider lateral space. */\n      var aspect = innerWidth / innerHeight;\n      var fovY = aspect < 1 ? 1.02 : 0.86; /* radians, vertical */\n      camera.data.fy = (h / 2) / Math.tan(fovY / 2);\n      camera.data.fx = camera.data.fy;\n      camera.data.near = 0.08; camera.data.far = 80;\n    }\n    size(); addEventListener('resize', size);\n    return SPLAT.Loader.LoadAsync(CFG.url, scene).then(function (splat) {\n      var b = splat.bounds, center = b.center(), sz = b.size();\n      var half = new SPLAT.Vector3(Math.abs(sz.x) / 2, Math.abs(sz.y) / 2, Math.abs(sz.z) / 2);\n      var ld = CFG.lookDir || [0, 0, -1];\n      var fwd = new SPLAT.Vector3(ld[0], ld[1], ld[2]).normalize();\n      var right = fwd.clone().cross(new SPLAT.Vector3(0, 1, 0)).normalize();\n      var hd = Math.min(half.x, half.z);\n      var eye = center.y + (CFG.eyeHeight || 0) * half.y;\n      var camPos = null;\n      document.body.classList.add('world-on');\n      (function loop() {\n        requestAnimationFrame(loop);\n        if (document.hidden) return;\n        lateral += (lateralTarget - lateral) * 0.06;\n        if (!dragging) { lookYawT *= 0.985; lookPitchT *= 0.985; }\n        lookYaw += (lookYawT - lookYaw) * 0.08;\n        lookPitch += (lookPitchT - lookPitch) * 0.08;\n        var along = (-CFG.pathStart + progress * (CFG.pathStart + CFG.pathEnd)) * hd;\n        var target = center.clone()\n          .add(fwd.clone().multiply(along))\n          .add(right.clone().multiply(lateral * CFG.lateralMax * half.x * 2));\n        target = new SPLAT.Vector3(target.x, eye, target.z);\n        if (!camPos) camPos = target.clone();\n        camPos = camPos.lerp(target, 0.07);\n        camera.position = camPos;\n        var look = fwd.clone()\n          .add(right.clone().multiply(Math.tan(lookYaw)))\n          .add(new SPLAT.Vector3(0, -Math.tan(lookPitch), 0)).normalize();\n        camera.rotation = SPLAT.Quaternion.LookRotation(look);\n        renderer.render(scene, camera);\n      })();\n    });\n  }\n})();\n</script>\n".replace("__CFG__", WORLD_CFG) if WORLD else ""
+
+def world_js(prefix=""):
+    if not WORLD:
+        return ""
+    cfg = json.dumps({
+        "lib": SPLAT.get("lib", "https://esm.sh/gsplat@1.2.9"),
+        "url": prefix + SPLAT.get("url", ""), "lookDir": SPLAT.get("lookDir", [0, 0, -1]),
+        "pathStart": SPLAT.get("pathStart", 0.62), "pathEnd": SPLAT.get("pathEnd", 0.38),
+        "lateralMax": SPLAT.get("lateralMax", 0.16), "eyeHeight": SPLAT.get("eyeHeight", 0.08),
+    })
+    return """<script>
+(function () {
+  'use strict';
+  var CFG = __CFG__;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stations = Array.prototype.slice.call(document.querySelectorAll('.station'));
+  var panels = stations.map(function (s) { return s.querySelector('.panel'); });
+  var navBtns = Array.prototype.slice.call(document.querySelectorAll('.station-nav button[data-station]'));
+  var progress = 0, lateral = 0, lateralTarget = 0;
+  var lookYaw = 0, lookPitch = 0, lookYawT = 0, lookPitchT = 0, dragging = false;
+  var current = 0, paging = false, pageAnim = 0, wheelAcc = 0, wheelLockUntil = 0;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function stationY(i) { return stations[i] ? stations[i].offsetTop : 0; }
+
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    progress = max > 0 ? clamp(scrollY / max, 0, 1) : 0;
+    document.body.classList.toggle('world-deep', progress > 0.04);
+    var mid = innerHeight / 2, best = 0, bestD = 1e9;
+    stations.forEach(function (s, i) {
+      var r = s.getBoundingClientRect();
+      var d = (r.top + r.height / 2 - mid) / innerHeight;
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      if (!reduce && panels[i]) {
+        var ad = Math.min(Math.abs(d), 1);
+        panels[i].style.transform = 'translateY(' + (-d * 26).toFixed(1) + 'px) scale(' + (1 - ad * 0.035).toFixed(3) + ')';
+        panels[i].style.opacity = (1 - ad * 0.5).toFixed(3);
+      }
+    });
+    if (!paging) current = best;
+    navBtns.forEach(function (b, i) { b.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+
+  /* Paging: one gesture, one station, settled cleanly. Camera follows scroll. */
+  function goTo(i) {
+    i = clamp(i, 0, stations.length - 1);
+    current = i;
+    var target = stationY(i);
+    if (reduce || Math.abs(target - scrollY) < 2) { scrollTo(0, target); onScroll(); return; }
+    paging = true;
+    cancelAnimationFrame(pageAnim);
+    var startY = scrollY, t0 = performance.now(), dur = 620;
+    (function step(t) {
+      var k = clamp((t - t0) / dur, 0, 1);
+      var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      scrollTo(0, startY + (target - startY) * e);
+      if (k < 1) pageAnim = requestAnimationFrame(step);
+      else { paging = false; wheelLockUntil = performance.now() + 180; onScroll(); }
+    })(t0);
+  }
+  navBtns.forEach(function (b, i) { b.addEventListener('click', function () { goTo(i); }); });
+
+  function panelCanScroll(el, dy) {
+    var p = el && el.closest ? el.closest('.panel') : null;
+    if (!p || p.scrollHeight <= p.clientHeight + 2) return false;
+    if (dy > 0) return p.scrollTop + p.clientHeight < p.scrollHeight - 2;
+    if (dy < 0) return p.scrollTop > 2;
+    return false;
+  }
+  addEventListener('wheel', function (e) {
+    if (e.ctrlKey) return; /* pinch zoom stays native */
+    var dx = e.deltaX, dy = e.deltaY;
+    if (e.shiftKey && Math.abs(dy) > Math.abs(dx)) dx = dy;
+    if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 2) {
+      e.preventDefault();
+      lateralTarget = clamp(lateralTarget + dx * 0.0016, -1, 1);
+      return;
+    }
+    if (!dy || panelCanScroll(e.target, dy)) return; /* long panel scrolls inside */
+    e.preventDefault();
+    if (paging || performance.now() < wheelLockUntil) return;
+    wheelAcc += dy;
+    if (Math.abs(wheelAcc) < 36) return;
+    var dir = wheelAcc > 0 ? 1 : -1;
+    wheelAcc = 0;
+    goTo(current + dir);
+  }, { passive: false });
+
+  addEventListener('keydown', function (e) {
+    if (e.target.closest('input,textarea,select,[contenteditable]')) return;
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.target.closest('button,a'))) {
+      e.preventDefault(); goTo(current + 1);
+    } else if (k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+    else if (k === 'Home') { e.preventDefault(); goTo(0); }
+    else if (k === 'End') { e.preventDefault(); goTo(stations.length - 1); }
+  });
+
+  /* In-page anchors land on their station, never between stations. */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var el = id && document.getElementById(id);
+      var st = el && el.closest('.station');
+      if (st) { e.preventDefault(); goTo(stations.indexOf(st)); history.replaceState(null, '', '#' + id); }
+    });
+  });
+  if (location.hash.length > 1) {
+    var el0 = document.getElementById(location.hash.slice(1));
+    var st0 = el0 && el0.closest('.station');
+    if (st0) { current = stations.indexOf(st0); scrollTo(0, stationY(current)); }
+  }
+  onScroll();
+
+  /* Drag on the environment = look around. No roll, pitch hard-bounded:
+     the ceiling can never end up below. Gentle return to the station view. */
+  var dragX = 0, dragY = 0, dragMoved = 0;
+  addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') return; /* touch swipes page via snap */
+    if (e.target.closest('.panel,.station-nav,a,button')) return;
+    dragging = true; dragMoved = 0; dragX = e.clientX; dragY = e.clientY;
+    document.body.classList.add('world-dragging'); e.preventDefault();
+  });
+  addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    dragMoved += Math.abs(e.clientX - dragX) + Math.abs(e.clientY - dragY);
+    if (dragMoved < 4) return;
+    lookYawT = clamp(lookYawT + (e.clientX - dragX) * 0.0016, -0.5, 0.5);
+    lookPitchT = clamp(lookPitchT + (e.clientY - dragY) * 0.0011, -0.24, 0.24);
+    dragX = e.clientX; dragY = e.clientY;
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) {
+    addEventListener(t, function () { dragging = false; document.body.classList.remove('world-dragging'); });
+  });
+
+  /* Progressive world load: info first, ambiance after. */
+  var conn = navigator.connection || {};
+  var slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  var okgl = false;
+  try { okgl = !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { okgl = false; }
+  if (reduce || slow || !okgl || !CFG || !CFG.url) return; /* flat panels, zero loss */
+
+  function start() {
+    import(CFG.lib).then(function (SPLAT) { return boot(SPLAT); }).catch(function () { /* stay flat */ });
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
+  else addEventListener('load', function () { setTimeout(start, 350); });
+
+  function boot(SPLAT) {
+    var host = document.getElementById('world-bg');
+    var renderer = new SPLAT.WebGLRenderer();
+    host.appendChild(renderer.canvas);
+    var scene = new SPLAT.Scene();
+    var camera = new SPLAT.Camera();
+    function size() {
+      var dpr = Math.min(devicePixelRatio || 1, 1.5);
+      var w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+      renderer.setSize(w, h); camera.data.setSize(w, h);
+      var aspect = innerWidth / innerHeight;
+      var fovY = aspect < 1 ? 1.02 : 0.86;
+      camera.data.fy = (h / 2) / Math.tan(fovY / 2);
+      camera.data.fx = camera.data.fy;
+      camera.data.near = 0.08; camera.data.far = 80;
+    }
+    size(); addEventListener('resize', size);
+    return SPLAT.Loader.LoadAsync(CFG.url, scene).then(function (splat) {
+      var b = splat.bounds, center = b.center(), sz = b.size();
+      var half = new SPLAT.Vector3(Math.abs(sz.x) / 2, Math.abs(sz.y) / 2, Math.abs(sz.z) / 2);
+      var ld = CFG.lookDir || [0, 0, -1];
+      var fwd = new SPLAT.Vector3(ld[0], ld[1], ld[2]).normalize();
+      var right = fwd.clone().cross(new SPLAT.Vector3(0, 1, 0)).normalize();
+      var hd = Math.min(half.x, half.z);
+      var eye = center.y + (CFG.eyeHeight || 0) * half.y;
+      var camPos = null;
+      document.body.classList.add('world-on');
+      (function loop() {
+        requestAnimationFrame(loop);
+        if (document.hidden) return;
+        lateral += (lateralTarget - lateral) * 0.06;
+        if (!dragging) { lookYawT *= 0.985; lookPitchT *= 0.985; }
+        lookYaw += (lookYawT - lookYaw) * 0.08;
+        lookPitch += (lookPitchT - lookPitch) * 0.08;
+        var along = (-CFG.pathStart + progress * (CFG.pathStart + CFG.pathEnd)) * hd;
+        var target = center.clone()
+          .add(fwd.clone().multiply(along))
+          .add(right.clone().multiply(lateral * CFG.lateralMax * half.x * 2));
+        target = new SPLAT.Vector3(target.x, eye, target.z);
+        if (!camPos) camPos = target.clone();
+        camPos = camPos.lerp(target, 0.07);
+        camera.position = camPos;
+        /* Yaw around world Y, then pitch around local X: no roll ever,
+           ceiling stays up (gsplat LookRotation is shortest-arc = roll). */
+        var qYaw = SPLAT.Quaternion.FromAxisAngle(new SPLAT.Vector3(0, 1, 0),
+          Math.atan2(fwd.x, fwd.z) + lookYaw);
+        var qPitch = SPLAT.Quaternion.FromAxisAngle(new SPLAT.Vector3(1, 0, 0), lookPitch);
+        camera.rotation = qYaw.multiply(qPitch);
+        renderer.render(scene, camera);
+      })();
+    });
+  }
+})();
+</script>
+""".replace("__CFG__", cfg)
+
 
 
 
@@ -366,6 +586,35 @@ document.getElementById('reveal').addEventListener('click', function () {{
 </body>
 </html>
 """
+
+
+# World shell: left station menu (pages + stations), no top bar.
+def world_nav(prefix, page, labels):
+    pages = [("Home", "", "home"), ("Work", "work/", "work"), ("CV", "cv/", "cv")]
+    links = "".join(
+        f'<a href="{prefix + href if href else (prefix or "./")}"'
+        f'{" aria-current=\"page\"" if key == page else ""}>{label}</a>'
+        for label, href, key in pages)
+    btns = "".join(
+        f'<button type="button" data-station="{i}" aria-current="{"true" if i == 0 else "false"}">{E(label)}</button>'
+        for i, label in enumerate(labels))
+    return (f'<nav class="station-nav" aria-label="Site and stations">'
+            f'<a class="nav-brand" href="{prefix or "./"}">{E(D["name"])}</a>'
+            f'<span class="nav-pages">{links}</span>{btns}</nav>'
+            '<p class="world-hint" aria-hidden="true">Scroll to move through the space · drag to look around</p>')
+
+def assemble_world(prefix, page, head, sections):
+    """sections: [(label, id, html, wide)] — contact station appended from footer."""
+    labels = [label for label, _id, _html, _wide in sections] + ["Contact"]
+    body = world_nav(prefix, page, labels)
+    for label, sid, html, wide in sections:
+        cls = "panel panel--wide" if wide else "panel"
+        body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}">'
+                 f'<div class="{cls}">{html}</div></section>\n')
+    body += '<section class="station" id="station-contact" aria-label="Contact"><div class="panel panel--wide">'
+    body += site_footer(prefix, extra_script=world_js(prefix))
+    body = body.replace("</footer>\n</main>", "</footer></div></section>\n</main>", 1)
+    return head + body
 
 def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_class=""):
     ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
@@ -705,14 +954,8 @@ technology that knows when to appear.</p>
 """ + site_footer("")
 
 # World home: same content, stations inside the splat (flag-gated).
-_station_nav = "".join(
-    f'<button type="button" data-station="{i}" aria-current="{"true" if i == 0 else "false"}">{label}</button>'
-    for i, label in enumerate(["Identity", "Immersia", "Work", "About", "Contact"]))
-world_index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile",
-                        body_class="world") + site_header("", "home") + f"""
-<nav class="station-nav" aria-label="Stations">{_station_nav}</nav>
-<p class="world-hint" aria-hidden="true">Scroll to move through the space · drag to look around</p>
-<section class="station" id="station-identity" aria-label="Identity"><div class="panel">
+home_sections = [
+    ("Identity", "identity", f"""
 <section class="page-hero hero-grid">
 <div>
 <p class="eyebrow">{E(D['title'])} · New York</p>
@@ -721,27 +964,24 @@ world_index = page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", per
 <p class="measure">{E(D['summary'])}</p>
 </div>
 <img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
-</section>
-</div></section>
-<section class="station" id="station-immersia" aria-labelledby="immersia-title"><div class="panel panel--wide">
+</section>""", False),
+    ("Immersia", "immersia", f"""
 <p class="eyebrow">Flagship case study · {E(flagship['period'])} · {E(flagship['place'])}</p>
 <h2 id="immersia-title">{E(flagship['title'])}</h2>
 <p class="subtitle">{E(flagship['subtitle'])}</p>
 <p class="measure">{E(flagship['summary'])}</p>
 <p class="status">{E(flagship['status'])}</p>
 <p class="links"><a href="work/immersia/">Open the case study →</a>
-<a href="work/">All selected work</a></p>
-</div></section>
-<section class="station" id="station-work" aria-labelledby="work"><div class="panel panel--wide">
+<a href="work/">All selected work</a></p>""", True),
+    ("Work", "work", f"""
 <div class="section-head"><h2 id="work">Selected work</h2><a href="work/">Open the portfolio →</a></div>
 <p class="measure">{E(D["portfolio"]["headline"])} Four supporting projects around the
 flagship, one through-line: people in the same place, a story anchored to that place, and
 technology that knows when to appear.</p>
 <ol class="index">
 {support_index}
-</ol>
-</div></section>
-<section class="station" id="station-about" aria-labelledby="about"><div class="panel panel--wide">
+</ol>""", True),
+    ("About", "about", f"""
 <div class="section-head"><h2 id="about">About &amp; highlights</h2><a href="cv/">Full CV →</a></div>
 <ul class="facts">
 {highlights_html}
@@ -749,62 +989,54 @@ technology that knows when to appear.</p>
 <div class="measure">
 {about_html}
 </div>
-<p class="muted">Machine-readable profile for agents and AI: <a href="llms.txt"><code>llms.txt</code></a> · <a href="mcp/canon.json"><code>mcp/canon.json</code></a> · {mcp_line}.</p>
-</div></section>
-<section class="station" id="station-contact" aria-label="Contact"><div class="panel panel--wide">
-""" + site_footer("", extra_script=WORLD_JS)
-# close the contact station panel/section before </main> in the footer tail
-world_index = world_index.replace("</footer>\n</main>", "</footer></div></section>\n</main>", 1)
+<p class="muted">Machine-readable profile for agents and AI: <a href="llms.txt"><code>llms.txt</code></a> · <a href="mcp/canon.json"><code>mcp/canon.json</code></a> · {mcp_line}.</p>""", True),
+]
+world_index = assemble_world("", "home",
+    page_head(f"{D['name']} — {D['title']}", DESC, D["url"], "", person, "profile",
+              body_class="world"), home_sections)
 index = world_index if WORLD else flat_index
 (HERE / "index.html").write_text(index)
 
-cv = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", person, "profile") \
-    + site_header("../", "cv") + f"""
+cv_head_flat = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", person, "profile")
+cv_sections = [
+    ("CV", "cv", f"""
 <section class="page-hero page-hero--interior">
 <p class="eyebrow">Curriculum vitae</p>
 <h1>{E(D['name'])}</h1>
 <p class="lede">{E(D['title'])}. {E(D['summary'])}</p>
 <p class="place">New York · Brussels → Shanghai → Los Angeles → New York · {E(D['languages'])}</p>
-</section>
-
-<section class="block" aria-labelledby="experience">
+</section>""", True),
+    ("Experience", "experience", f"""
 <div class="section-head"><h2 id="experience">Experience</h2></div>
 <ol class="timeline">
 {exp_html}
-</ol>
-</section>
-
-<section class="block" aria-labelledby="expertise">
+</ol>""", True),
+    ("Expertise", "expertise", f"""
 <div class="section-head"><h2 id="expertise">Areas of expertise</h2></div>
 <div class="grid">
 {skills_html}
-</div>
-</section>
-
+</div>""", True),
+    ("Recognition", "recognition", """
 <div class="cols">
 <section aria-labelledby="recognition">
 <h2 id="recognition">Recognition</h2>
 <ul class="plain">
-""" + "\n".join(f"<li>{E(r)}</li>" for r in D["recognition"]) + f"""
+""" + "\n".join(f"<li>{E(r)}</li>" for r in D["recognition"]) + """
 </ul>
 </section>
 <section aria-labelledby="affiliations">
 <h2 id="affiliations">Affiliations &amp; community</h2>
 <ul class="plain">
-""" + "\n".join(f"<li><strong>{E(a['name'])}</strong> — {E(a['detail'])}</li>" for a in D["affiliations"]) + f"""
+""" + "\n".join(f"<li><strong>{E(a['name'])}</strong> — {E(a['detail'])}</li>" for a in D["affiliations"]) + """
 </ul>
 </section>
-</div>
-
-<section class="block" aria-labelledby="education">
+</div>""", True),
+    ("Education", "education", f"""
 <div class="section-head"><h2 id="education">Education</h2></div>
 <ul class="plain">
 """ + "\n".join(f"<li><strong>{E(e['name'])}</strong> — {E(e['detail'])}</li>" for e in D["education"]) + f"""
 </ul>
 <p><strong>Languages.</strong> {E(D['languages'])}</p>
-</section>
-
-<section class="block" aria-labelledby="elsewhere">
 <div class="section-head"><h2 id="elsewhere">Elsewhere</h2></div>
 <ul class="plain">
 {links_html}
@@ -813,9 +1045,15 @@ cv = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", person, "pr
 <a href="../llms.txt"><code>llms.txt</code></a> ·
 <a href="../agent-card.json"><code>agent-card.json</code></a>.
 Disclosure — public: {E(D['disclosure']['public'])}
-Qualified: {E(D['disclosure']['qualified'])} Private: {E(D['disclosure']['private'])}</p>
-</section>
-""" + site_footer("../")
+Qualified: {E(D['disclosure']['qualified'])} Private: {E(D['disclosure']['private'])}</p>""", True),
+]
+if WORLD:
+    cv = assemble_world("../", "cv",
+        page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", person, "profile",
+                  body_class="world"), cv_sections)
+else:
+    cv = cv_head_flat + site_header("../", "cv") + "".join(
+        f'<section class="block">{html}</section>' for _l, _i, html, _w in cv_sections) + site_footer("../")
 (HERE / "cv").mkdir(exist_ok=True)
 (HERE / "cv" / "index.html").write_text(cv)
 
@@ -877,6 +1115,8 @@ def motif_svg(kind):
 
 
 def work_head(title, desc, canonical, ld_obj, prefix="../"):
+    if WORLD:
+        return page_head(title, desc, canonical, prefix, ld_obj, body_class="world")
     return page_head(title, desc, canonical, prefix, ld_obj) + site_header(prefix, "work")
 
 def project_ld(p):
@@ -899,6 +1139,7 @@ index_html = "\n".join(
     for p in PF["projects"])
 
 projects_html = ""
+project_sections = []
 _supporting_started = False
 for p in PF["projects"]:
     built = "\n".join(f"<li>{E(b)}</li>" for b in p["built"])
@@ -909,7 +1150,7 @@ for p in PF["projects"]:
     if tier == "supporting" and not _supporting_started:
         _supporting_started = True
         projects_html += '<section class="block"><div class="section-head"><h2>Supporting work</h2></div></section>'
-    projects_html += f"""
+    _art = f"""
 <article class="project project--{tier}" id="{p['id']}">
 <figure>{motif_svg(p['motif'])}<figcaption>System diagram, not a photograph — {E(p['kind'])}.</figcaption></figure>
 <div>
@@ -926,8 +1167,32 @@ for p in PF["projects"]:
 <p class="links">{links}</p>
 </div>
 </article>"""
+    projects_html += _art
+    project_sections.append((p["title"].split(":")[0].replace("The Drift King", "Drift King"), p["id"], _art, True))
 
-work_html = work_head(f"{D['name']} — {PF['title']}: {PF['headline']}", PF["intro"], WORK_URL, portfolio_ld) + f"""
+work_sections = [
+    ("Work", "work", f"""
+<section class="page-hero page-hero--interior">
+<p class="eyebrow">{E(PF['title'])}</p>
+<h1>{E(PF['headline'])}</h1>
+<p class="lede">{E(PF['intro'])}</p>
+<p class="note">{E(PF['note'])}</p>
+</section>
+<section class="block" aria-labelledby="projects">
+<div class="section-head"><h2 id="projects">Flagship and supporting work</h2></div>
+<ol class="index">{index_html}</ol>
+</section>""", True),
+] + project_sections + [
+    ("Machine-readable", "machine", f"""
+<p class="muted">Machine-readable: <a href="{D['url']}portfolio.json"><code>portfolio.json</code></a> ·
+<a href="{D['url']}work.md"><code>work.md</code></a> — same facts.</p>""", True),
+]
+if WORLD:
+    work_html = assemble_world("../", "work",
+        work_head(f"{D['name']} — {PF['title']}: {PF['headline']}", PF["intro"], WORK_URL, portfolio_ld),
+        work_sections)
+else:
+    work_html = work_head(f"{D['name']} — {PF['title']}: {PF['headline']}", PF["intro"], WORK_URL, portfolio_ld) + f"""
 <section class="page-hero page-hero--interior">
 <p class="eyebrow">{E(PF['title'])}</p>
 <h1>{E(PF['headline'])}</h1>
@@ -957,29 +1222,41 @@ principles_html = "\n".join(
 built_html = "\n".join(f"<li>{E(b)}</li>" for b in im["built"])
 links_html = "".join(f'<a href="{E(l["url"])}" rel="noopener">{E(l["label"])} ↗</a>' for l in im["links"])
 im_ld = {"@context": "https://schema.org", **project_ld(im), "url": WORK_URL + "immersia/"}
-immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
-                           WORK_URL + "immersia/", im_ld, "../../") + f"""
+im_sections = [
+    ("Immersia", "immersia", f"""
 <section class="page-hero page-hero--interior">
 <p class="eyebrow">Work · Case study · {E(im['period'])} · {E(im['place'])}</p>
 <h1>Immersia</h1>
 <p class="lede">{E(im['summary'])}</p>
 <p class="role">{E(im['role'])} · {E(im['kind'])}</p>
 </section>
-<figure class="hero-figure">{motif_svg('rings')}<figcaption>One shared moment, four surfaces. The guide conducts; the place remains the main screen.</figcaption></figure>
+<figure class="hero-figure">{motif_svg('rings')}<figcaption>One shared moment, four surfaces. The guide conducts; the place remains the main screen.</figcaption></figure>""", True),
+    ("Problem & decision", "problem", f"""
 <div class="cols">
 <section><h2>The problem</h2><p>{E(im['problem'])}</p></section>
 <section><h2>The decision</h2><p>{E(im['decision'])}</p></section>
-</div>
+</div>""", True),
+    ("Surfaces", "surfaces", f"""
 <section class="block"><h2>Four surfaces, one attention</h2>
-<div class="grid">{surfaces_html}</div></section>
+<div class="grid">{surfaces_html}</div></section>""", True),
+    ("Principles", "principles", f"""
 <section class="block"><h2>Design principles</h2>
-<div class="grid">{principles_html}</div></section>
+<div class="grid">{principles_html}</div></section>""", True),
+    ("Built", "built", f"""
 <section class="block"><h2>What is built</h2>
 <ul class="facts">{built_html}</ul>
 <p class="status">{E(im['status'])}</p>
 <p class="links">{links_html}<a href="../">← All selected work</a></p>
-</section>
-""" + site_footer("../../")
+</section>""", True),
+]
+if WORLD:
+    immersia_html = assemble_world("../../", "work",
+        work_head(f"Immersia — case study · {D['name']}", im["summary"],
+                  WORK_URL + "immersia/", im_ld, "../../"), im_sections)
+else:
+    immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
+                               WORK_URL + "immersia/", im_ld, "../../") + "".join(
+        html for _l, _i, html, _w in im_sections) + site_footer("../../")
 (HERE / "work" / "immersia").mkdir(exist_ok=True)
 (HERE / "work" / "immersia" / "index.html").write_text(immersia_html)
 
