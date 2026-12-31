@@ -58,6 +58,7 @@ check(pal == {"accent": "#d8b25c", "bg": "#000000", "bg-soft": "#0a0a0a",
 check(D["design"]["color"]["light"] == pal, "D9: light scheme must equal dark (dark everywhere)")
 check(all("Archivo" in f for f in D["design"]["font"].values()), "D9: Archivo only")
 check(D["splat"]["grade"].get("grayscale") == 1, "D9: splat grade must be grayscale")
+check(D["background"]["mode"] == "sprite" and not D["splat"]["enabled"], "v6: sprite background, splat off")
 css = (HERE / "assets/site.css").read_text()
 check("color-scheme:dark" in css and "color-scheme:light" not in css, "D9: color-scheme dark only")
 check("grayscale(1)" in css, "D9: B&W grade / portrait missing in CSS")
@@ -111,3 +112,16 @@ check(all(p["url"].startswith("http") for p in D.get("press", [])), "v5: press u
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v5 additions")
+
+# v6: video background scrubbed by scroll; no splat/gsplat loaded; poster
+# fallback present; CV loads no media; honest AI credit in footer.
+for rel in ["index.html","work/index.html","press/index.html","contact/index.html"]:
+    t=(HERE/rel).read_text()
+    check("ny-night-sprite.webp" in t and "ny-night-poster.jpg" in t, f"v6: {rel} missing sprite/poster")
+    check("gsplat" not in t and "chapel-nave" not in t, f"v6: {rel} still loads splat")
+    check("AI-generated night walk" in t, f"v6: {rel} missing honest place credit")
+check('ny-night' not in cv and 'class="world-media"' not in cv, 'v6: CV must load no background media')
+check("Scroll to walk through the space" in home, "v6: hint must say walk")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v6 additions")

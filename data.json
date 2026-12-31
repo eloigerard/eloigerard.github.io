@@ -561,7 +561,7 @@
   ]
  },
  "splat": {
-  "enabled": true,
+  "enabled": false,
   "lib": "https://esm.sh/gsplat@1.2.9",
   "url": "assets/chapel-nave.splat",
   "note": "SPIKE 'the site inside the splat' (Eloi, 2026-12-31): the home page lives by default inside a Gaussian-splat chapel nave; DOM panels stay the real site, scroll drives the camera down the nave, horizontal scroll moves laterally. Interior = 'chapel-nave' from charter-worlds/demo-showcase (Hugging Face dataset, MIT; manifest lists the asset as Apache-2.0, commercialUseAllowed true; original MIT/CC0 procedural Gothic scene). Source .spz 2,514,757 B, 149,996 gaussians; converted SPZ -> PLY with @playcanvas/splat-transform, then PLY -> .splat (32 B/gaussian), outlier-cropped: 149,238 gaussians, 4,775,616 B, self-hosted in assets/. Loaded deferred after first paint; save-data / slow connection / no WebGL2 / reduced-motion keep the flat site. Set enabled=false to return to the flat home without touching HTML.",
@@ -725,5 +725,35 @@
    "url": "https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg",
    "text": "Showreels and 360° films from the Shanghai studio: Bhutan, Thomas Cook, Anna and the brand campaigns."
   }
- ]
+ ],
+ "background": {
+  "enabled": true,
+  "mode": "sprite",
+  "default_city": "new-york",
+  "note": "v6 prototype (Eloi 2026-12-31): AI night-street walk scrubbed by scroll; one street per menu city planned (Brussels, Shanghai, Los Angeles, New York), prototype validates NY on every non-CV page first. Source 10s 1280x720 generated video. Web asset chosen at measurement: single WebP sprite, 60 frames at 6fps, 960x540 each, D9 grade baked (grayscale, contrast 1.10, brightness -0.10), 1,361,918 B + poster 30,496 B. Video scrub rejected after measurement on Eloi's Mac: H.264 GOP6 960x540 was 1,765,663 B but seeks took seconds in Chrome headless on the saturated Mac; sprite frame swap is instant and lighter. CV stays solid, no media. Splat config kept, enabled=false, not loaded.",
+  "cities": {
+   "new-york": {
+    "label": "New York",
+    "poster": "assets/ny-night-poster.jpg",
+    "duration": 10,
+    "credit": "Background: an AI-generated night walk through a New York street, graded black-and-white; scrolling walks it, station by station. The text is the site; the street is only where it stands.",
+    "sprite": "assets/ny-night-sprite.webp",
+    "frames": 60,
+    "cols": 5,
+    "rows": 12,
+    "frame_width": 960,
+    "frame_height": 540
+   }
+  },
+  "page_city": {
+   "home": "new-york",
+   "work": "new-york",
+   "press": "new-york",
+   "expertise": "new-york",
+   "recognition": "new-york",
+   "education": "new-york",
+   "contact": "new-york",
+   "cv": null
+  }
+ }
 }

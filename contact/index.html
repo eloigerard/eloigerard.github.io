@@ -44,8 +44,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVK3MP8W"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) --><div class="world-bg" id="world-bg" aria-hidden="true"></div><div class="world-veil" aria-hidden="true"></div><main>
-<nav class="station-nav" aria-label="Site and stations"><a class="nav-brand" href="../">Eloi Gerard</a><span class="nav-group"><a href="../">Home</a></span><span class="nav-group"><a href="../work/">Work</a></span><span class="nav-group"><a href="../press/">Press</a></span><span class="nav-group"><a href="../cv/">CV</a></span><span class="nav-group"><a href="../expertise/">Expertise</a></span><span class="nav-group"><a href="../recognition/">Recognition</a></span><span class="nav-group"><a href="../education/">Education</a></span><span class="nav-group"><a href="../contact/" aria-current="page">Contact</a><span class="nav-sub"><button type="button" data-station="0" aria-current="true">Contact</button><button type="button" data-station="1" aria-current="false">Elsewhere</button><button type="button" data-station="2" aria-current="false">For agents</button><button type="button" data-station="3" aria-current="false">Disclosure</button></span></span></nav><p class="world-hint" aria-hidden="true">Scroll to move through the space · drag to look around</p><section class="station" id="station-contact" aria-label="Contact"><div class="panel">
+<!-- End Google Tag Manager (noscript) --><div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media"><img src="../assets/ny-night-poster.jpg" alt=""><canvas></canvas></div></div><div class="world-veil" aria-hidden="true"></div><main>
+<nav class="station-nav" aria-label="Site and stations"><a class="nav-brand" href="../">Eloi Gerard</a><span class="nav-group"><a href="../">Home</a></span><span class="nav-group"><a href="../work/">Work</a></span><span class="nav-group"><a href="../press/">Press</a></span><span class="nav-group"><a href="../cv/">CV</a></span><span class="nav-group"><a href="../expertise/">Expertise</a></span><span class="nav-group"><a href="../recognition/">Recognition</a></span><span class="nav-group"><a href="../education/">Education</a></span><span class="nav-group"><a href="../contact/" aria-current="page">Contact</a><span class="nav-sub"><button type="button" data-station="0" aria-current="true">Contact</button><button type="button" data-station="1" aria-current="false">Elsewhere</button><button type="button" data-station="2" aria-current="false">For agents</button><button type="button" data-station="3" aria-current="false">Disclosure</button></span></span></nav><p class="world-hint" aria-hidden="true">Scroll to walk through the space · drag to look around</p><section class="station" id="station-contact" aria-label="Contact"><div class="panel">
 <section class="page-hero hero-grid">
 <div>
 <p class="eyebrow">Contact · New York</p>
@@ -96,7 +96,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a href="https://eloi-mcp.citylayertours-site.workers.dev/"><code>MCP endpoint</code></a>
 <a href="../sitemap.xml"><code>sitemap.xml</code></a>
 </nav>
-<p>Environment: ‘chapel-nave’ Gaussian splat from charter-worlds/demo-showcase (Hugging Face; dataset MIT, asset Apache-2.0, commercial use allowed) — an original procedural Gothic scene, converted and self-hosted. The text is the site; the splat is only the room it stands in.</p>
+<p>Background: an AI-generated night walk through a New York street, graded black-and-white; scrolling walks it, station by station. The text is the site; the street is only where it stands.</p>
 </footer></div></section>
 </main>
 <script>
@@ -116,13 +116,13 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
 </script><script>
 (function () {
   'use strict';
-  var CFG = {"lib": "https://esm.sh/gsplat@1.2.9", "url": "../assets/chapel-nave.splat", "lookDir": [-0.12, 0.0, -1], "pathStart": 0.62, "pathEnd": 0.38, "lateralMax": 0.16, "eyeHeight": 0.08, "next": "", "prev": "../education/#last"};
+  var CFG = {"video": "", "sprite": "../assets/ny-night-sprite.webp", "frames": 60, "cols": 5, "fw": 960, "fh": 540, "duration": 10, "lib": "", "url": "", "next": "", "prev": "../education/#last"};
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var stations = Array.prototype.slice.call(document.querySelectorAll('.station'));
   var panels = stations.map(function (s) { return s.querySelector('.panel'); });
   var navBtns = Array.prototype.slice.call(document.querySelectorAll('.station-nav button[data-station]'));
   var progress = 0, lateral = 0, lateralTarget = 0;
-  var lookYaw = 0, lookPitch = 0, lookYawT = 0, lookPitchT = 0, dragging = false;
+  var parX = 0, parY = 0, parXT = 0, parYT = 0, dragging = false;
   var current = 0, paging = false, pageAnim = 0, wheelAcc = 0, wheelLockUntil = 0;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -254,79 +254,74 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
     if (!dragging) return;
     dragMoved += Math.abs(e.clientX - dragX) + Math.abs(e.clientY - dragY);
     if (dragMoved < 4) return;
-    lookYawT = clamp(lookYawT + (e.clientX - dragX) * 0.0016, -0.5, 0.5);
-    lookPitchT = clamp(lookPitchT + (e.clientY - dragY) * 0.0011, -0.24, 0.24);
+    parXT = clamp(parXT + (e.clientX - dragX) * 0.06, -18, 18);
+    parYT = clamp(parYT + (e.clientY - dragY) * 0.04, -10, 10);
     dragX = e.clientX; dragY = e.clientY;
   });
   ['pointerup', 'pointercancel'].forEach(function (t) {
     addEventListener(t, function () { dragging = false; document.body.classList.remove('world-dragging'); });
   });
 
-  /* Progressive world load: info first, ambiance after. */
+  /* v6: night-street video scrubbed by scroll. Cards + poster first,
+     video deferred; reduced-motion / save-data / 2G keep the graded poster.
+     The video never plays: paging walks it, station = segment of time. */
   var conn = navigator.connection || {};
   var slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
-  var okgl = false;
-  try { okgl = !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { okgl = false; }
-  if (reduce || slow || !okgl || !CFG || !CFG.url || document.body.classList.contains('world-solid')) return; /* flat panels, zero loss */
-
-  function start() {
-    import(CFG.lib).then(function (SPLAT) { return boot(SPLAT); }).catch(function () { /* stay flat */ });
+  var media = document.querySelector('.world-media');
+  var vid = media && media.querySelector('video');
+  var dispT = 0, vidReady = false, spriteReady = false, spriteImg = null, lastFrame = -1;
+  var canvas = media && media.querySelector('canvas');
+  function drawFrame(f) {
+    if (!canvas || f === lastFrame) return; lastFrame = f;
+    var dpr = Math.min(devicePixelRatio || 1, 1.5);
+    var W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; lastFrame = f; }
+    var sx = (f % CFG.cols) * CFG.fw, sy = Math.floor(f / CFG.cols) * CFG.fh;
+    var scale = Math.max(W / CFG.fw, H / CFG.fh);
+    var dw = CFG.fw * scale, dh = CFG.fh * scale;
+    var dx = (W - dw) * 0.62, dy = (H - dh) * 0.5;
+    canvas.getContext('2d').drawImage(spriteImg, sx, sy, CFG.fw, CFG.fh, dx, dy, dw, dh);
   }
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
-  else addEventListener('load', function () { setTimeout(start, 350); });
-
-  function boot(SPLAT) {
-    var host = document.getElementById('world-bg');
-    var renderer = new SPLAT.WebGLRenderer();
-    host.appendChild(renderer.canvas);
-    var scene = new SPLAT.Scene();
-    var camera = new SPLAT.Camera();
-    function size() {
-      var dpr = Math.min(devicePixelRatio || 1, 1.5);
-      var w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
-      renderer.setSize(w, h); camera.data.setSize(w, h);
-      var aspect = innerWidth / innerHeight;
-      var fovY = aspect < 1 ? 1.02 : 0.86;
-      camera.data.fy = (h / 2) / Math.tan(fovY / 2);
-      camera.data.fx = camera.data.fy;
-      camera.data.near = 0.08; camera.data.far = 80;
+  function targetT() { return progress * Math.max(0, (CFG.duration || 10) - 0.08); }
+  function tick() {
+    if (document.hidden) return;
+    lateral += (lateralTarget - lateral) * 0.06;
+    if (!dragging) { parXT *= 0.96; parYT *= 0.96; }
+    parX += ((parXT + lateral * 14) - parX) * 0.08;
+    parY += (parYT - parY) * 0.08;
+    if (media) media.style.transform = 'translate(' + parX.toFixed(1) + 'px,' + parY.toFixed(1) + 'px) scale(1.04)';
+    dispT = targetT(); /* paging animation already eases progress: frame tracks scroll */
+    if (spriteReady) drawFrame(Math.round(progress * (CFG.frames - 1)));
+    if (vidReady && vid && !vid.seeking && Math.abs(vid.currentTime - dispT) > 0.03) {
+      try { vid.currentTime = dispT; } catch (e) { /* not seekable yet */ }
     }
-    size(); addEventListener('resize', size);
-    return SPLAT.Loader.LoadAsync(CFG.url, scene).then(function (splat) {
-      var b = splat.bounds, center = b.center(), sz = b.size();
-      var half = new SPLAT.Vector3(Math.abs(sz.x) / 2, Math.abs(sz.y) / 2, Math.abs(sz.z) / 2);
-      var ld = CFG.lookDir || [0, 0, -1];
-      var fwd = new SPLAT.Vector3(ld[0], ld[1], ld[2]).normalize();
-      var right = fwd.clone().cross(new SPLAT.Vector3(0, 1, 0)).normalize();
-      var hd = Math.min(half.x, half.z);
-      var eye = center.y + (CFG.eyeHeight || 0) * half.y;
-      var camPos = null;
-      document.body.classList.add('world-on');
-      (function loop() {
-        requestAnimationFrame(loop);
-        if (document.hidden) return;
-        lateral += (lateralTarget - lateral) * 0.06;
-        if (!dragging) { lookYawT *= 0.985; lookPitchT *= 0.985; }
-        lookYaw += (lookYawT - lookYaw) * 0.08;
-        lookPitch += (lookPitchT - lookPitch) * 0.08;
-        var along = (-CFG.pathStart + progress * (CFG.pathStart + CFG.pathEnd)) * hd;
-        var target = center.clone()
-          .add(fwd.clone().multiply(along))
-          .add(right.clone().multiply(lateral * CFG.lateralMax * half.x * 2));
-        target = new SPLAT.Vector3(target.x, eye, target.z);
-        if (!camPos) camPos = target.clone();
-        camPos = camPos.lerp(target, 0.07);
-        camera.position = camPos;
-        /* Yaw around world Y, then pitch around local X: no roll ever,
-           ceiling stays up (gsplat LookRotation is shortest-arc = roll). */
-        var qYaw = SPLAT.Quaternion.FromAxisAngle(new SPLAT.Vector3(0, 1, 0),
-          Math.atan2(fwd.x, fwd.z) + lookYaw);
-        var qPitch = SPLAT.Quaternion.FromAxisAngle(new SPLAT.Vector3(1, 0, 0), lookPitch);
-        camera.rotation = qYaw.multiply(qPitch);
-        renderer.render(scene, camera);
-      })();
-    });
   }
+  (function loop() { requestAnimationFrame(loop); tick(); })();
+  setInterval(tick, 120); /* scrub survives rAF throttling */
+  addEventListener('scroll', tick, { passive: true });
+  if (reduce || slow || document.body.classList.contains('world-solid')) return;
+  if (CFG.sprite) {
+    var loadSprite = function () {
+      spriteImg = new Image();
+      spriteImg.onload = function () { spriteReady = true; lastFrame = -1; tick();
+        document.body.classList.add('world-on'); };
+      spriteImg.src = CFG.sprite;
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(loadSprite, { timeout: 2500 });
+    else addEventListener('load', function () { setTimeout(loadSprite, 350); });
+    return;
+  }
+  if (!CFG.video || !vid) return;
+  function startVideo() {
+    vid.addEventListener('canplay', function () {
+      vidReady = true; dispT = targetT();
+      try { vid.currentTime = dispT; } catch (e) {}
+      document.body.classList.add('world-on');
+    }, { once: true });
+    vid.src = CFG.video; vid.load();
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(startVideo, { timeout: 2500 });
+  else addEventListener('load', function () { setTimeout(startVideo, 350); });
 })();
 </script>
 

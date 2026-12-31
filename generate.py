@@ -233,7 +233,13 @@ MOTION_JS = ""  # D7: no ambient audio; signature is typographic/diagrammatic
 # after first paint; save-data / slow / no-WebGL2 / reduced-motion keep the flat
 # site with zero information loss. data.json "splat".enabled=false removes it all.
 SPLAT = D.get("splat", {})
-WORLD = bool(SPLAT.get("enabled"))
+# v6 (Eloi 2026-12-31): background = AI night-street video scrubbed by scroll,
+# one street per menu city later (Brussels/Shanghai/LA/NY); prototype = NY on
+# every non-CV page. Splat code/config kept behind its flag, not loaded.
+BG = D.get("background", {})
+BG_CITY = BG.get("cities", {}).get(BG.get("default_city", ""), {})
+BG_VIDEO = BG.get("enabled") and BG.get("mode") in ("video", "sprite") and (BG_CITY.get("video") or BG_CITY.get("sprite"))
+WORLD = bool(BG_VIDEO or SPLAT.get("enabled"))
 _g = SPLAT.get("grade", {})
 _grade = ("filter:grayscale(%s) sepia(%s) saturate(%s) contrast(%s) brightness(%s);"
           % (_g.get("grayscale", 0), _g.get("sepia", 0), _g.get("saturate", 1),
@@ -246,6 +252,11 @@ body.world{background:var(--color-bg)}
 background:linear-gradient(180deg,var(--color-bg-soft),var(--color-bg))}
 .world-bg canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease;__GRADE__}
 body.world-on .world-bg canvas{opacity:1}
+.world-media{position:absolute;inset:-3%;will-change:transform}
+.world-media img,.world-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+.world-media video,.world-media canvas{opacity:0;transition:opacity 1.2s ease}
+body.world-on .world-media video,body.world-on .world-media canvas{opacity:1}
+.world-media canvas{position:absolute;inset:0;width:100%;height:100%}
 .world-veil{position:fixed;inset:0;z-index:1;pointer-events:none;
 background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 30%),color-mix(in oklab,var(--color-bg),transparent 62%) 30%,color-mix(in oklab,var(--color-bg),transparent 62%) 70%,color-mix(in oklab,var(--color-bg),transparent 25%))}
 body.world main{position:relative;z-index:2;max-width:none;padding:0}
@@ -345,7 +356,7 @@ body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:n
 body.world-solid{background:var(--color-bg)}
 body.world-solid .world-bg,body.world-solid .world-veil{display:none}
 body.world-solid .panel{background:var(--color-bg-soft)}
-@media(prefers-reduced-motion:reduce){.world-bg canvas{transition:none}
+@media(prefers-reduced-motion:reduce){.world-bg canvas,.world-media video{transition:none}
 html:has(body.world){scroll-snap-type:none}}
 @media print{html:has(body.world){scroll-snap-type:none}
 .world-bg,.world-veil,.station-nav,.world-hint,.site-footer{display:none!important}
@@ -356,14 +367,16 @@ backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);ma
 .print-only{display:block}}
 """.replace("__GRADE__", _grade)) if WORLD else ""
 
-def world_js(prefix="", next_url="", prev_url=""):
+def world_js(prefix="", next_url="", prev_url="", solid=False):
     if not WORLD:
         return ""
     cfg = json.dumps({
-        "lib": SPLAT.get("lib", "https://esm.sh/gsplat@1.2.9"),
-        "url": prefix + SPLAT.get("url", ""), "lookDir": SPLAT.get("lookDir", [0, 0, -1]),
-        "pathStart": SPLAT.get("pathStart", 0.62), "pathEnd": SPLAT.get("pathEnd", 0.38),
-        "lateralMax": SPLAT.get("lateralMax", 0.16), "eyeHeight": SPLAT.get("eyeHeight", 0.08),
+        "video": (prefix + BG_CITY.get("video", "")) if (BG_VIDEO and not solid and BG_CITY.get("video")) else "",
+        "sprite": (prefix + BG_CITY.get("sprite", "")) if (BG_VIDEO and not solid and BG_CITY.get("sprite")) else "",
+        "frames": BG_CITY.get("frames", 60), "cols": BG_CITY.get("cols", 5),
+        "fw": BG_CITY.get("frame_width", 960), "fh": BG_CITY.get("frame_height", 540),
+        "duration": BG_CITY.get("duration", 10),
+        "lib": "" if BG_VIDEO else SPLAT.get("lib", ""), "url": "" if BG_VIDEO else prefix + SPLAT.get("url", ""),
         "next": next_url, "prev": prev_url,
     })
     return """<script>
@@ -375,7 +388,7 @@ def world_js(prefix="", next_url="", prev_url=""):
   var panels = stations.map(function (s) { return s.querySelector('.panel'); });
   var navBtns = Array.prototype.slice.call(document.querySelectorAll('.station-nav button[data-station]'));
   var progress = 0, lateral = 0, lateralTarget = 0;
-  var lookYaw = 0, lookPitch = 0, lookYawT = 0, lookPitchT = 0, dragging = false;
+  var parX = 0, parY = 0, parXT = 0, parYT = 0, dragging = false;
   var current = 0, paging = false, pageAnim = 0, wheelAcc = 0, wheelLockUntil = 0;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -507,79 +520,74 @@ def world_js(prefix="", next_url="", prev_url=""):
     if (!dragging) return;
     dragMoved += Math.abs(e.clientX - dragX) + Math.abs(e.clientY - dragY);
     if (dragMoved < 4) return;
-    lookYawT = clamp(lookYawT + (e.clientX - dragX) * 0.0016, -0.5, 0.5);
-    lookPitchT = clamp(lookPitchT + (e.clientY - dragY) * 0.0011, -0.24, 0.24);
+    parXT = clamp(parXT + (e.clientX - dragX) * 0.06, -18, 18);
+    parYT = clamp(parYT + (e.clientY - dragY) * 0.04, -10, 10);
     dragX = e.clientX; dragY = e.clientY;
   });
   ['pointerup', 'pointercancel'].forEach(function (t) {
     addEventListener(t, function () { dragging = false; document.body.classList.remove('world-dragging'); });
   });
 
-  /* Progressive world load: info first, ambiance after. */
+  /* v6: night-street video scrubbed by scroll. Cards + poster first,
+     video deferred; reduced-motion / save-data / 2G keep the graded poster.
+     The video never plays: paging walks it, station = segment of time. */
   var conn = navigator.connection || {};
   var slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
-  var okgl = false;
-  try { okgl = !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { okgl = false; }
-  if (reduce || slow || !okgl || !CFG || !CFG.url || document.body.classList.contains('world-solid')) return; /* flat panels, zero loss */
-
-  function start() {
-    import(CFG.lib).then(function (SPLAT) { return boot(SPLAT); }).catch(function () { /* stay flat */ });
+  var media = document.querySelector('.world-media');
+  var vid = media && media.querySelector('video');
+  var dispT = 0, vidReady = false, spriteReady = false, spriteImg = null, lastFrame = -1;
+  var canvas = media && media.querySelector('canvas');
+  function drawFrame(f) {
+    if (!canvas || f === lastFrame) return; lastFrame = f;
+    var dpr = Math.min(devicePixelRatio || 1, 1.5);
+    var W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; lastFrame = f; }
+    var sx = (f % CFG.cols) * CFG.fw, sy = Math.floor(f / CFG.cols) * CFG.fh;
+    var scale = Math.max(W / CFG.fw, H / CFG.fh);
+    var dw = CFG.fw * scale, dh = CFG.fh * scale;
+    var dx = (W - dw) * 0.62, dy = (H - dh) * 0.5;
+    canvas.getContext('2d').drawImage(spriteImg, sx, sy, CFG.fw, CFG.fh, dx, dy, dw, dh);
   }
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
-  else addEventListener('load', function () { setTimeout(start, 350); });
-
-  function boot(SPLAT) {
-    var host = document.getElementById('world-bg');
-    var renderer = new SPLAT.WebGLRenderer();
-    host.appendChild(renderer.canvas);
-    var scene = new SPLAT.Scene();
-    var camera = new SPLAT.Camera();
-    function size() {
-      var dpr = Math.min(devicePixelRatio || 1, 1.5);
-      var w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
-      renderer.setSize(w, h); camera.data.setSize(w, h);
-      var aspect = innerWidth / innerHeight;
-      var fovY = aspect < 1 ? 1.02 : 0.86;
-      camera.data.fy = (h / 2) / Math.tan(fovY / 2);
-      camera.data.fx = camera.data.fy;
-      camera.data.near = 0.08; camera.data.far = 80;
+  function targetT() { return progress * Math.max(0, (CFG.duration || 10) - 0.08); }
+  function tick() {
+    if (document.hidden) return;
+    lateral += (lateralTarget - lateral) * 0.06;
+    if (!dragging) { parXT *= 0.96; parYT *= 0.96; }
+    parX += ((parXT + lateral * 14) - parX) * 0.08;
+    parY += (parYT - parY) * 0.08;
+    if (media) media.style.transform = 'translate(' + parX.toFixed(1) + 'px,' + parY.toFixed(1) + 'px) scale(1.04)';
+    dispT = targetT(); /* paging animation already eases progress: frame tracks scroll */
+    if (spriteReady) drawFrame(Math.round(progress * (CFG.frames - 1)));
+    if (vidReady && vid && !vid.seeking && Math.abs(vid.currentTime - dispT) > 0.03) {
+      try { vid.currentTime = dispT; } catch (e) { /* not seekable yet */ }
     }
-    size(); addEventListener('resize', size);
-    return SPLAT.Loader.LoadAsync(CFG.url, scene).then(function (splat) {
-      var b = splat.bounds, center = b.center(), sz = b.size();
-      var half = new SPLAT.Vector3(Math.abs(sz.x) / 2, Math.abs(sz.y) / 2, Math.abs(sz.z) / 2);
-      var ld = CFG.lookDir || [0, 0, -1];
-      var fwd = new SPLAT.Vector3(ld[0], ld[1], ld[2]).normalize();
-      var right = fwd.clone().cross(new SPLAT.Vector3(0, 1, 0)).normalize();
-      var hd = Math.min(half.x, half.z);
-      var eye = center.y + (CFG.eyeHeight || 0) * half.y;
-      var camPos = null;
-      document.body.classList.add('world-on');
-      (function loop() {
-        requestAnimationFrame(loop);
-        if (document.hidden) return;
-        lateral += (lateralTarget - lateral) * 0.06;
-        if (!dragging) { lookYawT *= 0.985; lookPitchT *= 0.985; }
-        lookYaw += (lookYawT - lookYaw) * 0.08;
-        lookPitch += (lookPitchT - lookPitch) * 0.08;
-        var along = (-CFG.pathStart + progress * (CFG.pathStart + CFG.pathEnd)) * hd;
-        var target = center.clone()
-          .add(fwd.clone().multiply(along))
-          .add(right.clone().multiply(lateral * CFG.lateralMax * half.x * 2));
-        target = new SPLAT.Vector3(target.x, eye, target.z);
-        if (!camPos) camPos = target.clone();
-        camPos = camPos.lerp(target, 0.07);
-        camera.position = camPos;
-        /* Yaw around world Y, then pitch around local X: no roll ever,
-           ceiling stays up (gsplat LookRotation is shortest-arc = roll). */
-        var qYaw = SPLAT.Quaternion.FromAxisAngle(new SPLAT.Vector3(0, 1, 0),
-          Math.atan2(fwd.x, fwd.z) + lookYaw);
-        var qPitch = SPLAT.Quaternion.FromAxisAngle(new SPLAT.Vector3(1, 0, 0), lookPitch);
-        camera.rotation = qYaw.multiply(qPitch);
-        renderer.render(scene, camera);
-      })();
-    });
   }
+  (function loop() { requestAnimationFrame(loop); tick(); })();
+  setInterval(tick, 120); /* scrub survives rAF throttling */
+  addEventListener('scroll', tick, { passive: true });
+  if (reduce || slow || document.body.classList.contains('world-solid')) return;
+  if (CFG.sprite) {
+    var loadSprite = function () {
+      spriteImg = new Image();
+      spriteImg.onload = function () { spriteReady = true; lastFrame = -1; tick();
+        document.body.classList.add('world-on'); };
+      spriteImg.src = CFG.sprite;
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(loadSprite, { timeout: 2500 });
+    else addEventListener('load', function () { setTimeout(loadSprite, 350); });
+    return;
+  }
+  if (!CFG.video || !vid) return;
+  function startVideo() {
+    vid.addEventListener('canplay', function () {
+      vidReady = true; dispT = targetT();
+      try { vid.currentTime = dispT; } catch (e) {}
+      document.body.classList.add('world-on');
+    }, { once: true });
+    vid.src = CFG.video; vid.load();
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(startVideo, { timeout: 2500 });
+  else addEventListener('load', function () { setTimeout(startVideo, 350); });
 })();
 </script>
 """.replace("__CFG__", cfg)
@@ -618,9 +626,9 @@ def site_header(prefix, current):
     return (f'<header class="top"><a class="brand" href="{prefix or "./"}">{E(D["name"])}</a>'
             f'<nav aria-label="Site">{"".join(links)}</nav></header>')
 
-def footer_html(prefix):
+def footer_html(prefix, solid=False):
     """Discreet footer: machine-readable detail, legal minimum, place credit."""
-    credit = f"<p>{E(D['splat']['credit'])}</p>" if WORLD and D.get("splat", {}).get("credit") else ""
+    credit = f"<p>{E(BG_CITY['credit'])}</p>" if (BG_VIDEO and not solid and BG_CITY.get('credit')) else (f"<p>{E(D['splat']['credit'])}</p>" if WORLD and D.get('splat', {}).get('credit') else "")
     return f"""<footer class="site-footer">
 <p>{E(D['footer']['note'])}</p>
 <nav aria-label="Machine-readable">
@@ -701,7 +709,7 @@ def world_nav(prefix, page, sections, extra_sub=()):
     return (f'<nav class="station-nav" aria-label="Site and stations">'
             f'<a class="nav-brand" href="{prefix or "./"}">{E(D["name"])}</a>'
             + "".join(groups) + '</nav>'
-            '<p class="world-hint" aria-hidden="true">Scroll to move through the space · drag to look around</p>')
+            '<p class="world-hint" aria-hidden="true">Scroll to walk through the space · drag to look around</p>')
 
 def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra_sub=()):
     """sections: [(label, id, html, wide[, group])]. The discreet footer rides
@@ -711,11 +719,11 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
         label, sid, html, wide = sec[:4]
         grp = sec[4] if len(sec) > 4 else None
         cls = "panel panel--wide" if wide else "panel"
-        foot = footer_html(prefix) if i == len(sections) - 1 else ""
+        foot = footer_html(prefix, solid=(page == "cv")) if i == len(sections) - 1 else ""
         gattr = f' data-group="{E(grp)}"' if grp else ""
         body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}"{gattr}>'
                  f'<div class="{cls}">{html}{foot}</div></section>\n')
-    body += closing_scripts(extra_script=world_js(prefix, next_url, prev_url))
+    body += closing_scripts(extra_script=world_js(prefix, next_url, prev_url, solid=(page == "cv")))
     return head + body
 
 def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_class="", next_href=""):
@@ -724,8 +732,16 @@ def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_cl
     body_gtm = _gtm_body if GTM else ""
     sc = D.get("analytics", {}).get("sc_verification", "")
     body_open = f'<body class="{body_class}">' if body_class else '<body>'
-    world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"></div>'
-                  '<div class="world-veil" aria-hidden="true"></div>') if body_class.startswith('world') else ''
+    if body_class.startswith('world') and 'world-solid' not in body_class and BG_VIDEO:
+        world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media">'
+                      f'<img src="{prefix}{BG_CITY["poster"]}" alt="">'
+                      + ('<canvas></canvas>' if BG_CITY.get('sprite') else '')
+                      + '</div></div><div class="world-veil" aria-hidden="true"></div>')
+    elif body_class.startswith('world'):
+        world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"></div>'
+                      '<div class="world-veil" aria-hidden="true"></div>')
+    else:
+        world_host = ''
     sc_meta = f'<meta name="google-site-verification" content="{E(sc)}">\n' if sc else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
