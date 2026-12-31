@@ -44,7 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVK3MP8W"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) --><div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media"><img alt="" decoding="async" fetchpriority="low" style="object-position:58% 42%"></div></div><div class="world-veil" aria-hidden="true"></div><main>
+<!-- End Google Tag Manager (noscript) --><div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media" style="--bg-presence:0.94"><img alt="" decoding="async" fetchpriority="low" style="object-position:58% 42%"></div></div><div class="world-veil" aria-hidden="true"></div><main>
 <nav class="station-nav" aria-label="Site and stations"><a class="nav-brand" href="../">Eloi Gerard</a><span class="nav-group"><a href="../">Home</a></span><span class="nav-group"><a href="../work/">Work</a></span><span class="nav-group"><a href="../press/">Press</a></span><span class="nav-group"><a href="../cv/">CV</a></span><span class="nav-group"><a href="../expertise/">Expertise</a></span><span class="nav-group"><a href="../recognition/" aria-current="page">Recognition</a><span class="nav-sub"><button type="button" data-station="0" aria-current="true">Recognition</button><span class="nav-group2" data-group="Affiliations"><button type="button" class="nav-subhead" data-station="1" aria-current="false">Affiliations</button><span class="nav-subsub"><button type="button" data-station="1" aria-current="false">Television Academy</button><button type="button" data-station="2" aria-current="false">XR-Story</button></span></span><span class="nav-group2" data-group="Awards"><button type="button" class="nav-subhead" data-station="3" aria-current="false">Awards</button><span class="nav-subsub"><button type="button" data-station="3" aria-current="false">Under the Skin</button><button type="button" data-station="4" aria-current="false">Best Experience Design, FIVARS Los Angeles 2021</button><button type="button" data-station="5" aria-current="false">Best VR Travel Documentary, Golden Duo Awards 2016</button></span></span></span></span><span class="nav-group"><a href="../education/">Education</a></span><span class="nav-group"><a href="../contact/">Contact</a></span></nav><section class="station" id="station-recognition" aria-label="Recognition"><div class="panel panel--wide">
 <section class="page-hero page-hero--interior">
 <p class="eyebrow">Recognition</p>
@@ -108,7 +108,7 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
 </script><script>
 (function () {
   'use strict';
-  var CFG = {"photo": "../assets/recognition-brussels.webp", "drift": 10, "video": "", "sprite": "", "frames": 60, "cols": 5, "fw": 960, "fh": 540, "duration": 10, "lib": "", "url": "", "next": "../education/", "prev": "../expertise/#last"};
+  var CFG = {"photo": "../assets/recognition-brussels.webp", "drift": 10, "transition": {"mode": "advance", "duration_ms": 620, "incoming_scale": 0.84, "outgoing_scale": 1.16, "background_plunge": 0.14, "anchors": [[62, 46], [50, 44], [40, 46], [50, 42], [60, 48], [46, 44]], "note": "One anchor per station, cycling: successive geographic points along the place. Forward = plunge in, card emerges at the anchor; backward = exact reverse. Reduced motion = simple fade."}, "video": "", "sprite": "", "frames": 60, "cols": 5, "fw": 960, "fh": 540, "duration": 10, "lib": "", "url": "", "next": "../education/", "prev": "../expertise/#last"};
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var stations = Array.prototype.slice.call(document.querySelectorAll('.station'));
   var panels = stations.map(function (s) { return s.querySelector('.panel'); });
@@ -120,31 +120,36 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function stationY(i) { return stations[i] ? stations[i].offsetTop : 0; }
 
-  function onScroll() {
-    var max = document.documentElement.scrollHeight - innerHeight;
-    progress = max > 0 ? clamp(scrollY / max, 0, 1) : 0;
-    document.body.classList.toggle('world-deep', progress > 0.04);
-    var mid = innerHeight / 2, best = 0, bestD = 1e9;
-    stations.forEach(function (s, i) {
-      var r = s.getBoundingClientRect();
-      var d = (r.top + r.height / 2 - mid) / innerHeight;
-      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
-      if (!reduce && panels[i]) {
-        var ad = Math.min(Math.abs(d), 1);
-        panels[i].style.transform = 'translateY(' + (-d * 26).toFixed(1) + 'px) scale(' + (1 - ad * 0.035).toFixed(3) + ')';
-        panels[i].style.opacity = (1 - ad * 0.5).toFixed(3);
-      }
-    });
-    if (!paging) current = best;
+  /* v10: advance through the place. Stations are geographic points;
+     forward plunges the background toward the next anchor and the card
+     emerges from depth there; backward is the exact reverse. */
+  var TR = CFG.transition || {};
+  var anchors = TR.anchors && TR.anchors.length ? TR.anchors : [[50, 46]];
+  var bgProgress = 0, plunge = 0, focalX = 50, focalY = 46;
+  function anchor(i) { return anchors[((i % anchors.length) + anchors.length) % anchors.length]; }
+  function syncNav(best) {
     navBtns.forEach(function (b) { b.setAttribute('aria-current', +b.dataset.station === best ? 'true' : 'false'); });
     var grp = stations[best] && stations[best].dataset.group;
     document.querySelectorAll('.station-nav .nav-group2').forEach(function (el) {
       el.classList.toggle('open', el.dataset.group === grp); });
   }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
+  function show(i) {
+    current = i;
+    progress = stations.length > 1 ? i / (stations.length - 1) : 0;
+    bgProgress = progress; plunge = 0;
+    var a = anchor(i); focalX = a[0]; focalY = a[1];
+    stations.forEach(function (s, j) {
+      s.classList.toggle('is-current', j === i);
+      s.classList.remove('is-entering', 'is-leaving');
+      s.setAttribute('aria-hidden', j === i ? 'false' : 'true');
+      if (panels[j]) { panels[j].style.transform = ''; panels[j].style.opacity = ''; }
+    });
+    document.body.classList.toggle('world-deep', i > 0);
+    syncNav(i);
+  }
+  function onScroll() { syncNav(current); }
+  document.body.classList.add('world-stage');
 
-  /* Paging: one gesture, one station, settled cleanly. Camera follows scroll. */
   function cross(dir) {
     var url = dir > 0 ? CFG.next : CFG.prev;
     if (!url) return false;
@@ -152,24 +157,51 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
     return true;
   }
   function goTo(i) {
+    if (paging) return;
     if (i > stations.length - 1) { cross(1); return; }
     if (i < 0) { cross(-1); return; }
-    current = i;
-    var target = stationY(i);
-    if (reduce || Math.abs(target - scrollY) < 2) { scrollTo(0, target); onScroll(); return; }
+    if (i === current) { show(i); return; }
+    var from = current, dir = i > from ? 1 : -1;
+    var outS = stations[from], inS = stations[i];
+    var outP = panels[from], inP = panels[i];
+    var aFrom = anchor(from), aTo = anchor(i);
+    var pFrom = stations.length > 1 ? from / (stations.length - 1) : 0;
+    var pTo = stations.length > 1 ? i / (stations.length - 1) : 0;
+    current = i; syncNav(i);
+    inS.classList.add('is-entering'); inS.setAttribute('aria-hidden', 'false');
+    outS.classList.add('is-leaving'); outS.classList.remove('is-current');
+    if (outP) outP.style.transformOrigin = aFrom[0] + '% ' + aFrom[1] + '%';
+    if (inP) inP.style.transformOrigin = aTo[0] + '% ' + aTo[1] + '%';
     paging = true;
-    cancelAnimationFrame(pageAnim);
-    /* Snap fights multi-station jumps: off during the flight, back on landing. */
-    document.documentElement.style.scrollSnapType = 'none';
-    var startY = scrollY, t0 = performance.now();
-    var dur = Math.min(900, 480 + Math.abs(target - startY) / innerHeight * 160);
+    var dur = reduce ? 180 : (TR.duration_ms || 620) + (Math.abs(i - from) > 1 ? 110 : 0);
+    var inScale = TR.incoming_scale || 0.84, outScale = TR.outgoing_scale || 1.16;
+    var t0 = performance.now();
     (function step(t) {
       var k = clamp((t - t0) / dur, 0, 1);
       var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      scrollTo(0, startY + (target - startY) * e);
+      bgProgress = pFrom + (pTo - pFrom) * e;
+      progress = bgProgress;
+      plunge = reduce ? 0 : Math.sin(Math.PI * e);
+      focalX = aFrom[0] + (aTo[0] - aFrom[0]) * e;
+      focalY = aFrom[1] + (aTo[1] - aFrom[1]) * e;
+      if (reduce) {
+        if (outP) outP.style.opacity = (1 - e).toFixed(3);
+        if (inP) inP.style.opacity = e.toFixed(3);
+      } else if (dir > 0) {
+        /* forward: old card passed (grows, fades), new emerges from depth */
+        if (outP) { outP.style.transform = 'translateY(' + (-22 * e).toFixed(1) + 'px) scale(' + (1 + (outScale - 1) * e).toFixed(3) + ')';
+                    outP.style.opacity = (1 - e).toFixed(3); }
+        if (inP) { inP.style.transform = 'translateY(' + (30 * (1 - e)).toFixed(1) + 'px) scale(' + (inScale + (1 - inScale) * e).toFixed(3) + ')';
+                   inP.style.opacity = e.toFixed(3); }
+      } else {
+        /* backward: exact reverse — old card recedes, previous returns */
+        if (outP) { outP.style.transform = 'translateY(' + (30 * e).toFixed(1) + 'px) scale(' + (1 - (1 - inScale) * e).toFixed(3) + ')';
+                    outP.style.opacity = (1 - e).toFixed(3); }
+        if (inP) { inP.style.transform = 'translateY(' + (-22 * (1 - e)).toFixed(1) + 'px) scale(' + (outScale - (outScale - 1) * e).toFixed(3) + ')';
+                   inP.style.opacity = e.toFixed(3); }
+      }
       if (k < 1) pageAnim = requestAnimationFrame(step);
-      else { paging = false; document.documentElement.style.scrollSnapType = '';
-             wheelLockUntil = performance.now() + 180; onScroll(); }
+      else { paging = false; wheelLockUntil = performance.now() + 160; show(i); }
     })(t0);
   }
   navBtns.forEach(function (b) { b.addEventListener('click', function () { goTo(+b.dataset.station); }); });
@@ -212,14 +244,14 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
       if (st) { e.preventDefault(); goTo(stations.indexOf(st)); history.replaceState(null, '', '#' + id); }
     });
   });
-  if (location.hash === '#last' && stations.length) {
-    current = stations.length - 1; scrollTo(0, stationY(current));
-  } else if (location.hash.length > 1) {
+  var startAt = 0;
+  if (location.hash === '#last' && stations.length) startAt = stations.length - 1;
+  else if (location.hash.length > 1) {
     var el0 = document.getElementById(location.hash.slice(1));
     var st0 = el0 && el0.closest('.station');
-    if (st0) { current = stations.indexOf(st0); scrollTo(0, stationY(current)); }
+    if (st0) startAt = stations.indexOf(st0);
   }
-  onScroll();
+  show(startAt);
 
   /* Touch: swipe past the last/first station continues into the next page. */
   var touchY = null;
@@ -228,16 +260,15 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
     if (touchY === null) return;
     var dy = touchY - e.changedTouches[0].clientY;
     touchY = null;
-    if (Math.abs(dy) < 70) return;
-    if (dy > 0 && current >= stations.length - 1) cross(1);
-    else if (dy < 0 && current <= 0) cross(-1);
+    if (Math.abs(dy) < 50) return;
+    goTo(current + (dy > 0 ? 1 : -1));
   }, { passive: true });
 
   /* Drag on the environment = look around. No roll, pitch hard-bounded:
      the ceiling can never end up below. Gentle return to the station view. */
   var dragX = 0, dragY = 0, dragMoved = 0;
   addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'touch') return; /* touch swipes page via snap */
+    if (e.pointerType === 'touch') return; /* touch swipe advances one station */
     if (e.target.closest('.panel,.station-nav,a,button')) return;
     dragging = true; dragMoved = 0; dragX = e.clientX; dragY = e.clientY;
     document.body.classList.add('world-dragging'); e.preventDefault();
@@ -281,9 +312,10 @@ if (revealBtn) revealBtn.addEventListener('click', function () {
     if (!dragging) { parXT *= 0.96; parYT *= 0.96; }
     parX += ((parXT + lateral * 14) - parX) * 0.08;
     parY += (parYT - parY) * 0.08;
-    var kb = reduce ? 1.04 : 1.05 + progress * 0.09;
-    var driftX = reduce ? 0 : (progress - 0.5) * (CFG.drift || 0);
-    if (media) media.style.transform = 'translate(' + (parX + driftX).toFixed(1) + 'px,' + parY.toFixed(1) + 'px) scale(' + kb.toFixed(3) + ')';
+    var kb = reduce ? 1.04 : 1.05 + bgProgress * 0.09 + plunge * ((CFG.transition || {}).background_plunge || 0.14);
+    var driftX = reduce ? 0 : (bgProgress - 0.5) * (CFG.drift || 0);
+    var focalTX = (50 - focalX) * 1.1 * plunge, focalTY = (46 - focalY) * 0.8 * plunge;
+    if (media) media.style.transform = 'translate(' + (parX + driftX + focalTX).toFixed(1) + 'px,' + (parY + focalTY).toFixed(1) + 'px) scale(' + kb.toFixed(3) + ')';
     dispT = targetT(); /* paging animation already eases progress: frame tracks scroll */
     if (spriteReady) drawFrame(Math.round(progress * (CFG.frames - 1)));
     if (vidReady && vid && !vid.seeking && Math.abs(vid.currentTime - dispT) > 0.03) {

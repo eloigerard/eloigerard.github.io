@@ -729,7 +729,7 @@
   "background": {
     "enabled": true,
     "mode": "photo",
-    "note": "v7 (Eloi 2026-12-31): for now, the place photos already made, one per main menu; improve later (one night-street video per city planned: Brussels, Shanghai, Los Angeles, New York). Fixed photo, slow Ken Burns scrubbed by station progress, D9 deep black-and-white grade with the place kept recognisable. CV solid, zero media. v6 sprite config kept below as future_video, not loaded. Splat config kept, enabled=false, not loaded.",
+    "note": "v10 (Eloi 2026-12-31): place photos, one per main menu, CV included (reused Brooklyn brownstones, discreet presence, print stays white). Station change = advance through the place, Street-View style: background plunges toward the next station anchor, card emerges from depth at the point reached (AR-glasses feel). Improve later: night-street video per city.",
     "places": {
       "home": {
         "label": "New York",
@@ -780,7 +780,14 @@
         "drift": -12,
         "credit": "Background: an AI-generated Brooklyn brownstone street at night, graded black-and-white. The text is the site; the street is only where it stands."
       },
-      "cv": null
+      "cv": {
+        "label": "New York",
+        "image": "assets/contact-ny-brownstones.webp",
+        "position": "50% 50%",
+        "drift": -8,
+        "presence": 0.5,
+        "credit": "Background: an AI-generated Brooklyn brownstone street at night, graded black-and-white. The text is the site; the street is only where it stands."
+      }
     },
     "future_video": {
       "mode": "sprite",
@@ -810,6 +817,40 @@
         "cv": null
       },
       "note": "v6 NY sprite prototype, not loaded in v7; per-city night-street videos later."
+    },
+    "transition": {
+      "mode": "advance",
+      "duration_ms": 620,
+      "incoming_scale": 0.84,
+      "outgoing_scale": 1.16,
+      "background_plunge": 0.14,
+      "anchors": [
+        [
+          62,
+          46
+        ],
+        [
+          50,
+          44
+        ],
+        [
+          40,
+          46
+        ],
+        [
+          50,
+          42
+        ],
+        [
+          60,
+          48
+        ],
+        [
+          46,
+          44
+        ]
+      ],
+      "note": "One anchor per station, cycling: successive geographic points along the place. Forward = plunge in, card emerges at the anchor; backward = exact reverse. Reduced motion = simple fade."
     }
   }
 }

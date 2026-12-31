@@ -64,7 +64,7 @@ check("color-scheme:dark" in css and "color-scheme:light" not in css, "D9: color
 check("grayscale(1)" in css, "D9: B&W grade / portrait missing in CSS")
 check(".hero-grid img:hover" in css and "grayscale(0)" in css, "D9: portrait colour on hover missing")
 cv = (HERE / "cv/index.html").read_text()
-check("world-solid" in cv, "D9: CV must be on solid background")
+check("world world-solid" not in cv, "v10: CV must have a place background, not solid")
 for rel in outputs + ["generate.py", "data.json"]:
     text = (HERE / rel).read_text()
     for old in ["Fraunces", "Newsreader", "Schibsted"]:
@@ -131,8 +131,8 @@ for rel, (img, credit) in _places.items():
     check("ny-night-sprite" not in t and "gsplat" not in t and "chapel-nave" not in t,
           f"v7: {rel} still loads sprite/splat")
     check((HERE / "assets" / img).exists(), f"v7: asset missing {img}")
-check('class="world-media"' not in cv and ".webp" not in cv.split("world-media")[0][-2000:],
-      "v7: CV must load no background media")
+check('class="world-media"' in cv and "contact-ny-brownstones.webp" in cv,
+      "v10: CV must reuse an existing place photo")
 check("Scroll to move through the place" not in home, "v9: hint must be gone")
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
@@ -190,3 +190,35 @@ for rel in ["index.html", "work/index.html", "press/index.html", "contact/index.
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v9 additions")
+
+# v10 (Eloi 2026-12-31): CV has a background too (existing photo reused,
+# discreet presence, print stays white); station change = advance through
+# the place (Street View / AR glasses), anchors per station, no descent.
+_cv_place = D["background"]["places"].get("cv") or {}
+check(_cv_place.get("image") == D["background"]["places"]["contact"]["image"],
+      "v10: CV background must reuse an existing photo, no new asset")
+check(0 < _cv_place.get("presence", 1) < 0.8, "v10: CV presence must stay discreet")
+check("AI-generated" in cv, "v10: CV photo credit missing")
+check("print-only" in cv and ".world-bg,.world-veil" in css,
+      "v10: print CV must stay complete on white, background hidden")
+_tr = D["background"].get("transition", {})
+check(_tr.get("mode") == "advance" and 500 <= _tr.get("duration_ms", 0) <= 750,
+      "v10: advance transition config missing/out of range")
+check(len(_tr.get("anchors", [])) >= 4, "v10: station anchors missing")
+for _m in ("world-stage", "is-entering", "is-leaving"):
+    check(_m in css and _m in home, f"v10: advance stage marker {_m} missing")
+check("plunge" in home and "anchor" in home, "v10: plunge/anchor JS missing")
+check("scrollTo(0, startY" not in home, "v10: vertical-descent paging must be gone")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v10 additions")
+
+# v10 lists (Eloi): no bullet dashes, no separator rules between list items.
+check('content:"—"' not in css, "v10: bullet dash still in CSS")
+for _sel in (".facts li", ".skill-list li", ".journey li", ".plain-index li", ".index li"):
+    for _rule in re.findall(re.escape(_sel) + r"\{[^}]*\}", css):
+        check(not re.search(r"border-(top|bottom):(?!0[;}])", _rule),
+              f"v10: separator rule between list items: {_rule[:90]}")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v10 list additions")

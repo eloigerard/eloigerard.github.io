@@ -124,8 +124,8 @@ transition:transform .15s ease,box-shadow .22s ease,background .2s ease}
 button:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
 button:active{transform:translateY(0) scale(.97);box-shadow:none}
 code{font-size:.92em}
-.index{list-style:none;padding:0;margin:0;border-top:var(--border-width) solid var(--color-line)}
-.index li{border-bottom:var(--border-width) solid var(--color-line)}
+.index{list-style:none;padding:0;margin:0}
+.index li{border:0}
 .index a{display:grid;grid-template-columns:3.5rem 1fr auto;gap:1rem;align-items:baseline;
 padding:1.1rem var(--space-sm);color:var(--color-text);text-decoration:none;border-radius:8px;
 transition:background .25s ease,padding-left .25s ease}
@@ -148,9 +148,7 @@ letter-spacing:var(--tracking-meta);text-transform:uppercase}
 .project h2{font-size:var(--text-h2-lg);margin:var(--space-sm) 0 var(--space-xs);letter-spacing:var(--tracking-tight)}
 .subtitle{font-size:var(--text-subtitle);color:var(--color-accent);margin:0 0 1rem;font-style:italic}
 .facts{list-style:none;padding:0;margin:1rem 0}
-.facts li{padding:var(--space-sm) 0 var(--space-sm) 1.2rem;position:relative;
-border-top:var(--border-width) solid var(--color-line)}
-.facts li::before{content:"—";position:absolute;left:0;color:var(--color-accent)}
+.facts li{padding:var(--space-sm) 0;border:0}
 .status{background:var(--color-surface);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-card);padding:.9rem 1.1rem;box-shadow:var(--shadow-sm)}
 .links{font-family:var(--font-sans);font-size:.95rem}.links a{margin-right:var(--space-lg)}
@@ -177,7 +175,7 @@ footer a{color:var(--color-muted)}footer a:hover{color:var(--color-accent)}
 font-family:var(--font-sans);font-size:.72rem;color:var(--color-muted);line-height:1.45}
 .site-footer p{margin:.15rem 0}.site-footer nav{display:flex;gap:.4rem .7rem;flex-wrap:wrap;font-size:.72rem}
 .video-embed{aspect-ratio:16/9;width:100%;border:0;border-radius:var(--radius-card);background:var(--color-panel)}
-.journey{list-style:none;padding:0;margin:0}.journey li{padding:var(--space-md) 0;border-bottom:var(--border-width) solid var(--color-line)}
+.journey{list-style:none;padding:0;margin:0}.journey li{padding:var(--space-md) 0;border:0}
 .journey h3{margin:.1rem 0}.journey .meta{color:var(--color-muted);font-family:var(--font-sans);font-size:var(--text-caption);letter-spacing:var(--tracking-wide);text-transform:uppercase}
 .hero-grid img{filter:grayscale(1) contrast(1.06);transition:filter .35s ease}
 .hero-grid img:hover,.hero-grid img:active,.hero-grid img:focus-visible{filter:grayscale(0)}
@@ -291,9 +289,9 @@ will-change:transform,opacity}
 .panel .timeline li{margin:var(--space-md) 0}
 .panel .detail{color:var(--color-muted);font-size:var(--text-small)}
 .panel .facts li{padding-top:var(--space-sm);padding-bottom:var(--space-sm)}
-.plain-index{list-style:none;padding:0;margin:var(--space-lg) 0 0;border-top:var(--border-width) solid var(--color-line)}
+.plain-index{list-style:none;padding:0;margin:var(--space-lg) 0 0}
 .plain-index li{display:grid;grid-template-columns:3rem 1fr auto;gap:1rem;align-items:baseline;
-padding:var(--space-md) var(--space-sm);border-bottom:var(--border-width) solid var(--color-line)}
+padding:var(--space-md) var(--space-sm);border:0}
 .plain-index .n{color:var(--color-muted);font-size:.9rem}
 .plain-index .t{font-size:var(--text-index);font-weight:var(--weight-light)}
 .plain-index .s{color:var(--color-muted);font-size:var(--text-small);text-align:right}
@@ -303,7 +301,7 @@ padding:var(--space-md) var(--space-sm);border-bottom:var(--border-width) solid 
 .panel .card{background:transparent;box-shadow:none}
 .panel .card:hover{transform:none;box-shadow:none}
 .skill-list{list-style:none;padding:0;margin:0}
-.skill-list li{padding:var(--space-sm) 0;border-top:var(--border-width) solid var(--color-line)}
+.skill-list li{padding:var(--space-sm) 0;border:0}
 .skill-list h3{margin:0 0 var(--space-xs)}
 .skill-list p{margin:0;color:var(--color-muted);font-size:var(--text-small)}
 .panel .page-hero{padding:0}
@@ -472,6 +470,33 @@ gap:var(--space-sm);margin:var(--space-lg) 0 0}
 .panel .hero-grid img{width:6.2rem;height:6.2rem}
 .panel .site-footer{font-size:.62rem;line-height:1.35;margin-top:var(--space-md)}
 .panel .site-footer nav{gap:.25rem .5rem;font-size:.62rem}}
+
+/* v10 (Eloi 2026-12-31): advance through the place, Street-View style.
+   JS stage: stations are fixed points in the place, no vertical descent;
+   the card emerges from depth at the anchor reached. No-JS keeps the
+   stacked, scrollable stations (SEO / zero information loss). */
+body.world-on .world-media img{opacity:var(--bg-presence,.94)}
+body.world-stage{overflow:hidden;height:100svh}
+body.world-stage main{position:fixed;inset:0;z-index:2}
+body.world-stage .station{position:absolute;inset:0;height:100svh;
+visibility:hidden;pointer-events:none;perspective:1200px}
+body.world-stage .station.is-current,body.world-stage .station.is-entering,
+body.world-stage .station.is-leaving{visibility:visible}
+body.world-stage .station.is-current{pointer-events:auto;z-index:2}
+body.world-stage .station.is-entering{z-index:3}
+body.world-stage .station.is-leaving{z-index:1}
+body.world-stage .panel{transform-origin:50% 46%;backface-visibility:hidden}
+/* v10 lists (Eloi): no bullet dashes, no separator rules between items —
+   void and hierarchy only, items separated by space. */
+.panel .facts li{padding:.55rem 0}
+.panel .skill-list li,.panel .journey li{padding:var(--space-md) 0}
+.panel .plain-index li{padding:var(--space-md) var(--space-sm)}
+.panel .site-footer{border-top:0}
+@media(orientation:portrait){.panel .facts li{padding:.34rem 0}
+.panel .skill-list li,.panel .journey li{padding:.45rem 0}}
+@media print{body.world-stage{overflow:visible;height:auto}
+body.world-stage main{position:static}
+body.world-stage .station{position:static;visibility:visible;pointer-events:auto}}
 @media print{html:has(body.world){scroll-snap-type:none}
 .world-bg,.world-veil,.station-nav,.world-hint,.site-footer{display:none!important}
 body.world main{position:static}
@@ -488,6 +513,7 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     cfg = json.dumps({
         "photo": (prefix + _place["image"]) if _place else "",
         "drift": (_place or {}).get("drift", 0),
+        "transition": BG.get("transition", {}),
         "video": (prefix + BG_CITY.get("video", "")) if (BG_VIDEO and not solid and BG_CITY.get("video")) else "",
         "sprite": (prefix + BG_CITY.get("sprite", "")) if (BG_VIDEO and not solid and BG_CITY.get("sprite")) else "",
         "frames": BG_CITY.get("frames", 60), "cols": BG_CITY.get("cols", 5),
@@ -511,31 +537,36 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function stationY(i) { return stations[i] ? stations[i].offsetTop : 0; }
 
-  function onScroll() {
-    var max = document.documentElement.scrollHeight - innerHeight;
-    progress = max > 0 ? clamp(scrollY / max, 0, 1) : 0;
-    document.body.classList.toggle('world-deep', progress > 0.04);
-    var mid = innerHeight / 2, best = 0, bestD = 1e9;
-    stations.forEach(function (s, i) {
-      var r = s.getBoundingClientRect();
-      var d = (r.top + r.height / 2 - mid) / innerHeight;
-      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
-      if (!reduce && panels[i]) {
-        var ad = Math.min(Math.abs(d), 1);
-        panels[i].style.transform = 'translateY(' + (-d * 26).toFixed(1) + 'px) scale(' + (1 - ad * 0.035).toFixed(3) + ')';
-        panels[i].style.opacity = (1 - ad * 0.5).toFixed(3);
-      }
-    });
-    if (!paging) current = best;
+  /* v10: advance through the place. Stations are geographic points;
+     forward plunges the background toward the next anchor and the card
+     emerges from depth there; backward is the exact reverse. */
+  var TR = CFG.transition || {};
+  var anchors = TR.anchors && TR.anchors.length ? TR.anchors : [[50, 46]];
+  var bgProgress = 0, plunge = 0, focalX = 50, focalY = 46;
+  function anchor(i) { return anchors[((i % anchors.length) + anchors.length) % anchors.length]; }
+  function syncNav(best) {
     navBtns.forEach(function (b) { b.setAttribute('aria-current', +b.dataset.station === best ? 'true' : 'false'); });
     var grp = stations[best] && stations[best].dataset.group;
     document.querySelectorAll('.station-nav .nav-group2').forEach(function (el) {
       el.classList.toggle('open', el.dataset.group === grp); });
   }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
+  function show(i) {
+    current = i;
+    progress = stations.length > 1 ? i / (stations.length - 1) : 0;
+    bgProgress = progress; plunge = 0;
+    var a = anchor(i); focalX = a[0]; focalY = a[1];
+    stations.forEach(function (s, j) {
+      s.classList.toggle('is-current', j === i);
+      s.classList.remove('is-entering', 'is-leaving');
+      s.setAttribute('aria-hidden', j === i ? 'false' : 'true');
+      if (panels[j]) { panels[j].style.transform = ''; panels[j].style.opacity = ''; }
+    });
+    document.body.classList.toggle('world-deep', i > 0);
+    syncNav(i);
+  }
+  function onScroll() { syncNav(current); }
+  document.body.classList.add('world-stage');
 
-  /* Paging: one gesture, one station, settled cleanly. Camera follows scroll. */
   function cross(dir) {
     var url = dir > 0 ? CFG.next : CFG.prev;
     if (!url) return false;
@@ -543,24 +574,51 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     return true;
   }
   function goTo(i) {
+    if (paging) return;
     if (i > stations.length - 1) { cross(1); return; }
     if (i < 0) { cross(-1); return; }
-    current = i;
-    var target = stationY(i);
-    if (reduce || Math.abs(target - scrollY) < 2) { scrollTo(0, target); onScroll(); return; }
+    if (i === current) { show(i); return; }
+    var from = current, dir = i > from ? 1 : -1;
+    var outS = stations[from], inS = stations[i];
+    var outP = panels[from], inP = panels[i];
+    var aFrom = anchor(from), aTo = anchor(i);
+    var pFrom = stations.length > 1 ? from / (stations.length - 1) : 0;
+    var pTo = stations.length > 1 ? i / (stations.length - 1) : 0;
+    current = i; syncNav(i);
+    inS.classList.add('is-entering'); inS.setAttribute('aria-hidden', 'false');
+    outS.classList.add('is-leaving'); outS.classList.remove('is-current');
+    if (outP) outP.style.transformOrigin = aFrom[0] + '% ' + aFrom[1] + '%';
+    if (inP) inP.style.transformOrigin = aTo[0] + '% ' + aTo[1] + '%';
     paging = true;
-    cancelAnimationFrame(pageAnim);
-    /* Snap fights multi-station jumps: off during the flight, back on landing. */
-    document.documentElement.style.scrollSnapType = 'none';
-    var startY = scrollY, t0 = performance.now();
-    var dur = Math.min(900, 480 + Math.abs(target - startY) / innerHeight * 160);
+    var dur = reduce ? 180 : (TR.duration_ms || 620) + (Math.abs(i - from) > 1 ? 110 : 0);
+    var inScale = TR.incoming_scale || 0.84, outScale = TR.outgoing_scale || 1.16;
+    var t0 = performance.now();
     (function step(t) {
       var k = clamp((t - t0) / dur, 0, 1);
       var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      scrollTo(0, startY + (target - startY) * e);
+      bgProgress = pFrom + (pTo - pFrom) * e;
+      progress = bgProgress;
+      plunge = reduce ? 0 : Math.sin(Math.PI * e);
+      focalX = aFrom[0] + (aTo[0] - aFrom[0]) * e;
+      focalY = aFrom[1] + (aTo[1] - aFrom[1]) * e;
+      if (reduce) {
+        if (outP) outP.style.opacity = (1 - e).toFixed(3);
+        if (inP) inP.style.opacity = e.toFixed(3);
+      } else if (dir > 0) {
+        /* forward: old card passed (grows, fades), new emerges from depth */
+        if (outP) { outP.style.transform = 'translateY(' + (-22 * e).toFixed(1) + 'px) scale(' + (1 + (outScale - 1) * e).toFixed(3) + ')';
+                    outP.style.opacity = (1 - e).toFixed(3); }
+        if (inP) { inP.style.transform = 'translateY(' + (30 * (1 - e)).toFixed(1) + 'px) scale(' + (inScale + (1 - inScale) * e).toFixed(3) + ')';
+                   inP.style.opacity = e.toFixed(3); }
+      } else {
+        /* backward: exact reverse — old card recedes, previous returns */
+        if (outP) { outP.style.transform = 'translateY(' + (30 * e).toFixed(1) + 'px) scale(' + (1 - (1 - inScale) * e).toFixed(3) + ')';
+                    outP.style.opacity = (1 - e).toFixed(3); }
+        if (inP) { inP.style.transform = 'translateY(' + (-22 * (1 - e)).toFixed(1) + 'px) scale(' + (outScale - (outScale - 1) * e).toFixed(3) + ')';
+                   inP.style.opacity = e.toFixed(3); }
+      }
       if (k < 1) pageAnim = requestAnimationFrame(step);
-      else { paging = false; document.documentElement.style.scrollSnapType = '';
-             wheelLockUntil = performance.now() + 180; onScroll(); }
+      else { paging = false; wheelLockUntil = performance.now() + 160; show(i); }
     })(t0);
   }
   navBtns.forEach(function (b) { b.addEventListener('click', function () { goTo(+b.dataset.station); }); });
@@ -603,14 +661,14 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
       if (st) { e.preventDefault(); goTo(stations.indexOf(st)); history.replaceState(null, '', '#' + id); }
     });
   });
-  if (location.hash === '#last' && stations.length) {
-    current = stations.length - 1; scrollTo(0, stationY(current));
-  } else if (location.hash.length > 1) {
+  var startAt = 0;
+  if (location.hash === '#last' && stations.length) startAt = stations.length - 1;
+  else if (location.hash.length > 1) {
     var el0 = document.getElementById(location.hash.slice(1));
     var st0 = el0 && el0.closest('.station');
-    if (st0) { current = stations.indexOf(st0); scrollTo(0, stationY(current)); }
+    if (st0) startAt = stations.indexOf(st0);
   }
-  onScroll();
+  show(startAt);
 
   /* Touch: swipe past the last/first station continues into the next page. */
   var touchY = null;
@@ -619,16 +677,15 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     if (touchY === null) return;
     var dy = touchY - e.changedTouches[0].clientY;
     touchY = null;
-    if (Math.abs(dy) < 70) return;
-    if (dy > 0 && current >= stations.length - 1) cross(1);
-    else if (dy < 0 && current <= 0) cross(-1);
+    if (Math.abs(dy) < 50) return;
+    goTo(current + (dy > 0 ? 1 : -1));
   }, { passive: true });
 
   /* Drag on the environment = look around. No roll, pitch hard-bounded:
      the ceiling can never end up below. Gentle return to the station view. */
   var dragX = 0, dragY = 0, dragMoved = 0;
   addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'touch') return; /* touch swipes page via snap */
+    if (e.pointerType === 'touch') return; /* touch swipe advances one station */
     if (e.target.closest('.panel,.station-nav,a,button')) return;
     dragging = true; dragMoved = 0; dragX = e.clientX; dragY = e.clientY;
     document.body.classList.add('world-dragging'); e.preventDefault();
@@ -672,9 +729,10 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     if (!dragging) { parXT *= 0.96; parYT *= 0.96; }
     parX += ((parXT + lateral * 14) - parX) * 0.08;
     parY += (parYT - parY) * 0.08;
-    var kb = reduce ? 1.04 : 1.05 + progress * 0.09;
-    var driftX = reduce ? 0 : (progress - 0.5) * (CFG.drift || 0);
-    if (media) media.style.transform = 'translate(' + (parX + driftX).toFixed(1) + 'px,' + parY.toFixed(1) + 'px) scale(' + kb.toFixed(3) + ')';
+    var kb = reduce ? 1.04 : 1.05 + bgProgress * 0.09 + plunge * ((CFG.transition || {}).background_plunge || 0.14);
+    var driftX = reduce ? 0 : (bgProgress - 0.5) * (CFG.drift || 0);
+    var focalTX = (50 - focalX) * 1.1 * plunge, focalTY = (46 - focalY) * 0.8 * plunge;
+    if (media) media.style.transform = 'translate(' + (parX + driftX + focalTX).toFixed(1) + 'px,' + (parY + focalTY).toFixed(1) + 'px) scale(' + kb.toFixed(3) + ')';
     dispT = targetT(); /* paging animation already eases progress: frame tracks scroll */
     if (spriteReady) drawFrame(Math.round(progress * (CFG.frames - 1)));
     if (vidReady && vid && !vid.seeking && Math.abs(vid.currentTime - dispT) > 0.03) {
@@ -871,11 +929,11 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
         label, sid, html, wide = sec[:4]
         grp = sec[4] if len(sec) > 4 else None
         cls = "panel panel--wide" if wide else "panel"
-        foot = footer_html(prefix, solid=(page == "cv"), page=page) if i == len(sections) - 1 else ""
+        foot = footer_html(prefix, page=page) if i == len(sections) - 1 else ""
         gattr = f' data-group="{E(grp)}"' if grp else ""
         body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}"{gattr}>'
                  f'<div class="{cls}">{html}{foot}</div></section>\n')
-    body += closing_scripts(extra_script=world_js(prefix, next_url, prev_url, solid=(page == "cv"), page=page))
+    body += closing_scripts(extra_script=world_js(prefix, next_url, prev_url, page=page))
     return head + body
 
 def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_class="", next_href="", page="home"):
@@ -886,7 +944,8 @@ def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_cl
     body_open = f'<body class="{body_class}">' if body_class else '<body>'
     _place = bg_place(page)
     if body_class.startswith('world') and 'world-solid' not in body_class and _place:
-        world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media">'
+        world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"><div class="world-media" '
+                      f'style="--bg-presence:{_place.get("presence", 0.94)}">'
                       f'<img alt="" decoding="async" fetchpriority="low" style="object-position:{E(_place.get("position", "50% 50%"))}">'
                       '</div></div><div class="world-veil" aria-hidden="true"></div>')
     elif body_class.startswith('world') and 'world-solid' not in body_class and BG_VIDEO:
@@ -1374,7 +1433,7 @@ if WORLD:
     cv = assemble_world("../", "cv",
         page_head(f"{D['name']} — CV", D["seo"]["cv"], D["url"] + "cv/", "../",
                   [person, breadcrumb([("Home", D["url"]), ("CV", D["url"] + "cv/")])],
-                  "profile", body_class="world world-solid", next_href="../expertise/", page="cv"), cv_sections,
+                  "profile", body_class="world", next_href="../expertise/", page="cv"), cv_sections,
         next_url="../expertise/", prev_url="../press/#last")
 else:
     cv = cv_head_flat + site_header("../", "cv") + "".join(

@@ -76,8 +76,8 @@ transition:transform .15s ease,box-shadow .22s ease,background .2s ease}
 button:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
 button:active{transform:translateY(0) scale(.97);box-shadow:none}
 code{font-size:.92em}
-.index{list-style:none;padding:0;margin:0;border-top:var(--border-width) solid var(--color-line)}
-.index li{border-bottom:var(--border-width) solid var(--color-line)}
+.index{list-style:none;padding:0;margin:0}
+.index li{border:0}
 .index a{display:grid;grid-template-columns:3.5rem 1fr auto;gap:1rem;align-items:baseline;
 padding:1.1rem var(--space-sm);color:var(--color-text);text-decoration:none;border-radius:8px;
 transition:background .25s ease,padding-left .25s ease}
@@ -100,9 +100,7 @@ letter-spacing:var(--tracking-meta);text-transform:uppercase}
 .project h2{font-size:var(--text-h2-lg);margin:var(--space-sm) 0 var(--space-xs);letter-spacing:var(--tracking-tight)}
 .subtitle{font-size:var(--text-subtitle);color:var(--color-accent);margin:0 0 1rem;font-style:italic}
 .facts{list-style:none;padding:0;margin:1rem 0}
-.facts li{padding:var(--space-sm) 0 var(--space-sm) 1.2rem;position:relative;
-border-top:var(--border-width) solid var(--color-line)}
-.facts li::before{content:"—";position:absolute;left:0;color:var(--color-accent)}
+.facts li{padding:var(--space-sm) 0;border:0}
 .status{background:var(--color-surface);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-card);padding:.9rem 1.1rem;box-shadow:var(--shadow-sm)}
 .links{font-family:var(--font-sans);font-size:.95rem}.links a{margin-right:var(--space-lg)}
@@ -129,7 +127,7 @@ footer a{color:var(--color-muted)}footer a:hover{color:var(--color-accent)}
 font-family:var(--font-sans);font-size:.72rem;color:var(--color-muted);line-height:1.45}
 .site-footer p{margin:.15rem 0}.site-footer nav{display:flex;gap:.4rem .7rem;flex-wrap:wrap;font-size:.72rem}
 .video-embed{aspect-ratio:16/9;width:100%;border:0;border-radius:var(--radius-card);background:var(--color-panel)}
-.journey{list-style:none;padding:0;margin:0}.journey li{padding:var(--space-md) 0;border-bottom:var(--border-width) solid var(--color-line)}
+.journey{list-style:none;padding:0;margin:0}.journey li{padding:var(--space-md) 0;border:0}
 .journey h3{margin:.1rem 0}.journey .meta{color:var(--color-muted);font-family:var(--font-sans);font-size:var(--text-caption);letter-spacing:var(--tracking-wide);text-transform:uppercase}
 .hero-grid img{filter:grayscale(1) contrast(1.06);transition:filter .35s ease}
 .hero-grid img:hover,.hero-grid img:active,.hero-grid img:focus-visible{filter:grayscale(0)}
@@ -196,9 +194,9 @@ will-change:transform,opacity}
 .panel .timeline li{margin:var(--space-md) 0}
 .panel .detail{color:var(--color-muted);font-size:var(--text-small)}
 .panel .facts li{padding-top:var(--space-sm);padding-bottom:var(--space-sm)}
-.plain-index{list-style:none;padding:0;margin:var(--space-lg) 0 0;border-top:var(--border-width) solid var(--color-line)}
+.plain-index{list-style:none;padding:0;margin:var(--space-lg) 0 0}
 .plain-index li{display:grid;grid-template-columns:3rem 1fr auto;gap:1rem;align-items:baseline;
-padding:var(--space-md) var(--space-sm);border-bottom:var(--border-width) solid var(--color-line)}
+padding:var(--space-md) var(--space-sm);border:0}
 .plain-index .n{color:var(--color-muted);font-size:.9rem}
 .plain-index .t{font-size:var(--text-index);font-weight:var(--weight-light)}
 .plain-index .s{color:var(--color-muted);font-size:var(--text-small);text-align:right}
@@ -208,7 +206,7 @@ padding:var(--space-md) var(--space-sm);border-bottom:var(--border-width) solid 
 .panel .card{background:transparent;box-shadow:none}
 .panel .card:hover{transform:none;box-shadow:none}
 .skill-list{list-style:none;padding:0;margin:0}
-.skill-list li{padding:var(--space-sm) 0;border-top:var(--border-width) solid var(--color-line)}
+.skill-list li{padding:var(--space-sm) 0;border:0}
 .skill-list h3{margin:0 0 var(--space-xs)}
 .skill-list p{margin:0;color:var(--color-muted);font-size:var(--text-small)}
 .panel .page-hero{padding:0}
@@ -377,6 +375,33 @@ gap:var(--space-sm);margin:var(--space-lg) 0 0}
 .panel .hero-grid img{width:6.2rem;height:6.2rem}
 .panel .site-footer{font-size:.62rem;line-height:1.35;margin-top:var(--space-md)}
 .panel .site-footer nav{gap:.25rem .5rem;font-size:.62rem}}
+
+/* v10 (Eloi 2026-12-31): advance through the place, Street-View style.
+   JS stage: stations are fixed points in the place, no vertical descent;
+   the card emerges from depth at the anchor reached. No-JS keeps the
+   stacked, scrollable stations (SEO / zero information loss). */
+body.world-on .world-media img{opacity:var(--bg-presence,.94)}
+body.world-stage{overflow:hidden;height:100svh}
+body.world-stage main{position:fixed;inset:0;z-index:2}
+body.world-stage .station{position:absolute;inset:0;height:100svh;
+visibility:hidden;pointer-events:none;perspective:1200px}
+body.world-stage .station.is-current,body.world-stage .station.is-entering,
+body.world-stage .station.is-leaving{visibility:visible}
+body.world-stage .station.is-current{pointer-events:auto;z-index:2}
+body.world-stage .station.is-entering{z-index:3}
+body.world-stage .station.is-leaving{z-index:1}
+body.world-stage .panel{transform-origin:50% 46%;backface-visibility:hidden}
+/* v10 lists (Eloi): no bullet dashes, no separator rules between items —
+   void and hierarchy only, items separated by space. */
+.panel .facts li{padding:.55rem 0}
+.panel .skill-list li,.panel .journey li{padding:var(--space-md) 0}
+.panel .plain-index li{padding:var(--space-md) var(--space-sm)}
+.panel .site-footer{border-top:0}
+@media(orientation:portrait){.panel .facts li{padding:.34rem 0}
+.panel .skill-list li,.panel .journey li{padding:.45rem 0}}
+@media print{body.world-stage{overflow:visible;height:auto}
+body.world-stage main{position:static}
+body.world-stage .station{position:static;visibility:visible;pointer-events:auto}}
 @media print{html:has(body.world){scroll-snap-type:none}
 .world-bg,.world-veil,.station-nav,.world-hint,.site-footer{display:none!important}
 body.world main{position:static}
