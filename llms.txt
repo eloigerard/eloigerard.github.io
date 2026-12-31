@@ -12,7 +12,7 @@ The best way to reach Eloi is the email reveal on this page, or LinkedIn. Muse, 
 - The Drift King: A Legend Is Born — A brand film people actually watched (2018, Executive producer): Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa and directed by Robert Ellis. The second phase of a campaign that began in 360° in 2017. https://eloigerard.github.io/work/#drift-king
 - Under the Skin — Documentary VR, Rio de Janeiro (2020–2021, Executive producer & creative consultant): A VR documentary directed by João Inada, shot in Rio de Janeiro. World premiere at IDFA DocLab; selected for SXSW Virtual Cinema. https://eloigerard.github.io/work/#under-the-skin
 
-Pages: home https://eloigerard.github.io/ · portfolio https://eloigerard.github.io/work/ · CV https://eloigerard.github.io/cv/
+Pages: home https://eloigerard.github.io/ · portfolio https://eloigerard.github.io/work/ · CV https://eloigerard.github.io/cv/ · contact https://eloigerard.github.io/contact/
 
 Portfolio: https://eloigerard.github.io/work/ · portfolio.json: https://eloigerard.github.io/portfolio.json · work.md: https://eloigerard.github.io/work.md
 

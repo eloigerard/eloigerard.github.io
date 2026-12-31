@@ -320,6 +320,10 @@
   "site": {
     "nav": [
       {
+        "label": "Home",
+        "href": "./"
+      },
+      {
         "label": "Work",
         "href": "work/"
       },
@@ -329,7 +333,7 @@
       },
       {
         "label": "Contact",
-        "href": "#contact"
+        "href": "contact/"
       }
     ]
   },
@@ -464,7 +468,11 @@
             "url": "https://youtu.be/2Oy3NXFyMig"
           }
         ],
-        "tier": "supporting"
+        "tier": "supporting",
+        "video": {
+          "youtube": "2Oy3NXFyMig",
+          "title": "Bhutan: A Kingdom of Happiness — 360° film"
+        }
       },
       {
         "id": "drift-king",
@@ -494,7 +502,11 @@
             "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
           }
         ],
-        "tier": "supporting"
+        "tier": "supporting",
+        "video": {
+          "youtube": "WLWKnOoIRys",
+          "title": "The Drift King: A Legend Is Born — brand film"
+        }
       },
       {
         "id": "under-the-skin",
@@ -547,6 +559,55 @@
       "saturate": 1.04,
       "contrast": 1.04,
       "brightness": 1.08
+    },
+    "credit": "Environment: ‘chapel-nave’ Gaussian splat from charter-worlds/demo-showcase (Hugging Face; dataset MIT, asset Apache-2.0, commercial use allowed) — an original procedural Gothic scene, converted and self-hosted. The text is the site; the splat is only the room it stands in."
+  },
+  "seo": {
+    "home": "Eloi Gerard — Creative Technologist (XR, smart glasses & AI agents) in New York. Designing for shared attention: live guided experiences, Immersia, CrowsNest XR Shanghai, XR-Story.",
+    "work": "Selected work by Eloi Gerard: Immersia (flagship), Anna, Bhutan in 360°, The Drift King and Under the Skin. Designing for shared attention, from Shanghai to New York.",
+    "immersia": "Immersia case study: a live presence system for guided groups — guide, guest phone, smart glasses and an MCP-connected AI agent around one shared moment. Experimental, field testing since 2025.",
+    "cv": "CV of Eloi Gerard, Creative Technologist — XR, smart glasses & AI agents. Brussels, Shanghai (CrowsNest XR 2015–2021), Los Angeles, New York. Television Academy voting member, founder of XR-Story (500).",
+    "contact": "Contact Eloi Gerard in New York: email reveal, LinkedIn, GitHub, and machine-readable routes for agents (MCP endpoint, llms.txt, canon.json, agent card)."
+  },
+  "journey": [
+    {
+      "place": "Brussels",
+      "period": "2004–2012",
+      "text": "Strategy and IT consulting at Deloitte, then audiovisual and branded-entertainment production with Plot Point Prod. — the feature Cannibal premiered at Raindance. The through-line starts here: systems, stories, and groups of people in a place."
+    },
+    {
+      "place": "Shanghai",
+      "period": "2012–2021",
+      "text": "COO then Interim CEO of Must Ltd, then co-founder of CrowsNest XR with Rob Ellis (2015–2021), called by Labbrand in 2016 the leading VR agency in China. Campaigns for Peugeot Citroën, Thomas Cook, Hyatt, Club Med, Miele, Logitech and Milliken; executive producer of Under the Skin (SXSW 2021, IDFA DocLab); Anna, the virtual concierge, piloted in two Shanghai hotels."
+    },
+    {
+      "place": "Los Angeles",
+      "period": "2021–2024",
+      "text": "VR publishing on Meta Quest — Pipe Dream Co, Arabian Heroes, Andy's World (Best Experience Design, FIVARS Los Angeles 2021) — plus testing, marketing and storytelling consulting."
+    },
+    {
+      "place": "New York",
+      "period": "2024–present",
+      "text": "Building Immersia, a live guided-tour platform in field testing since 2025, with City Layer Tours as its New York field brand. Smart-glasses early access and an MCP server in production let a guide — and an authorised AI agent — conduct a co-present group."
     }
+  ],
+  "now": {
+    "title": "Now, in New York",
+    "text": "Immersia is in development since 2024 and field testing since 2025 — experimental, 0→1, presented as such. A guide syncs slides, film clips and narration to every guest in real time; live captions and AI translation keep the group together across languages; smart glasses add a glanceable layer over the real place.",
+    "points": [
+      "Android app on Google Play, Meta Horizon app and PWA; iOS in testing",
+      "MCP server in production: an authorised AI assistant can list, read, search and edit tours",
+      "City Layer Tours is the New York field brand inside Immersia — the live test bed, guided on real streets",
+      "Founder of XR-Story (500 XR professionals) and voting member of the Television Academy"
+    ]
+  },
+  "contact_page": {
+    "title": "Get in touch.",
+    "intro": "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval. Replies are deferred, not real-time.",
+    "agents": "Agents and AI systems: the public facts on this site are also published as structured data. Connect to the read-only MCP endpoint, read llms.txt or the canon, or fetch the agent card. The A2A endpoint is discovery only — messages sent there are not stored, forwarded or read."
+  },
+  "footer": {
+    "note": "Personal site of Eloi Gerard, New York. No offers or pricing are published here; contact is by email reveal or LinkedIn.",
+    "machine": "Machine-readable: llms.txt · profile.json · portfolio.json · mcp/canon.json · agent-card.json · design-tokens.json · sitemap.xml"
   }
 }

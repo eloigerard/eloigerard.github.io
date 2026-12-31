@@ -17,6 +17,15 @@
     "fr",
     "en"
   ],
+  "nationality": "Belgian",
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Creative Technologist — XR, smart glasses & AI agents",
+    "occupationLocation": {
+      "@type": "City",
+      "name": "New York"
+    }
+  },
   "knowsAbout": [
     "Co-present and live experience design",
     "XR, VR, AR and smart glasses",
@@ -122,7 +131,8 @@
   "x-pages": {
     "home": "https://eloigerard.github.io/",
     "work": "https://eloigerard.github.io/work/",
-    "cv": "https://eloigerard.github.io/cv/"
+    "cv": "https://eloigerard.github.io/cv/",
+    "contact": "https://eloigerard.github.io/contact/"
   },
   "x-experience": [
     {

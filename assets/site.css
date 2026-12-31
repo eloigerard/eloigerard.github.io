@@ -130,6 +130,12 @@ footer a{color:var(--color-muted)}footer a:hover{color:var(--color-accent)}
 .project--flagship h2{font-size:var(--text-display)}
 .project--supporting h2{font-size:var(--text-h2)}
 .tier{font-family:var(--font-sans);font-size:var(--text-eyebrow);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--color-accent)}
+.site-footer{margin-top:var(--space-2xl);padding-top:var(--space-md);border-top:var(--border-width) solid var(--color-line);
+font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-muted);line-height:1.55}
+.site-footer p{margin:.25rem 0}.site-footer nav{display:flex;gap:var(--space-md);flex-wrap:wrap;font-size:var(--text-caption)}
+.video-embed{aspect-ratio:16/9;width:100%;border:0;border-radius:var(--radius-card);background:var(--color-panel)}
+.journey{list-style:none;padding:0;margin:0}.journey li{padding:var(--space-md) 0;border-bottom:var(--border-width) solid var(--color-line)}
+.journey h3{margin:.1rem 0}.journey .meta{color:var(--color-muted);font-family:var(--font-sans);font-size:var(--text-caption);letter-spacing:var(--tracking-wide);text-transform:uppercase}
 @media print{.top,.contact-band,footer{display:none}body{background:#fff;color:#000}
 main{max-width:none;padding:0}h1{font-size:2.2rem}a{color:#000;text-decoration:none}
 .page-hero::before{display:none}}
@@ -190,9 +196,11 @@ font-family:var(--font-sans);font-size:var(--text-caption)}
 .station-nav .nav-brand{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:var(--font-display);font-weight:var(--weight-bold);
 font-size:1.05rem;color:var(--color-text);text-decoration:none;margin-bottom:var(--space-sm);
 text-shadow:0 1px 12px var(--color-bg)}
-.station-nav .nav-pages{display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start;
-padding-bottom:var(--space-md);margin-bottom:var(--space-xs);
-border-bottom:var(--border-width) solid var(--color-line)}
+.station-nav .nav-group{display:flex;flex-direction:column;gap:var(--space-xs);align-items:flex-start}
+.station-nav .nav-sub{display:flex;flex-direction:column;gap:var(--space-xs);align-items:flex-start;
+margin-left:var(--space-lg);padding-left:var(--space-sm);
+border-left:var(--border-width) solid var(--color-line)}
+.station-nav .nav-sub button{font-size:.92em;padding:.22rem .65rem;font-weight:var(--weight-semibold)}
 .station-nav a,.station-nav button{background:color-mix(in oklab,var(--color-surface),transparent 18%);
 color:var(--color-muted);border:var(--border-width) solid var(--color-line);
 border-radius:var(--radius-pill);padding:.32rem .8rem;font-weight:var(--weight-semibold);
@@ -208,10 +216,12 @@ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity
 body.world-deep .world-hint{opacity:0}
 body.world-dragging,body.world-dragging *{user-select:none;-webkit-user-select:none;cursor:grabbing}
 @media(orientation:portrait){
-.station{padding:var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 5.6rem)}
+.station{padding:var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 6.2rem)}
 .panel{max-width:100%;max-height:calc(100svh - var(--space-xl));
 padding:var(--space-xl) var(--space-lg) var(--space-lg)}
-.station-nav{left:var(--space-sm);font-size:.72rem}
+.station-nav{left:var(--space-sm);font-size:.7rem;max-width:6.4rem}
+.station-nav .nav-sub{margin-left:var(--space-sm)}
+.station-nav a,.station-nav button{text-align:left;line-height:1.25}
 .station-nav .nav-brand{font-size:.85rem;max-width:4.6rem;line-height:1.15}
 .station-nav a,.station-nav button{padding:.24rem .5rem}
 .world-hint{display:none}
@@ -219,7 +229,7 @@ padding:var(--space-xl) var(--space-lg) var(--space-lg)}
 @media(prefers-reduced-motion:reduce){.world-bg canvas{transition:none}
 html:has(body.world){scroll-snap-type:none}}
 @media print{html:has(body.world){scroll-snap-type:none}
-.world-bg,.world-veil,.station-nav,.world-hint{display:none!important}
+.world-bg,.world-veil,.station-nav,.world-hint,.site-footer{display:none!important}
 body.world main{position:static}
 .station{height:auto;display:block;padding:0}
 .panel{opacity:1!important;transform:none!important;max-height:none;overflow:visible;background:transparent;border:0;box-shadow:none;

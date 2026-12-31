@@ -19,7 +19,7 @@ tiers = [p.get("tier") for p in D["portfolio"]["projects"]]
 check(tiers == ["flagship"] + ["supporting"] * 4, f"portfolio tiers drift: {tiers}")
 
 outputs = ["index.html", "work/index.html", "work/immersia/index.html", "cv/index.html",
-           "profile.json", "portfolio.json", "llms.txt", "agent-card.json",
+           "contact/index.html", "profile.json", "portfolio.json", "llms.txt", "agent-card.json",
            "mcp/canon.json", "work.md", "assets/site.css"]
 banned = ["Ambient", "AudioContext", "reviewed in batches", "Work with me",
           "Creator/designer — XR", "spatial_audio"]
@@ -29,7 +29,14 @@ for rel in outputs:
         check(b not in text, f"{rel} contains banned {b!r}")
 home = (HERE / "index.html").read_text()
 check("Flagship case study" in home, "home missing flagship label")
-check("Get in touch." in home, "home contact heading drift")
+contact = (HERE / "contact/index.html").read_text()
+check("Get in touch." in contact, "contact heading drift")
+check('aria-current="page">Contact' in contact, "contact not in main menu")
+check(home.count('class="station"') >= 7, "home stations shrank")
+for rel in ["index.html", "work/index.html", "cv/index.html", "contact/index.html"]:
+    t = (HERE / rel).read_text()
+    check(t.count("<h1") == 1, f"{rel} must have exactly one h1")
+    check('rel="canonical"' in t and 'property="og:title"' in t, f"{rel} missing SEO head")
 work = (HERE / "work/index.html").read_text()
 check(work.count("Supporting work") >= 4, "work page supporting hierarchy missing")
 # No hex colour literals in generate.py component CSS outside token rendering

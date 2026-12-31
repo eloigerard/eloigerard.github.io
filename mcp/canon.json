@@ -315,7 +315,11 @@
             "url": "https://youtu.be/2Oy3NXFyMig"
           }
         ],
-        "tier": "supporting"
+        "tier": "supporting",
+        "video": {
+          "youtube": "2Oy3NXFyMig",
+          "title": "Bhutan: A Kingdom of Happiness — 360° film"
+        }
       },
       {
         "id": "drift-king",
@@ -345,7 +349,11 @@
             "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
           }
         ],
-        "tier": "supporting"
+        "tier": "supporting",
+        "video": {
+          "youtube": "WLWKnOoIRys",
+          "title": "The Drift King: A Legend Is Born — brand film"
+        }
       },
       {
         "id": "under-the-skin",
