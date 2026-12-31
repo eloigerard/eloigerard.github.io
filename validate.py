@@ -66,6 +66,25 @@ for rel in outputs + ["generate.py", "data.json"]:
     for old in ["Fraunces", "Newsreader", "Schibsted"]:
         check(old not in text, f"D9: {rel} still references {old}")
 
+# v4 (Eloi 2026-12-31): left menu is the ONLY navigation; cards never scroll.
+# No internal page/station links inside panels (external + machine-readable
+# files allowed), and no scrollable panel CSS.
+check("overflow-y:auto" not in css.split(".station-nav")[0].split(".panel{")[-1],
+      "v4: panel must not scroll (overflow-y:auto on .panel)")
+check(".panel{width:min(var(--layout-wide),100%);max-width:42rem;overflow:visible" in css,
+      "v4: panel overflow:visible missing")
+_machine = (".txt", ".json", ".xml", ".md")
+for rel in ["index.html", "work/index.html", "work/immersia/index.html",
+            "cv/index.html", "contact/index.html"]:
+    t = (HERE / rel).read_text()
+    for panel in re.findall(r'<div class="panel[^"]*">(.*?)</div></section>', t, re.S):
+        for href in re.findall(r'<a [^>]*href="([^"]+)"', panel):
+            if href.startswith(("http://", "https://")) and "eloigerard.github.io" not in href:
+                continue  # external content link
+            if any(href.split("#")[0].endswith(m) for m in _machine):
+                continue  # machine-readable file (footer / agents)
+            check(False, f"v4: internal link inside card on {rel}: {href}")
+
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK: D1-D9 conformance on", len(outputs), "outputs")

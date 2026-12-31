@@ -612,7 +612,33 @@
     "agents": "Agents and AI systems: the public facts on this site are also published as structured data. Connect to the read-only MCP endpoint, read llms.txt or the canon, or fetch the agent card. The A2A endpoint is discovery only — messages sent there are not stored, forwarded or read."
   },
   "footer": {
-    "note": "Personal site of Eloi Gerard, New York. No offers or pricing are published here; contact is by email reveal or LinkedIn.",
+    "note": "No offers or pricing are published here; contact is by email reveal or LinkedIn.",
     "machine": "Machine-readable: llms.txt · profile.json · portfolio.json · mcp/canon.json · agent-card.json · design-tokens.json · sitemap.xml"
+  },
+  "site_copy": {
+    "now_text": "In development since 2024, field testing since 2025 — experimental, 0→1, presented as such. A guide syncs slides, film and narration to every guest in real time; live captions and AI translation keep the group together across languages; smart glasses add a glanceable layer over the real place.",
+    "field_points": [
+      "Android app on Google Play, Meta Horizon app and PWA; iOS in testing",
+      "An MCP server in production: an authorised AI assistant can list, read, search and edit tours",
+      "City Layer Tours is the New York field brand inside Immersia — real guided groups on real streets are the test bed"
+    ],
+    "journey_lines": [
+      "Strategy and IT consulting, then audiovisual production. Systems, stories, groups in a place.",
+      "Co-founded CrowsNest XR with Rob Ellis — called by Labbrand in 2016 the leading VR agency in China.",
+      "VR publishing on Meta Quest, plus testing, marketing and storytelling consulting.",
+      "Building Immersia, in field testing since 2025, with City Layer Tours as its field brand."
+    ],
+    "about": [
+      "I design and produce experiences for co-present groups: a human host, people in the same place, and shared attention augmented by media anchored to that place.",
+      "The work sits where XR, live guided formats and AI agents meet — from Brussels to Shanghai, where I co-founded CrowsNest XR, then Los Angeles and New York."
+    ],
+    "expertise_short": {
+      "co-present-experience-design": "Place-anchored media, immersive storytelling, live captions and AI translation for groups led by a human host.",
+      "xr-smart-glasses": "Smart-glasses experience design, Unity, Unreal, WebXR, real-time 3D, 360 video, 3D scanning.",
+      "ai-agents-mcp": "Agent interfaces for live experiences; MCP and A2A integration, speech and AI translation.",
+      "creative-technology-product": "Python, TypeScript, WebGL; product strategy and team leadership across China, APAC, Europe and the US."
+    },
+    "work_intro_short": "One flagship case study and four supporting projects. People in the same place, a story anchored to that place, and technology that knows when to appear — and when to disappear.",
+    "contact_intro_short": "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed without my approval. Replies are deferred, not real-time."
   }
 }
