@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brand-guideline validator for the personal site (D1-D8, 2026-12-31).
+"""Brand-guideline validator for the personal site (D1-D9, 2026-12-31).
 
 Fails if public outputs drift from the decided guidelines: title, no
 offers/pricing/batch-review wording, no ambient audio, flagship hierarchy,
@@ -45,6 +45,27 @@ hexes = re.findall(r"#[0-9a-fA-F]{6}\b", gen)
 check(not hexes, f"hex literals in generate.py: {hexes}")
 for rel in ["profile.json", "portfolio.json", "agent-card.json", "mcp/canon.json"]:
     json.loads((HERE / rel).read_text())
+# D9 "L'ange / le guide": dark everywhere, single gold accent, Archivo only,
+# place filtered deep black-and-white, portrait B&W -> colour, CV solid.
+pal = D["design"]["color"]["dark"]
+check(pal == {"accent": "#d8b25c", "bg": "#000000", "bg-soft": "#0a0a0a",
+              "line": "#3a382f", "muted": "#9a958a", "on-accent": "#000000",
+              "panel": "#0a0a0a", "surface": "#0a0a0a", "text": "#f2efe9"},
+      f"D9 palette drift: {pal}")
+check(D["design"]["color"]["light"] == pal, "D9: light scheme must equal dark (dark everywhere)")
+check(all("Archivo" in f for f in D["design"]["font"].values()), "D9: Archivo only")
+check(D["splat"]["grade"].get("grayscale") == 1, "D9: splat grade must be grayscale")
+css = (HERE / "assets/site.css").read_text()
+check("color-scheme:dark" in css and "color-scheme:light" not in css, "D9: color-scheme dark only")
+check("grayscale(1)" in css, "D9: B&W grade / portrait missing in CSS")
+check(".hero-grid img:hover" in css and "grayscale(0)" in css, "D9: portrait colour on hover missing")
+cv = (HERE / "cv/index.html").read_text()
+check("world-solid" in cv, "D9: CV must be on solid background")
+for rel in outputs + ["generate.py", "data.json"]:
+    text = (HERE / rel).read_text()
+    for old in ["Fraunces", "Newsreader", "Schibsted"]:
+        check(old not in text, f"D9: {rel} still references {old}")
+
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
-print("validator OK: D1-D8 conformance on", len(outputs), "outputs")
+print("validator OK: D1-D9 conformance on", len(outputs), "outputs")

@@ -1,86 +1,94 @@
 {
-  "$description": "Eloi Gerard — site design system v1.1.0 — single token source for every page; rendered stylesheet: assets/site.css",
+  "$description": "Eloi Gerard — D9 L'ange / le guide (dark, gold accent, Archivo) v2.0.0 — single token source for every page; rendered stylesheet: assets/site.css",
   "color": {
     "light": {
       "accent": {
-        "$value": "#8a5a1e",
+        "$value": "#d8b25c",
         "$type": "color"
       },
       "bg": {
-        "$value": "#faf9f7",
+        "$value": "#000000",
+        "$type": "color"
+      },
+      "bg-soft": {
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "line": {
-        "$value": "#e3ded4",
+        "$value": "#3a382f",
         "$type": "color"
       },
       "muted": {
-        "$value": "#5c564d",
+        "$value": "#9a958a",
         "$type": "color"
       },
       "on-accent": {
-        "$value": "#ffffff",
+        "$value": "#000000",
         "$type": "color"
       },
       "panel": {
-        "$value": "#f1ece2",
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "surface": {
-        "$value": "#ffffff",
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "text": {
-        "$value": "#1c1a17",
+        "$value": "#f2efe9",
         "$type": "color"
       }
     },
     "dark": {
       "accent": {
-        "$value": "#d9a45b",
+        "$value": "#d8b25c",
         "$type": "color"
       },
       "bg": {
-        "$value": "#141311",
+        "$value": "#000000",
+        "$type": "color"
+      },
+      "bg-soft": {
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "line": {
-        "$value": "#2e2b26",
+        "$value": "#3a382f",
         "$type": "color"
       },
       "muted": {
-        "$value": "#a89f91",
+        "$value": "#9a958a",
         "$type": "color"
       },
       "on-accent": {
-        "$value": "#141311",
+        "$value": "#000000",
         "$type": "color"
       },
       "panel": {
-        "$value": "#201d18",
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "surface": {
-        "$value": "#1d1b18",
+        "$value": "#0a0a0a",
         "$type": "color"
       },
       "text": {
-        "$value": "#ece7dd",
+        "$value": "#f2efe9",
         "$type": "color"
       }
     }
   },
   "font": {
     "display": {
-      "$value": "Fraunces, 'Newsreader', Georgia, serif",
+      "$value": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
       "$type": "fontFamily"
     },
     "sans": {
-      "$value": "'Schibsted Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
+      "$value": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
       "$type": "fontFamily"
     },
     "serif": {
-      "$value": "Newsreader, Georgia, 'Times New Roman', serif",
+      "$value": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
       "$type": "fontFamily"
     }
   },
@@ -171,12 +179,20 @@
     }
   },
   "weight": {
-    "bold": {
-      "$value": "700",
+    "light": {
+      "$value": "300",
+      "$type": "fontWeight"
+    },
+    "medium": {
+      "$value": "500",
       "$type": "fontWeight"
     },
     "semibold": {
       "$value": "600",
+      "$type": "fontWeight"
+    },
+    "bold": {
+      "$value": "700",
       "$type": "fontWeight"
     }
   },

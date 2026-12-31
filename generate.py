@@ -42,24 +42,22 @@ DSN = D["design"]
 def _vars(prefix, group):
     return "".join(f"--{prefix}-{k}:{v};" for k, v in group.items())
 
-_token_css = ":root{color-scheme:light dark;" + _vars("color", DSN["color"]["light"])
+_token_css = ":root{color-scheme:dark;" + _vars("color", DSN["color"]["dark"])
 for _group in ("font", "text", "leading", "tracking", "weight", "space", "radius", "shadow", "layout", "border"):
     _token_css += _vars(_group, DSN[_group])
 _token_css += "}"
-_token_css += "@media(prefers-color-scheme:dark){:root{" + _vars("color", DSN["color"]["dark"]) + "}}"
+# D9: dark everywhere, no light scheme.
 
 COMPONENT_CSS = """
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--color-bg);color:var(--color-text);
-font:var(--text-base)/var(--leading-body) var(--font-serif);
+font:var(--text-base)/var(--leading-body) var(--font-sans);font-weight:var(--weight-light);
 font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 main{max-width:var(--layout-wide);margin:0 auto;padding:var(--space-2xl) var(--layout-gutter) var(--space-4xl)}
-body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.025;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .brand,h1,h2,h3,.lede,.index .t,.project h2,.cols h2{font-family:var(--font-display);
 font-optical-sizing:auto;line-height:var(--leading-heading)}
-h1,h2,h3,.brand,.index .t,.project h2,.cols h2{font-weight:var(--weight-bold)}
+h1,h2,h3,.brand,.index .t,.project h2,.cols h2{font-weight:var(--weight-light)}
 h1{font-size:var(--text-display);line-height:var(--leading-display);
 letter-spacing:var(--tracking-tight);max-width:14ch;margin:0 0 var(--space-lg);text-wrap:balance}
 h2{font-size:var(--text-h2);margin:0 0 1rem;letter-spacing:0;text-wrap:balance}
@@ -81,9 +79,6 @@ background:var(--color-accent);transition:right .3s cubic-bezier(.22,1,.36,1)}
 .top a:hover::after,.top a[aria-current="page"]::after{right:0}
 .top a[aria-current="page"]{color:var(--color-accent);font-weight:var(--weight-bold)}
 .page-hero{position:relative;padding:var(--space-3xl) 0 var(--space-2xl)}
-.page-hero::before{content:"";position:absolute;z-index:-1;left:-14vw;top:-6rem;width:72vw;height:140%;
-background:radial-gradient(58% 60% at 22% 28%,color-mix(in oklab,var(--color-accent),transparent 90%),transparent 72%);
-pointer-events:none}
 .page-hero .lede{margin-bottom:var(--space-md)}
 .page-hero--interior{padding:var(--space-2xl) 0 var(--space-xl)}
 .page-hero--interior h1{font-size:var(--text-h1-page);max-width:24ch;line-height:1.15;
@@ -184,6 +179,8 @@ font-family:var(--font-sans);font-size:var(--text-caption);color:var(--color-mut
 .video-embed{aspect-ratio:16/9;width:100%;border:0;border-radius:var(--radius-card);background:var(--color-panel)}
 .journey{list-style:none;padding:0;margin:0}.journey li{padding:var(--space-md) 0;border-bottom:var(--border-width) solid var(--color-line)}
 .journey h3{margin:.1rem 0}.journey .meta{color:var(--color-muted);font-family:var(--font-sans);font-size:var(--text-caption);letter-spacing:var(--tracking-wide);text-transform:uppercase}
+.hero-grid img{filter:grayscale(1) contrast(1.06);transition:filter .35s ease}
+.hero-grid img:hover,.hero-grid img:active,.hero-grid img:focus-visible{filter:grayscale(0)}
 @media print{.top,.contact-band,footer{display:none}body{background:#fff;color:#000}
 main{max-width:none;padding:0}h1{font-size:2.2rem}a{color:#000;text-decoration:none}
 .page-hero::before{display:none}}
@@ -238,19 +235,19 @@ MOTION_JS = ""  # D7: no ambient audio; signature is typographic/diagrammatic
 SPLAT = D.get("splat", {})
 WORLD = bool(SPLAT.get("enabled"))
 _g = SPLAT.get("grade", {})
-_grade = ("filter:sepia(%s) saturate(%s) contrast(%s) brightness(%s);"
-          % (_g.get("sepia", 0), _g.get("saturate", 1),
+_grade = ("filter:grayscale(%s) sepia(%s) saturate(%s) contrast(%s) brightness(%s);"
+          % (_g.get("grayscale", 0), _g.get("sepia", 0), _g.get("saturate", 1),
              _g.get("contrast", 1), _g.get("brightness", 1))) if WORLD else ""
 WORLD_CSS = ("""
 /* World: every page lives inside the splat; DOM panels are the site */
 html:has(body.world){scroll-snap-type:y mandatory}
 body.world{background:var(--color-bg)}
 .world-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-background:radial-gradient(90% 70% at 50% 32%,color-mix(in oklab,var(--color-accent),transparent 78%),transparent 70%),linear-gradient(180deg,color-mix(in oklab,var(--color-panel),var(--color-bg) 30%),var(--color-bg))}
+background:linear-gradient(180deg,var(--color-bg-soft),var(--color-bg))}
 .world-bg canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease;__GRADE__}
 body.world-on .world-bg canvas{opacity:1}
 .world-veil{position:fixed;inset:0;z-index:1;pointer-events:none;
-background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 55%),transparent 26%,transparent 72%,color-mix(in oklab,var(--color-bg),transparent 45%))}
+background:linear-gradient(180deg,color-mix(in oklab,var(--color-bg),transparent 30%),color-mix(in oklab,var(--color-bg),transparent 62%) 30%,color-mix(in oklab,var(--color-bg),transparent 62%) 70%,color-mix(in oklab,var(--color-bg),transparent 25%))}
 body.world main{position:relative;z-index:2;max-width:none;padding:0}
 .station{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;
 display:grid;place-items:center;
@@ -258,8 +255,8 @@ padding:var(--space-xl) var(--layout-gutter) var(--space-xl) calc(var(--layout-g
 .panel{width:min(var(--layout-wide),100%);max-width:52rem;
 max-height:calc(100svh - var(--space-3xl));overflow-y:auto;overscroll-behavior:contain;
 scrollbar-width:thin;
-background:color-mix(in oklab,var(--color-surface),transparent 10%);
-backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+background:color-mix(in oklab,var(--color-surface),transparent 26%);
+backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 border:var(--border-width) solid var(--color-line);border-radius:var(--radius-panel);
 box-shadow:var(--shadow-md);padding:var(--space-2xl) var(--space-2xl) var(--space-xl);
 will-change:transform,opacity}
@@ -307,6 +304,9 @@ padding:var(--space-xl) var(--space-lg) var(--space-lg)}
 .station-nav a,.station-nav button{padding:.24rem .5rem}
 .world-hint{display:none}
 .panel .hero-grid img{width:calc(var(--layout-avatar)*.62);height:calc(var(--layout-avatar)*.62)}}
+body.world-solid{background:var(--color-bg)}
+body.world-solid .world-bg,body.world-solid .world-veil{display:none}
+body.world-solid .panel{background:var(--color-bg-soft)}
 @media(prefers-reduced-motion:reduce){.world-bg canvas{transition:none}
 html:has(body.world){scroll-snap-type:none}}
 @media print{html:has(body.world){scroll-snap-type:none}
@@ -485,7 +485,7 @@ def world_js(prefix="", next_url="", prev_url=""):
   var slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
   var okgl = false;
   try { okgl = !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { okgl = false; }
-  if (reduce || slow || !okgl || !CFG || !CFG.url) return; /* flat panels, zero loss */
+  if (reduce || slow || !okgl || !CFG || !CFG.url || document.body.classList.contains('world-solid')) return; /* flat panels, zero loss */
 
   function start() {
     import(CFG.lib).then(function (SPLAT) { return boot(SPLAT); }).catch(function () { /* stay flat */ });
@@ -668,7 +668,7 @@ def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_cl
     sc = D.get("analytics", {}).get("sc_verification", "")
     body_open = f'<body class="{body_class}">' if body_class else '<body>'
     world_host = ('<div class="world-bg" id="world-bg" aria-hidden="true"></div>'
-                  '<div class="world-veil" aria-hidden="true"></div>') if body_class == 'world' else ''
+                  '<div class="world-veil" aria-hidden="true"></div>') if body_class.startswith('world') else ''
     sc_meta = f'<meta name="google-site-verification" content="{E(sc)}">\n' if sc else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -685,7 +685,7 @@ def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_cl
 <link rel="icon" href="{prefix}eloi.jpg" type="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&display=swap">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
@@ -1145,7 +1145,7 @@ if WORLD:
     cv = assemble_world("../", "cv",
         page_head(f"{D['name']} — CV", D["seo"]["cv"], D["url"] + "cv/", "../",
                   [person, breadcrumb([("Home", D["url"]), ("CV", D["url"] + "cv/")])],
-                  "profile", body_class="world", next_href="../contact/"), cv_sections,
+                  "profile", body_class="world world-solid", next_href="../contact/"), cv_sections,
         next_url="../contact/", prev_url="../work/#last")
 else:
     cv = cv_head_flat + site_header("../", "cv") + "".join(

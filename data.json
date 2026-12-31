@@ -229,30 +229,32 @@
     },
     "color": {
       "dark": {
-        "accent": "#d9a45b",
-        "bg": "#141311",
-        "line": "#2e2b26",
-        "muted": "#a89f91",
-        "on-accent": "#141311",
-        "panel": "#201d18",
-        "surface": "#1d1b18",
-        "text": "#ece7dd"
+        "accent": "#d8b25c",
+        "bg": "#000000",
+        "bg-soft": "#0a0a0a",
+        "line": "#3a382f",
+        "muted": "#9a958a",
+        "on-accent": "#000000",
+        "panel": "#0a0a0a",
+        "surface": "#0a0a0a",
+        "text": "#f2efe9"
       },
       "light": {
-        "accent": "#8a5a1e",
-        "bg": "#faf9f7",
-        "line": "#e3ded4",
-        "muted": "#5c564d",
-        "on-accent": "#ffffff",
-        "panel": "#f1ece2",
-        "surface": "#ffffff",
-        "text": "#1c1a17"
+        "accent": "#d8b25c",
+        "bg": "#000000",
+        "bg-soft": "#0a0a0a",
+        "line": "#3a382f",
+        "muted": "#9a958a",
+        "on-accent": "#000000",
+        "panel": "#0a0a0a",
+        "surface": "#0a0a0a",
+        "text": "#f2efe9"
       }
     },
     "font": {
-      "display": "Fraunces, 'Newsreader', Georgia, serif",
-      "sans": "'Schibsted Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
-      "serif": "Newsreader, Georgia, 'Times New Roman', serif"
+      "display": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
+      "sans": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
+      "serif": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
     },
     "layout": {
       "avatar": "160px",
@@ -269,7 +271,7 @@
       "display": "1.12",
       "heading": "1.2"
     },
-    "name": "Eloi Gerard — site design system",
+    "name": "Eloi Gerard — D9 L'ange / le guide (dark, gold accent, Archivo)",
     "radius": {
       "card": "14px",
       "panel": "18px",
@@ -311,10 +313,12 @@
       "tight": "-.02em",
       "wide": ".16em"
     },
-    "version": "1.1.0",
+    "version": "2.0.0",
     "weight": {
-      "bold": "700",
-      "semibold": "600"
+      "light": "300",
+      "medium": "500",
+      "semibold": "600",
+      "bold": "700"
     }
   },
   "site": {
@@ -555,10 +559,11 @@
     "lateralMax": 0.16,
     "eyeHeight": 0.08,
     "grade": {
-      "sepia": 0.12,
-      "saturate": 1.04,
-      "contrast": 1.04,
-      "brightness": 1.08
+      "grayscale": 1,
+      "brightness": 0.68,
+      "contrast": 1.12,
+      "saturate": 0,
+      "sepia": 0
     },
     "credit": "Environment: ‘chapel-nave’ Gaussian splat from charter-worlds/demo-showcase (Hugging Face; dataset MIT, asset Apache-2.0, commercial use allowed) — an original procedural Gothic scene, converted and self-hosted. The text is the site; the splat is only the room it stands in."
   },
