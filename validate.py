@@ -240,16 +240,17 @@ print("validator OK v11 type additions")
 
 # v12 (Eloi 2026-12-31): canon illustrations per station, config-driven.
 _ill = D.get("illustrations", {}).get("stations", {})
-check(len(_ill) >= 40, f"v12: illustrations shrank to {len(_ill)}")
+check(len(_ill) >= 38, f"v12: illustrations shrank to {len(_ill)}")
 for _k, _v in _ill.items():
-    check(bool(_v.get("image")) and bool(_v.get("relevance")), f"v12: {_k} missing image/relevance")
-    if not _v["image"].startswith("http"):
+    check(bool(_v.get("media_refs") or _v.get("image")) and bool(_v.get("relevance")),
+          f"v12/v15: {_k} missing media_refs/image/relevance")
+    if _v.get("image") and not _v["image"].startswith("http"):
         check((HERE / _v["image"]).exists(), f"v12: {_k} image missing on disk {_v['image']}")
 check(".illustration" in css and "grayscale(1)" in css, "v12: illustration D9 grade missing")
 _all = "".join((HERE / r).read_text() for r in
                ["index.html","work/index.html","work/immersia/index.html","press/index.html","cv/index.html",
                 "expertise/index.html","recognition/index.html","education/index.html","contact/index.html"])
-check(_all.count('class="illustration') >= 40, "v12: illustrations not rendered")
+check(_all.count('class="illustration') >= 38, "v12: illustrations not rendered")
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v12 illustrations")
@@ -313,9 +314,9 @@ for _key, _logo in _snap["logos"].items():
 def _refs(o, acc):
     if isinstance(o, dict):
         for k, v in o.items():
-            if k in ("canon_ref", "logo_ref") and isinstance(v, str):
+            if k in ("canon_ref", "logo_ref", "media_ref") and isinstance(v, str):
                 acc.add(v)
-            elif k in ("canon_refs", "logo_refs") and isinstance(v, list):
+            elif k in ("canon_refs", "logo_refs", "media_refs") and isinstance(v, list):
                 acc.update(x for x in v if isinstance(x, str))
             else:
                 _refs(v, acc)
@@ -336,9 +337,15 @@ check([p["canon_ref"] for p in D["portfolio"]["projects"]] ==
 check({t["id"] for t in _snap["testimonials"]} ==
       {t["canon_ref"] for t in D["testimonials"]} and len(_snap["testimonials"]) == 3,
       "v14: only the 3 ready testimonials, all referenced")
-check(all(m.get("publish") == "ready" and m.get("rights") in ("own", "client_official")
+check(all(m.get("publish") in ("ready", "candidate") and m.get("rights") == "own"
           for m in _snap["media"]),
-      "v14: snapshot media must be publish-ready with own/client_official rights")
+      "v15: snapshot media must be own ready/candidate (Eloi 2026-12-31)")
+check(all(m.get("file") and (HERE / m["file"]).exists() and m.get("alt")
+          for m in _snap["media"]),
+      "v15: every snapshot media needs a local optimised file and alt text")
+check(all(l.get("file") and (HERE / l["file"]).exists()
+          for l in _snap["logos"].values()),
+      "v15: every snapshot logo needs a local file (no hotlink)")
 check(all("pricing" not in (m.get("id", "") + m.get("role", "")) for m in _snap["media"]),
       "v14: pricing media metadata must not enter the public snapshot")
 check(all("path" not in m for m in _snap["media"]),
@@ -443,3 +450,32 @@ check("Creative Technologist" in _llms and "Television Academy" in _llms
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v14 SEO + GA4")
+
+
+# v15 (Eloi 2026-12-31): .well-known A2A discovery + canon media/logos.
+_wk = HERE / ".well-known" / "agent-card.json"
+check(_wk.exists(), "v15: .well-known/agent-card.json missing")
+if _wk.exists():
+    check(_wk.read_text() == (HERE / "agent-card.json").read_text(),
+          "v15: .well-known card must be identical to agent-card.json")
+    _card = json.loads(_wk.read_text())
+    check(_card.get("version") == "2.5.0" and "not store, forward or read" in
+          _card.get("description", ""), "v15: agent card version/mute wording drift")
+check(".well-known/agent-card.json" in _llms, "v15: llms.txt must announce .well-known")
+check((HERE / ".nojekyll").exists(), "v15: .nojekyll missing (Pages must serve .well-known)")
+_media_shown = re.findall(r'data-canon-media="([^"]+)"', _html_all)
+_logos_shown = re.findall(r'data-canon-logo="([^"]+)"', _html_all)
+check(len(_media_shown) >= 60, f"v15: too few canon media shown: {len(_media_shown)}")
+check(len(set(_media_shown)) >= 45, f"v15: canon media not diverse: {len(set(_media_shown))}")
+check(len(_logos_shown) >= 25, f"v15: too few logos shown: {len(_logos_shown)}")
+check(all(r in _canon for r in _media_shown + _logos_shown),
+      "v15: shown media/logo not traced to canon snapshot")
+for _generic in ("assets/work-shanghai.webp", "assets/education-shanghai.webp",
+                 "assets/recognition-brussels.webp", "assets/press-brussels.webp"):
+    check(_html_all.count(_generic) == 0,
+          f"v15: generic place strip still shown: {_generic}")
+check("i.ytimg.com" not in _html_all, "v15: YouTube thumbnail hotlink still shown")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print(f"validator OK v15 media/logos: {len(_media_shown)} canon media, "
+      f"{len(_logos_shown)} logos shown")

@@ -98,7 +98,7 @@ French native, English fluent. Mandarin Chinese and Dutch: passive knowledge onl
 - Canonical profile: https://eloigerard.github.io/ (generated from one data file; this README is its mirror)
 - Machine-readable profile: https://eloigerard.github.io/profile.json (schema.org Person)
 - llms.txt: https://eloigerard.github.io/llms.txt
-- Agent card (A2A): https://eloigerard.github.io/agent-card.json
+- Agent card (A2A): https://eloigerard.github.io/.well-known/agent-card.json (same card at https://eloigerard.github.io/agent-card.json)
 - MCP endpoint (Streamable HTTP, read-only): https://eloi-mcp.citylayertours-site.workers.dev/
 - A2A endpoint: https://eloi-a2a.citylayertours-site.workers.dev/ (discovery only, serves the same canonical card; messages there are not stored, forwarded or read)
 - Representative: The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval.

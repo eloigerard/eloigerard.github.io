@@ -931,362 +931,387 @@
   },
   "media_thumbs": {
    "home": {
-    "image": "assets/home-ny.webp"
+    "image": "assets/canon/immersia-platform-cover-immersia-hero.webp"
    },
    "work": {
-    "image": "assets/work-shanghai.webp"
+    "image": "assets/canon/anna-cover-anna-virtual-concierge-video.webp"
    },
    "press": {
-    "image": "assets/press-brussels.webp"
+    "image": "assets/canon/plot-point-filmography-cover-cannes-interview-eloi.webp"
    },
    "expertise": {
-    "image": "assets/expertise-ny-intersection.webp"
+    "image": "assets/canon/city-layer-tours-cover-clt-smart-glasses-grand-central.webp"
    },
    "recognition": {
-    "image": "assets/recognition-brussels.webp"
+    "image": "assets/canon/talks-speaking-photo-photo-01-4.webp"
    },
    "education": {
-    "image": "assets/education-shanghai.webp"
+    "image": "assets/canon/anna-cover-anna-virtual-concierge.webp"
    },
    "contact": {
-    "image": "assets/contact-ny-brownstones.webp"
+    "image": "assets/canon/eloi-clt-guide-guide-central-library.webp"
    },
    "cv": {
-    "image": "assets/contact-ny-brownstones.webp"
+    "image": "assets/canon/immersia-platform-cover-immersia-hero.webp"
    }
   }
  },
  "illustrations": {
-  "note": "v13 (Eloi 2026-12-31): canon illustrations remapped to the validated 44-station structure, relevance per station, config-driven. Placeholders flagged in relevance where the canon has no pertinent image (Los Angeles, Under the Skin still).",
+  "note": "v15 (Eloi 2026-12-31): real canon media per station, publish ready/candidate, rights own only. Honest placeholders, no gallery: recognition:tv-academy and education x3 (no own canon image; institution logos pending perso diff validation). Generic place strips retired.",
   "stations": {
    "home:now": {
-    "caption": "Brooklyn brownstones at night",
-    "credit": "AI-generated image",
-    "image": "assets/contact-ny-brownstones.webp",
-    "relevance": "Immersia now, New York/Brooklyn (v13 station home:now)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-cover-immersia-hero",
+     "media:immersia-platform-cover-immersia-nyc-glasses-film",
+     "media:city-layer-tours-cover-clt-smart-glasses-grand-central"
+    ],
+    "caption": "Immersia in the field, New York",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "home:selected-proof": {
-    "caption": "New York intersection at night",
-    "credit": "AI-generated image",
-    "image": "assets/expertise-ny-intersection.webp",
-    "relevance": "Immersia tested live in New York streets (v13 station home:selected-proof)",
-    "layout": "strip"
+    "media_refs": [
+     "media:drift-king-legend-cover-drift-king-legend-maxres",
+     "media:city-layer-tours-cover-clt-reel-grand-central-cover",
+     "media:talks-speaking-photo-photo-01-4"
+    ],
+    "caption": "Selected proof, in images",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "home:journey": {
-    "caption": "Grand-Place, Brussels",
-    "credit": "Photo by François Genon (Unsplash)",
-    "image": "assets/press-brussels.webp",
-    "relevance": "Journey starts in Brussels (v13 station home:journey)",
-    "layout": "strip"
+    "media_refs": [
+     "media:misc-cover-eloi-rob-portrait-1",
+     "media:city-layer-tours-photo-030-hollywood-film-tour-group",
+     "media:city-layer-tours-cover-clt-reel-grand-central-cover"
+    ],
+    "caption": "Shanghai, Los Angeles, New York",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "home:point-of-view": {
-    "caption": "Eloi Gerard",
-    "credit": "Portrait, canon pack",
-    "image": "assets/eloi-waist.webp",
-    "relevance": "About = the guide himself (v13 station home:point-of-view)",
-    "layout": "strip"
+    "media_refs": [
+     "media:city-layer-tours-photo-dtla-walking-tour-guide-storytelling-moment-with-guests-in-shaded-plaza",
+     "media:immersia-platform-graphic-animal-characters-group-guided-city-tour"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "home:highlights": {
-    "caption": "Eloi Gerard",
-    "credit": "Portrait, canon pack",
-    "image": "assets/eloi-studio.webp",
-    "relevance": "Five facts about Eloi (v13 station home:highlights)",
-    "layout": "strip"
+    "media_refs": [
+     "media:talks-speaking-photo-conference-01",
+     "media:fuzhou-cover-fuzhou-poster-16x9"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:work": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "Portfolio intro, Shanghai origin of the work (v13 station work:work)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-cover-immersia-hero",
+     "media:anna-cover-anna-virtual-concierge-video",
+     "media:drift-king-legend-cover-drift-king-legend-maxres",
+     "media:thomas-cook-bhutan-cover-bhutan-kingdom-happiness"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:immersia-problem": {
-    "caption": "New York intersection at night",
-    "credit": "AI-generated image",
-    "image": "assets/expertise-ny-intersection.webp",
-    "relevance": "Problem in real streets (v13 station work:immersia-problem)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-screenshot-how-it-works-hero",
+     "media:city-layer-tours-photo-dtla-walking-tour-tour-group-at-grand-central-market-exterior-arcade"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:immersia-surfaces": {
-    "caption": "Brooklyn brownstones at night",
-    "credit": "AI-generated image",
-    "image": "assets/contact-ny-brownstones.webp",
-    "relevance": "Surfaces over Brooklyn streets (v13 station work:immersia-surfaces)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-screenshot-play-screenshot-1",
+     "media:immersia-platform-screenshot-play-screenshot-2",
+     "media:immersia-platform-screenshot-app-join"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:immersia-decisions": {
-    "caption": "New York intersection at night",
-    "credit": "AI-generated image",
-    "image": "assets/expertise-ny-intersection.webp",
-    "relevance": "Decision: live groups in real streets (v13 station work:immersia-decisions)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-graphic-animal-characters-harmony-peace-resolution",
+     "media:immersia-platform-screenshot-features-ai-translation-hero"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:immersia-field": {
-    "caption": "Brooklyn brownstones at night",
-    "credit": "AI-generated image",
-    "image": "assets/contact-ny-brownstones.webp",
-    "relevance": "Status, Brooklyn field testing (v13 station work:immersia-field)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-cover-immersia-nyc-grand-central-photo",
+     "media:city-layer-tours-screenshot-new-york-hero"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:immersia-status": {
-    "caption": "New York street at night",
-    "credit": "Photo by Matteo Modica (Unsplash)",
-    "image": "assets/home-ny.webp",
-    "relevance": "Built and tested in New York (v13 station work:immersia-status)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-screenshot-home-hero",
+     "media:immersia-platform-screenshot-play-screenshot-3",
+     "media:immersia-platform-cover-immersia-teaser-final-cover"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:anna": {
-    "caption": "Shanghai, closer",
-    "credit": "Photo via Pexels",
-    "image": "assets/education-shanghai.webp",
-    "relevance": "Anna decision, Shanghai hospitality (v13 station work:anna)",
-    "layout": "strip"
+    "media_refs": [
+     "media:anna-cover-anna-virtual-concierge-video",
+     "media:anna-photo-iphones-anna-1",
+     "media:anna-photo-mockupfichier-5-1"
+    ],
+    "caption": "Anna, the virtual concierge, Shanghai 2020",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:bhutan": {
-    "caption": "Bhutan: A Kingdom of Happiness, 360° film still",
-    "credit": "YouTube thumbnail, canon video",
-    "image": "https://i.ytimg.com/vi/2Oy3NXFyMig/hqdefault.jpg",
-    "relevance": "Bhutan film (v13 station work:bhutan)",
-    "layout": "strip"
+    "media_refs": [
+     "media:thomas-cook-bhutan-cover-bhutan-kingdom-happiness",
+     "media:panda-photo-panda-thomas-cook-still"
+    ],
+    "caption": "Bhutan: A Kingdom of Happiness, 360°",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:drift-king": {
-    "caption": "The Drift King, brand film still",
-    "credit": "YouTube thumbnail, canon video",
-    "image": "https://i.ytimg.com/vi/WLWKnOoIRys/hqdefault.jpg",
-    "relevance": "Drift King film (v13 station work:drift-king)",
-    "layout": "strip"
+    "media_refs": [
+     "media:drift-king-legend-cover-drift-king-legend-maxres",
+     "media:drift-king-legend-photo-drift-king-prod-03",
+     "media:drift-king-legend-photo-drift-king-prod-04"
+    ],
+    "caption": "The Drift King, production and film",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:under-the-skin": {
-    "caption": "Grand-Place, Brussels, closer",
-    "credit": "Photo by François Genon (Unsplash)",
-    "image": "assets/recognition-brussels.webp",
-    "relevance": "IDFA selection; no film still in canon, Brussels closer crop as placeholder to validate (v13 station work:under-the-skin)",
-    "layout": "strip"
+    "media_refs": [
+     "media:talks-speaking-photo-photo-01-6",
+     "media:talks-speaking-photo-photo-02-6",
+     "media:talks-speaking-photo-photo-03-6"
+    ],
+    "caption": "Under the Skin, Rio de Janeiro",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:archive-shanghai": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "Portfolio intro, Shanghai origin of the work (v13 station work:archive-shanghai)",
-    "layout": "strip"
+    "media_refs": [
+     "media:metro-20th-anniversary-photo-072",
+     "media:hyatt-romance-photo-wechatimg2951",
+     "media:fuzhou-cover-fuzhou-poster-16x9",
+     "media:miele-cover-miele-house-shanghai"
+    ],
+    "caption": "Shanghai brands, 2015–2021",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:archive-film": {
-    "caption": "Grand-Place, Brussels",
-    "credit": "Photo by François Genon (Unsplash)",
-    "image": "assets/press-brussels.webp",
-    "relevance": "INSAS Brussels (v13 station work:archive-film)",
-    "layout": "strip"
+    "media_refs": [
+     "media:cannibal-cover-cannibal-trailer",
+     "media:plot-point-filmography-cover-cannes-interview-eloi"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:archive-games": {
-    "caption": "New York intersection at night",
-    "credit": "AI-generated image",
-    "image": "assets/expertise-ny-intersection.webp",
-    "relevance": "FIVARS Los Angeles; no LA image in canon, NY intersection placeholder to validate (v13 station work:archive-games)",
-    "layout": "strip"
+    "media_refs": [
+     "media:andys-world-cover-end-andys-world-keyart",
+     "media:pipe-dream-co-cover-end-pipe-dream-keyart",
+     "media:arabian-heroes-cover-end-arabian-heroes-keyart"
+    ],
+    "caption": "Games, Los Angeles",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "work:archive-community": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "XR-Story connects China's XR scene, Shanghai (v13 station work:archive-community)",
-    "layout": "strip"
+    "media_refs": [
+     "media:talks-speaking-photo-photo-01-4",
+     "media:talks-speaking-photo-photo-03-4"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "expertise:exp-co-present-experiences": {
-    "caption": "Brooklyn brownstones at night",
-    "credit": "AI-generated image",
-    "image": "assets/contact-ny-brownstones.webp",
-    "relevance": "Co-present groups in a place (v13 station expertise:exp-co-present-experiences)",
-    "layout": "strip"
+    "media_refs": [
+     "media:city-layer-tours-photo-dtla-walking-tour-tour-group-circle-discussion-in-urban-plaza",
+     "media:city-layer-tours-photo-central-library-guests-and-tour-guide-downtown-los-angeles-walking-tour"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "expertise:exp-smart-glasses-spatial": {
-    "caption": "New York intersection at night",
-    "credit": "AI-generated image",
-    "image": "assets/expertise-ny-intersection.webp",
-    "relevance": "Smart glasses over a New York intersection (v13 station expertise:exp-smart-glasses-spatial)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-screenshot-features-smart-glasses-hero",
+     "media:city-layer-tours-photo-xreal-air-glasses"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "expertise:exp-ai-agents-mcp": {
-    "caption": "New York street at night",
-    "credit": "Photo by Matteo Modica (Unsplash)",
-    "image": "assets/home-ny.webp",
-    "relevance": "Agents anchored in the city (v13 station expertise:exp-ai-agents-mcp)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-screenshot-features-ai-translation-hero",
+     "media:anna-photo-iphones-anna-1"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "expertise:exp-creative-technology": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "Creative technology built in Shanghai (v13 station expertise:exp-creative-technology)",
-    "layout": "strip"
+    "media_refs": [
+     "media:eloi-vr-eloi-vr-1013",
+     "media:drift-king-legend-photo-drift-king-prod-04"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "expertise:exp-product-international": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "Selected work spans Shanghai to New York; Bund = CrowsNest years (v13 station expertise:exp-product-international)",
-    "layout": "strip"
+    "media_refs": [
+     "media:misc-cover-eloi-rob-portrait-1",
+     "media:miele-cover-miele-house-shanghai"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "cv:period-new-york-los-angeles": {
-    "caption": "New York street at night",
-    "credit": "Photo by Matteo Modica (Unsplash)",
-    "image": "assets/home-ny.webp",
-    "relevance": "Position in New York (v13 station cv:period-new-york-los-angeles)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-cover-immersia-hero",
+     "media:city-layer-tours-photo-angels-flight-downtown-los-angeles-walking-tour"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "cv:period-shanghai": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "Position in Shanghai (v13 station cv:period-shanghai)",
-    "layout": "strip"
+    "media_refs": [
+     "media:anna-cover-anna-virtual-concierge-video",
+     "media:metro-20th-anniversary-photo-072"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "cv:period-brussels": {
-    "caption": "Grand-Place, Brussels",
-    "credit": "Photo by François Genon (Unsplash)",
-    "image": "assets/press-brussels.webp",
-    "relevance": "Position in Brussels (v13 station cv:period-brussels)",
-    "layout": "strip"
-   },
-   "cv:print": {
-    "caption": "Eloi Gerard",
-    "credit": "Portrait, canon pack",
-    "image": "assets/eloi-full.webp",
-    "relevance": "CV intro portrait (v13 station cv:print)",
-    "layout": "strip"
-   },
-   "recognition:tv-academy": {
-    "caption": "New York intersection at night",
-    "credit": "AI-generated image",
-    "image": "assets/expertise-ny-intersection.webp",
-    "relevance": "Television Academy, US industry / New York (v13 station recognition:tv-academy)",
-    "layout": "strip"
+    "media_refs": [
+     "media:cannibal-cover-cannibal-trailer",
+     "media:plot-point-filmography-cover-cannes-interview-eloi"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "recognition:xr-story": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "XR-Story connects China's XR scene, Shanghai (v13 station recognition:xr-story)",
-    "layout": "strip"
+    "media_refs": [
+     "media:talks-speaking-photo-photo-02-4",
+     "media:talks-speaking-photo-photo-03-4"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "recognition:awards": {
-    "caption": "Bhutan: A Kingdom of Happiness, 360° film still",
-    "credit": "YouTube thumbnail, canon video",
-    "image": "https://i.ytimg.com/vi/2Oy3NXFyMig/hqdefault.jpg",
-    "relevance": "Bhutan award, film still (v13 station recognition:awards)",
-    "layout": "strip"
+    "media_refs": [
+     "media:thomas-cook-bhutan-cover-bhutan-kingdom-happiness",
+     "media:fuzhou-cover-fuzhou-360vr",
+     "media:andys-world-cover-end-andys-world-keyart"
+    ],
+    "caption": "Awarded work",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "recognition:jury-mentoring": {
-    "caption": "Shanghai, closer",
-    "credit": "Photo via Pexels",
-    "image": "assets/education-shanghai.webp",
-    "relevance": "Languages across Brussels/Shanghai/New York (v13 station recognition:jury-mentoring)",
-    "layout": "strip"
+    "media_refs": [
+     "media:talks-speaking-photo-photo-01-3",
+     "media:talks-speaking-photo-photo-01-10"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "recognition:testimonials": {
-    "caption": "Eloi Gerard",
-    "credit": "Portrait, canon pack",
-    "image": "assets/eloi-waist.webp",
-    "relevance": "About = the guide himself (v13 station recognition:testimonials)",
-    "layout": "strip"
+    "media_refs": [
+     "media:eloi-clt-guide-headshot-profile",
+     "media:misc-cover-eloi-rob-portrait-1"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "press:featured": {
-    "caption": "Shanghai, closer",
-    "credit": "Photo via Pexels",
-    "image": "assets/education-shanghai.webp",
-    "relevance": "Labbrand Shanghai seminar (v13 station press:featured)",
-    "layout": "strip"
+    "media_refs": [
+     "media:anna-photo-mockupfichier-5-1",
+     "media:plot-point-filmography-cover-cannes-interview-eloi"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "press:interviews": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "China/Shanghai XR press (v13 station press:interviews)",
-    "layout": "strip"
+    "media_refs": [
+     "media:plot-point-filmography-cover-cannes-interview-eloi",
+     "media:talks-speaking-photo-conference-01"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "press:coverage": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "China/Shanghai XR press (v13 station press:coverage)",
-    "layout": "strip"
+    "media_refs": [
+     "media:drift-king-legend-cover-drift-king-legend-maxres",
+     "media:anna-cover-anna-virtual-concierge"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "press:talks": {
-    "caption": "The Bund, Shanghai",
-    "credit": "Photo via Pexels",
-    "image": "assets/work-shanghai.webp",
-    "relevance": "China/Shanghai XR press (v13 station press:talks)",
-    "layout": "strip"
+    "media_refs": [
+     "media:talks-speaking-photo-photo-01-5",
+     "media:talks-speaking-photo-photo-01"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
-   "education:degrees": {
-    "caption": "Grand-Place, Brussels",
-    "credit": "Photo by François Genon (Unsplash)",
-    "image": "assets/press-brussels.webp",
-    "relevance": "Belgian education, Brussels Grand-Place (v13 station education:degrees)",
-    "layout": "strip"
-   },
-   "education:film-improv": {
-    "caption": "Grand-Place, Brussels",
-    "credit": "Photo by François Genon (Unsplash)",
-    "image": "assets/press-brussels.webp",
-    "relevance": "INSAS Brussels (v13 station education:film-improv)",
-    "layout": "strip"
-   },
-   "education:languages": {
-    "caption": "Shanghai, closer",
-    "credit": "Photo via Pexels",
-    "image": "assets/education-shanghai.webp",
-    "relevance": "Languages across Brussels/Shanghai/New York (v13 station education:languages)",
-    "layout": "strip"
+   "contact:contact": {
+    "media_refs": [
+     "media:eloi-clt-guide-guide-central-library"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
    "contact:elsewhere": {
-    "caption": "New York intersection at night",
-    "credit": "AI-generated image",
-    "image": "assets/expertise-ny-intersection.webp",
-    "relevance": "Immersia tested live in New York streets (v13 station contact:elsewhere)",
-    "layout": "strip"
+    "media_refs": [
+     "media:immersia-platform-screenshot-demo-new-york-hero",
+     "media:city-layer-tours-screenshot-home-hero"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    },
-   "work:immersia": {
-    "caption": "Brooklyn brownstones at night",
-    "credit": "AI-generated image",
-    "image": "assets/contact-ny-brownstones.webp",
-    "relevance": "Status, Brooklyn field testing (v13 station work:immersia)",
-    "layout": "strip"
-   },
-   "work:problem": {
-    "caption": "New York intersection at night",
-    "credit": "AI-generated image",
-    "image": "assets/expertise-ny-intersection.webp",
-    "relevance": "Problem in real streets (v13 station work:problem)",
-    "layout": "strip"
-   },
-   "work:surfaces": {
-    "caption": "Brooklyn brownstones at night",
-    "credit": "AI-generated image",
-    "image": "assets/contact-ny-brownstones.webp",
-    "relevance": "Surfaces over Brooklyn streets (v13 station work:surfaces)",
-    "layout": "strip"
-   },
-   "work:principles": {
-    "caption": "Eloi Gerard",
-    "credit": "Portrait, canon pack",
-    "image": "assets/eloi-waist.webp",
-    "relevance": "Design principles, the designer (v13 station work:principles)",
-    "layout": "strip"
-   },
-   "work:built": {
-    "caption": "New York street at night",
-    "credit": "Photo by Matteo Modica (Unsplash)",
-    "image": "assets/home-ny.webp",
-    "relevance": "Built and tested in New York (v13 station work:built)",
-    "layout": "strip"
-   },
-   "work:status": {
-    "caption": "Brooklyn brownstones at night",
-    "credit": "AI-generated image",
-    "image": "assets/contact-ny-brownstones.webp",
-    "relevance": "Status, Brooklyn field testing (v13 station work:status)",
-    "layout": "strip"
+   "home:identity": {
+    "media_refs": [
+     "media:eloi-vr-eloi-vr-1009"
+    ],
+    "caption": "",
+    "relevance": "Canon media, candidate rights own (Eloi 2026-12-31)",
+    "layout": "gallery"
    }
   }
  },
@@ -1560,10 +1585,15 @@
  "clients": [
   {
    "logo_refs": [
-    "logo:peugeot",
+    "logo:peugeot"
+   ],
+   "display": "Peugeot"
+  },
+  {
+   "logo_refs": [
     "logo:citroen"
    ],
-   "display": "Peugeot Citroën"
+   "display": "Citroen"
   },
   {
    "logo_refs": [
@@ -1593,7 +1623,13 @@
    "logo_refs": [
     "logo:logitech"
    ],
-   "display": "Logitech G"
+   "display": "Logitech"
+  },
+  {
+   "logo_refs": [
+    "logo:milliken"
+   ],
+   "display": "Milliken"
   }
  ],
  "canon": {
@@ -1611,5 +1647,126 @@
    "press:under-the-skin-idfa",
    "press:cannibal-la-libre"
   ]
+ },
+ "logo_rows": {
+  "home:selected-proof": {
+   "logo_refs": [
+    "media:immersia-platform-logo-immersia-icon-1024",
+    "logo:logitech",
+    "logo:television-academy"
+   ],
+   "small": true
+  },
+  "work:work": {
+   "logo_refs": [
+    "logo:peugeot",
+    "logo:citroen",
+    "logo:thomas-cook",
+    "logo:hyatt",
+    "logo:club-med",
+    "logo:miele",
+    "logo:logitech",
+    "logo:milliken"
+   ]
+  },
+  "work:archive-shanghai": {
+   "logo_refs": [
+    "logo:metro",
+    "logo:cache-cache",
+    "logo:vanke",
+    "logo:zeiss",
+    "logo:porsche",
+    "logo:adidas",
+    "logo:codelco",
+    "logo:milliken"
+   ]
+  },
+  "expertise:exp-product-international": {
+   "logo_refs": [
+    "logo:peugeot",
+    "logo:citroen",
+    "logo:thomas-cook",
+    "logo:hyatt",
+    "logo:club-med",
+    "logo:miele"
+   ],
+   "small": true
+  },
+  "cv:period-new-york-los-angeles": {
+   "logo_refs": [
+    "media:immersia-platform-logo-immersia-icon-1024",
+    "media:city-layer-tours-logo-city-layer-tours-logo-nobg"
+   ],
+   "small": true
+  },
+  "cv:period-shanghai": {
+   "logo_refs": [
+    "media:misc-logo-crowsnest-full-logo",
+    "logo:happy-finish",
+    "logo:peugeot",
+    "logo:citroen",
+    "logo:thomas-cook",
+    "logo:hyatt",
+    "logo:club-med"
+   ],
+   "small": true
+  },
+  "cv:period-brussels": {
+   "logo_refs": [
+    "logo:deloitte",
+    "logo:accenture"
+   ],
+   "small": true
+  },
+  "recognition:tv-academy": {
+   "logo_refs": [
+    "logo:television-academy"
+   ]
+  },
+  "recognition:xr-story": {
+   "logo_refs": [
+    "logo:xr4europe",
+    "logo:euromersive",
+    "logo:stereopsia"
+   ],
+   "small": true
+  },
+  "recognition:awards": {
+   "logo_refs": [
+    "logo:thomas-cook",
+    "logo:vanke"
+   ],
+   "small": true
+  },
+  "recognition:jury-mentoring": {
+   "logo_refs": [
+    "logo:stereopsia",
+    "logo:startup-wise-guys",
+    "logo:usc",
+    "logo:belwest",
+    "logo:xr4europe"
+   ],
+   "small": true
+  },
+  "press:featured": {
+   "logo_refs": [
+    "logo:logitech"
+   ],
+   "small": true
+  },
+  "press:talks": {
+   "logo_refs": [
+    "logo:belwest",
+    "logo:stereopsia"
+   ],
+   "small": true
+  },
+  "contact:elsewhere": {
+   "logo_refs": [
+    "media:immersia-platform-logo-immersia-icon-1024",
+    "media:city-layer-tours-logo-city-layer-tours-logo-nobg"
+   ],
+   "small": true
+  }
  }
 }

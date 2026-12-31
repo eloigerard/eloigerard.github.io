@@ -3,6 +3,7 @@
 stations, editorial copy) + canon/site.json (factual snapshot of the
 private canon, resolved by canon_ref; see refresh_canon.py).
 Outputs: index.html, profile.json, llms.txt, agent-card.json,
+.well-known/agent-card.json (identical A2A discovery copy),
 README-profile.md, sitemap.xml, robots.txt, work/index.html,
 work/immersia/index.html, cv/index.html, profile/index.html (alias),
 portfolio.json, work.md,
@@ -34,9 +35,9 @@ for _key, _logo in SNAP["logos"].items():
 def _collect_refs(o, acc):
     if isinstance(o, dict):
         for k, v in o.items():
-            if k in ("canon_ref", "logo_ref") and isinstance(v, str):
+            if k in ("canon_ref", "logo_ref", "media_ref") and isinstance(v, str):
                 acc.add(v)
-            elif k in ("canon_refs", "logo_refs") and isinstance(v, list):
+            elif k in ("canon_refs", "logo_refs", "media_refs") and isinstance(v, list):
                 acc.update(x for x in v if isinstance(x, str))
             else:
                 _collect_refs(v, acc)
@@ -526,6 +527,30 @@ filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .35s ease}
 @media(orientation:portrait){.illustration{margin-bottom:var(--space-md)}
 .illustration .ill-frame{aspect-ratio:21/7}.illustration figcaption{display:none}}
 @media print{.illustration{display:none}}
+/* v15 (Eloi 2026-12-31): canon media galleries + logo rows. Real canon
+   images (candidate, rights own) replace generic place strips; logos
+   render monochrome-light on black, harmonised height, no white boxes. */
+.illustration--gallery .ill-grid{display:grid;gap:.45rem;height:clamp(6.5rem,15vh,9.5rem)}
+.illustration--gallery .ill-frame{position:relative;height:100%;aspect-ratio:auto}
+.illustration--gallery img{position:absolute;inset:0}
+.illustration--gallery[data-count="2"] .ill-grid{grid-template-columns:1.6fr 1fr}
+.illustration--gallery[data-count="3"] .ill-grid{grid-template-columns:1.5fr 1fr 1fr}
+.illustration--gallery[data-count="4"] .ill-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+
+.illustration--gallery figcaption{display:block}
+.logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.9rem;
+margin:var(--space-lg) 0 0;padding:0}
+.logo-row img{height:1.55rem;width:auto;max-width:8.5rem;object-fit:contain;
+display:block;opacity:.86}
+.logo-row img.logo--silhouette{filter:grayscale(1) brightness(0) invert(1)}
+.logo-row img.logo--invert{filter:grayscale(1) invert(1);mix-blend-mode:screen}
+.logo-row img.logo--natural{filter:grayscale(.35) brightness(1.05)}
+.logo-row--small img{height:1.15rem;max-width:6.5rem}
+@media(max-height:850px){.illustration--gallery .ill-grid{height:6.2rem}.logo-row{margin-top:var(--space-md)}.logo-row img{height:1.1rem}}
+@media(orientation:portrait){.illustration--gallery .ill-grid{height:clamp(5rem,12vh,7.5rem)}
+.logo-row{gap:.7rem 1.1rem;margin-top:var(--space-md)}
+.logo-row img{height:1.05rem;max-width:5.5rem}}
+@media print{.logo-row img{filter:grayscale(1);mix-blend-mode:normal;opacity:1}}
 /* Canon media: one automatic format — D9 grade, constant ratio, discreet
    caption, lazy. Config lives in data.json; curation cleanup comes later. */
 .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
@@ -1103,7 +1128,19 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
         cls = "panel panel--wide" if wide else "panel"
         foot = footer_html(prefix, page=page) if i == len(sections) - 1 else ""
         _ill = D.get("illustrations", {}).get("stations", {}).get(page + ":" + sid)
-        if _ill and _ill.get("image"):
+        if _ill and _ill.get("media_refs"):
+            _frames = ""
+            for _ref in _ill["media_refs"]:
+                _m = CANON[_ref]
+                _frames += (f'<div class="ill-frame"><img src="{E(prefix + _m["file"])}" '
+                            f'alt="{E(_m.get("alt", ""))}" loading="lazy" decoding="async" '
+                            f'data-canon-media="{E(_ref)}"></div>')
+            _cap = _ill.get("caption", "")
+            html = (f'<figure class="illustration illustration--gallery" '
+                    f'data-count="{len(_ill["media_refs"])}"><div class="ill-grid">{_frames}</div>'
+                    + (f'<figcaption>{E(_cap)}</figcaption>' if _cap else "")
+                    + '</figure>') + html
+        elif _ill and _ill.get("image"):
             _src = _ill["image"] if _ill["image"].startswith("http") else prefix + _ill["image"]
             _cap = " · ".join(x for x in [_ill.get("caption", ""), _ill.get("credit", "")] if x)
             _cls = "illustration illustration--strip" if _ill.get("layout") == "strip" else "illustration"
@@ -1112,6 +1149,16 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
                     f'decoding="async"></div>'
                     + (f'<figcaption>{E(_cap)}</figcaption>' if _cap else "")
                     + '</figure>') + html
+        _logos = D.get("logo_rows", {}).get(page + ":" + sid)
+        if _logos:
+            _imgs = ""
+            for _ref in _logos.get("logo_refs", []):
+                _l = CANON[_ref]
+                _imgs += (f'<img class="logo--{_l.get("treatment", "silhouette")}" '
+                          f'src="{E(prefix + _l["file"])}" alt="{E(_l["name"])} logo" '
+                          f'loading="lazy" decoding="async" data-canon-logo="{E(_ref)}">')
+            _cls = "logo-row logo-row--small" if _logos.get("small") else "logo-row"
+            html = html + f'<div class="{_cls}" aria-label="Logos">{_imgs}</div>'
         gattr = f' data-group="{E(grp)}"' if grp else ""
         body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}"{gattr}>'
                  f'<div class="{cls}">{html}{foot}</div></section>\n')
@@ -1238,6 +1285,7 @@ canon = {
     "disclosure": D["disclosure"], "contact": {**D["contact"], "mcp": MCP_ENDPOINT},
     "machine": {"profile": D["url"] + "profile.json", "portfolio": D["url"] + "portfolio.json",
                 "llms": D["url"] + "llms.txt", "agentCard": D["url"] + "agent-card.json",
+                "agentCardWellKnown": D["url"] + ".well-known/agent-card.json",
                 "canon": D["url"] + "mcp/canon.json", "mcp": MCP_ENDPOINT},
 }
 (HERE / "mcp").mkdir(exist_ok=True)
@@ -1277,7 +1325,11 @@ card = {
                   "linkedin": D["contact"]["linkedin"], "note": D["contact"]["note"]},
     "x-disclosure": D["disclosure"], "x-representative": D["representative"],
 }
-(HERE / "agent-card.json").write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n")
+_card_text = json.dumps(card, indent=2, ensure_ascii=False) + "\n"
+(HERE / "agent-card.json").write_text(_card_text)
+(HERE / ".well-known").mkdir(exist_ok=True)
+(HERE / ".well-known" / "agent-card.json").write_text(_card_text)
+(HERE / ".nojekyll").write_text("")
 
 work_md = "\n".join(f"- [{p['title']}]({D['url']}work/#{p['id']}) — {p['subtitle']} ({p['period']}, {p['role']})" for p in D["portfolio"]["projects"])
 exp_md = "\n\n".join(f"### {e['role']} — {e['place']} ({e['period']})\n\n{e['detail']}" for e in D["experience"])
@@ -1329,7 +1381,7 @@ Full portfolio: {D['url']}work/ · machine-readable: {D['url']}portfolio.json
 - Canonical profile: {D['url']} (generated from one data file; this README is its mirror)
 - Machine-readable profile: {D['url']}profile.json (schema.org Person)
 - llms.txt: {D['url']}llms.txt
-- Agent card (A2A): {D['url']}agent-card.json
+- Agent card (A2A): {D['url']}.well-known/agent-card.json (same card at {D['url']}agent-card.json)
 - MCP endpoint (Streamable HTTP, read-only): {MCP_ENDPOINT}
 - A2A endpoint: {D['contact']['a2a']} (discovery only, serves the same canonical card; messages there are not stored, forwarded or read)
 - Representative: {D['representative']['first_person']}
@@ -1382,7 +1434,7 @@ Design system: one token set for every page (data.json "design"), rendered as {D
 - [profile.json]({D['url']}profile.json): schema.org Person
 - [portfolio.json]({D['url']}portfolio.json): schema.org ItemList of projects
 - [mcp/canon.json]({D['url']}mcp/canon.json): full canon resource — identity, experience, skills, every project (problem, decision, built, surfaces, principles, status, links), recognition, affiliations, education, contact, disclosure. The deep, queryable detail behind the pages.
-- [agent-card.json]({D['url']}agent-card.json): A2A Agent Card v0.3 (discovery)
+- [.well-known/agent-card.json]({D['url']}.well-known/agent-card.json): A2A Agent Card v0.3 (standard discovery; identical copy at [agent-card.json]({D['url']}agent-card.json))
 - MCP server (Streamable HTTP, read-only): {MCP_ENDPOINT} — serves mcp/canon.json as tools + resources; local stdio alternative in /mcp (`server.mjs`)
 - MCP tools: get_profile, list_projects, get_project, get_experience, get_skills, get_recognition, get_contact, search
 - LinkedIn: {D['sameAs'][0]}
@@ -1930,10 +1982,14 @@ def simple_page(key, title, desc, sections, next_url, prev_url, ld_extra=None):
 def _press_cards_for(group):
     return "".join(
         media_card(_p["url"], _p["kind"], _p["title"], _p["source"] + " · " + _p["date"],
-                   {"Entreprendre.fr": "../" + place_thumb("press"),
-                    "Logitech Japan": "https://i.ytimg.com/vi/WLWKnOoIRys/hqdefault.jpg",
-                    "CGTN Français": "../" + place_thumb("education"),
-                    "YouTube": "../" + place_thumb("recognition")}.get(_p["source"], "../" + place_thumb("work")))
+                   {"Entreprendre.fr": "../assets/canon/talks-speaking-photo-conference-01.webp",
+                    "ISPR, International Society for Presence Research": "../assets/canon/anna-cover-anna-virtual-concierge-video.webp",
+                    "Labbrand": "../assets/canon/anna-cover-anna-virtual-concierge-video.webp",
+                    "China Paradigm podcast, Daxue Consulting": "../assets/canon/talks-speaking-photo-photo-01-4.webp",
+                    "XR Roam Podcast": "../assets/canon/talks-speaking-photo-photo-01-4.webp",
+                    "Logitech Japan": "../assets/canon/drift-king-legend-cover-drift-king-legend-maxres.webp",
+                    "CGTN Français": "../assets/canon/anna-cover-anna-virtual-concierge.webp",
+                    "YouTube": "../assets/canon/plot-point-filmography-cover-cannes-interview-eloi.webp"}.get(_p["source"], "../" + place_thumb("work")))
         for _p in D.get("press", []) if _p["group"] == group)
 def _press_station(label, sid, title, intro, group):
     _tag = "h1" if sid == "featured" else "h2"

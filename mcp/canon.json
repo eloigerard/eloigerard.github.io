@@ -639,6 +639,7 @@
     "portfolio": "https://eloigerard.github.io/portfolio.json",
     "llms": "https://eloigerard.github.io/llms.txt",
     "agentCard": "https://eloigerard.github.io/agent-card.json",
+    "agentCardWellKnown": "https://eloigerard.github.io/.well-known/agent-card.json",
     "canon": "https://eloigerard.github.io/mcp/canon.json",
     "mcp": "https://eloi-mcp.citylayertours-site.workers.dev/"
   }

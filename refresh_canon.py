@@ -13,14 +13,18 @@ Usage (on Eloi's Mac, where both clones live):
 
 The snapshot keeps only what the site renders, with public fields only:
 works referenced from data.json, positions, education, awards, skills,
-testimonials, ready press, referenced events, media metadata (no internal
-paths) and referenced logos. Forbidden or internal material is dropped and
+testimonials, ready press, referenced events, referenced media and logos.
+Media selection (Eloi, 2026-12-31): publish ready OR candidate, rights
+own only, referenced from data.json illustrations/logo_rows; files are
+copied optimised into assets/canon/ (WebP, EXIF stripped) and logos into
+assets/logos/, so the public site never hotlinks or reads the private
+repo at runtime. Internal source paths never enter the snapshot. Forbidden or internal material is dropped and
 reported: unverified works (ECRU, AIIB, 46,xx), Puppedy, US Ghost
 Adventures, internal summaries/notes, prices, private data. Re-running
 with an unchanged canon leaves canon/site.json byte-identical (idempotent).
 After refreshing: python3 generate.py && python3 validate.py
 """
-import argparse, datetime, hashlib, json, pathlib, re, subprocess, sys, unicodedata
+import argparse, datetime, hashlib, io, json, pathlib, re, subprocess, sys, unicodedata, urllib.request
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "canon" / "site.json"
@@ -45,9 +49,9 @@ def refs_in_data():
     def walk(o):
         if isinstance(o, dict):
             for k, v in o.items():
-                if k in ("canon_ref", "canon_id", "logo_ref") and isinstance(v, str):
+                if k in ("canon_ref", "canon_id", "logo_ref", "media_ref") and isinstance(v, str):
                     found.add(v)
-                elif k in ("canon_refs", "logo_refs") and isinstance(v, list):
+                elif k in ("canon_refs", "logo_refs", "media_refs") and isinstance(v, list):
                     found.update(x for x in v if isinstance(x, str))
                 else:
                     walk(v)
@@ -62,7 +66,104 @@ def pick(obj, keys):
     return {k: obj[k] for k in keys if k in obj and obj[k] not in (None, [], "")}
 
 
-def build_snapshot(src, refs):
+IMAGE_KINDS = {"photo", "cover", "screenshot", "frame", "still", "graphic", "logo"}
+HOUSE_LOGO_NAMES = [("immersia", "Immersia"), ("city-layer", "City Layer Tours"),
+                    ("crowsnest", "CrowsNest XR"), ("end-", "END Entertainment")]
+
+
+def parse_model_media(path):
+    """Read career/model/media.yaml items without a yaml dependency."""
+    try:
+        import yaml  # type: ignore
+        return yaml.safe_load(path.read_text())["items"]
+    except Exception:
+        pass
+    items, cur, list_key = [], None, None
+    for line in path.read_text().splitlines():
+        m = re.match(r"^- id: (.+)$", line)
+        if m:
+            cur = {"id": m.group(1).strip()}; items.append(cur); list_key = None
+            continue
+        if cur is None:
+            continue
+        m = re.match(r"^  ([a-z_]+): ?(.*)$", line)
+        if m:
+            key, val = m.group(1), m.group(2).strip()
+            if val == "":
+                cur[key] = []; list_key = key
+            else:
+                cur[key] = val.strip("'\""); list_key = None
+            continue
+        m = re.match(r"^  - (.+)$", line)
+        if m and list_key:
+            cur[list_key].append(m.group(1).strip())
+    return items
+
+
+def optimise_image(src_path, out_path, max_w=1200, logo=False):
+    """Copy an image optimised, EXIF stripped. Returns (w, h)."""
+    from PIL import Image, ImageOps
+    img = ImageOps.exif_transpose(Image.open(src_path))
+    if logo:
+        img = img.convert("RGBA")
+        if img.width > 600:
+            img = img.resize((600, round(img.height * 600 / img.width)))
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        img.save(out_path, "PNG", optimize=True)
+    else:
+        img = img.convert("RGB")
+        if img.width > max_w:
+            img = img.resize((max_w, round(img.height * max_w / img.width)))
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        img.save(out_path, "WEBP", quality=76, method=6)
+    return img.width, img.height
+
+
+def logo_treatment(path):
+    """How a logo reads on the D9 black ground."""
+    if path.suffix.lower() == ".svg":
+        return "silhouette"
+    try:
+        from PIL import Image
+        img = Image.open(path).convert("RGBA")
+        alpha = img.getchannel("A")
+        if alpha.getextrema()[0] < 250:
+            return "silhouette"
+        corners = [img.getpixel((0, 0)), img.getpixel((img.width - 1, 0)),
+                   img.getpixel((0, img.height - 1))]
+        lum = sum(sum(c[:3]) / 3 for c in corners) / len(corners)
+        return "invert" if lum > 110 else "natural"
+    except Exception:
+        return "natural"
+
+
+def fetch_logo(url, out_base):
+    for ext in (".svg", ".png"):
+        out = out_base.with_suffix(ext)
+        if out.exists() and out.stat().st_size > 0:
+            head = out.read_bytes()[:8]
+            if (ext == ".svg") == (b"<" in head):
+                return out
+            out.unlink()
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 eloigerard-site-refresh"})
+    raw = urllib.request.urlopen(req, timeout=30).read()
+    ext = ".png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else ".svg"
+    out = out_base.with_suffix(ext)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if ext == ".svg":
+        text = raw.decode("utf-8", "replace")
+        text = re.sub(r"<script.*?</script>", "", text, flags=re.S | re.I)
+        out.write_text(text)
+    else:
+        from PIL import Image
+        img = Image.open(io.BytesIO(raw)).convert("RGBA")
+        if img.width > 600:
+            img = img.resize((600, round(img.height * 600 / img.width)))
+        img.save(out, "PNG", optimize=True)
+    return out
+
+
+def build_snapshot(src, refs, model_media=(), perso_root=None):
     excluded = []
     works = []
     for w in src["works"]:
@@ -94,18 +195,67 @@ def build_snapshot(src, refs):
                       "language", "work_ids"]) for p in src["press"]]
     events = [pick(e, ["id", "title", "type", "start", "city", "role", "work_ids"])
               for e in src["events"] if e["id"] in refs]
-    media = [pick(m, ["id", "kind", "dims", "role", "credit", "rights",
-                      "publish", "work_ids", "event_ids"])
-             for m in src["media"]
-             if m.get("publish") == "ready"
-             and "pricing" not in (m.get("id", "") + m.get("role", ""))
-             and not (set(m.get("work_ids", [])) & FORBIDDEN_WORKS)]
+    work_titles = {w["id"]: w.get("title", "") for w in src["works"]}
+    media = []
+    wanted_media = {r for r in refs if r.startswith("media:")}
+    by_id = {m["id"]: m for m in model_media}
+    for mid in sorted(wanted_media):
+        m = by_id.get(mid)
+        if m is None:
+            sys.exit(f"refresh_canon: referenced media absent from model: {mid}")
+        if m.get("rights") != "own" or m.get("publish") not in ("ready", "candidate"):
+            sys.exit(f"refresh_canon: media not own ready/candidate: {mid} "
+                     f"rights={m.get('rights')} publish={m.get('publish')}")
+        if m.get("kind") not in IMAGE_KINDS or not m.get("path"):
+            sys.exit(f"refresh_canon: media not a displayable image: {mid}")
+        if "pricing" in (mid + str(m.get("role", ""))) or \
+                set(m.get("work_ids", [])) & FORBIDDEN_WORKS:
+            sys.exit(f"refresh_canon: forbidden media referenced: {mid}")
+        src_file = (perso_root / m["path"]).resolve() if perso_root else None
+        if src_file is None or not src_file.exists():
+            sys.exit(f"refresh_canon: media file missing: {mid} {m['path']}")
+        slug_id = slug(mid.split(":", 1)[1])
+        if m.get("kind") == "logo" and src_file.suffix.lower() == ".svg":
+            out = HERE / "assets" / "logos" / (slug_id + ".svg")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            text = re.sub(r"<script.*?</script>", "",
+                          src_file.read_text(errors="replace"), flags=re.S | re.I)
+            if not out.exists() or out.read_text() != text:
+                out.write_text(text)
+            dims = m.get("dims", "")
+        elif m.get("kind") == "logo":
+            out = HERE / "assets" / "logos" / (slug_id + ".png")
+            w, h = optimise_image(src_file, out, logo=True)
+            dims = f"{w}x{h}"
+        else:
+            out = HERE / "assets" / "canon" / (slug_id + ".webp")
+            w, h = optimise_image(src_file, out)
+            dims = f"{w}x{h}"
+        entry = pick(m, ["id", "kind", "role", "credit", "rights", "publish",
+                         "work_ids", "event_ids"])
+        entry["dims"] = dims
+        entry["file"] = str(out.relative_to(HERE))
+        title = next((work_titles.get(w, "") for w in m.get("work_ids", [])
+                      if work_titles.get(w)), "")
+        role = str(m.get("role", "")).replace("-", " ").replace("_", " ")
+        entry["alt"] = (f"{title} — {role}" if title and role else title or role
+                        or "Canon media")
+        if m.get("kind") == "logo":
+            entry["name"] = next((n for k, n in HOUSE_LOGO_NAMES if k in mid),
+                                 "Logo")
+            entry["treatment"] = logo_treatment(out)
+        media.append(entry)
     logos = {}
     for key, logo in src["logos"].items():
         if key in FORBIDDEN_LOGOS:
             excluded.append("logo:" + key); continue
         if "logo:" + key in refs:
-            logos[key] = pick(logo, ["name", "svg", "image", "source"])
+            url = logo.get("svg") or logo.get("image")
+            out = fetch_logo(url, HERE / "assets" / "logos" / key)
+            entry = pick(logo, ["name", "source"])
+            entry["file"] = str(out.relative_to(HERE))
+            entry["treatment"] = logo_treatment(out)
+            logos[key] = entry
     people = [pick(p, ["id", "name", "role", "org"]) for p in src["people"]]
     snap = {"works": works, "events": events, "people": people, "media": media,
             "press": press, "testimonials": testimonials, "positions": positions,
@@ -145,7 +295,16 @@ def main():
     if not re.fullmatch(r"[0-9a-f]{7,40}", commit or ""):
         sys.exit("refresh_canon: cannot determine perso commit; pass --commit")
 
-    snap, excluded = build_snapshot(src, refs_in_data())
+    model_path = perso / "career" / "model" / "media.yaml"
+    model_media = parse_model_media(model_path) if model_path.exists() else []
+    snap, excluded = build_snapshot(src, refs_in_data(), model_media, perso)
+    keep = {m["file"] for m in snap["media"]} | \
+           {l["file"] for l in snap["logos"].values()}
+    for folder in (HERE / "assets" / "canon", HERE / "assets" / "logos"):
+        if folder.exists():
+            for f in folder.iterdir():
+                if f.is_file() and str(f.relative_to(HERE)) not in keep:
+                    f.unlink()
     provenance = {
         "source_repo": "eloigerard/perso",
         "source_path": "career/build/site.json",
@@ -153,8 +312,10 @@ def main():
         "source_generated": src.get("meta", {}).get("generated"),
         "source_sha256": hashlib.sha256(raw).hexdigest(),
         "imported_at": datetime.date.today().isoformat(),
-        "filter": ("public subset rendered by this site; forbidden/internal "
-                   "material dropped (see refresh_canon.py)"),
+        "filter": ("public subset rendered by this site; media ready/candidate "
+                   "rights own only (Eloi 2026-12-31), files optimised into "
+                   "assets/canon + assets/logos; forbidden/internal material "
+                   "dropped (see refresh_canon.py)"),
         "counts": {k: len(v) for k, v in snap.items()},
     }
     # Idempotence: unchanged source keeps the previous import date.

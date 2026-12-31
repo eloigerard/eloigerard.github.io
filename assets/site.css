@@ -359,6 +359,30 @@ filter:grayscale(1) contrast(1.08) brightness(.85);transition:filter .35s ease}
 @media(orientation:portrait){.illustration{margin-bottom:var(--space-md)}
 .illustration .ill-frame{aspect-ratio:21/7}.illustration figcaption{display:none}}
 @media print{.illustration{display:none}}
+/* v15 (Eloi 2026-12-31): canon media galleries + logo rows. Real canon
+   images (candidate, rights own) replace generic place strips; logos
+   render monochrome-light on black, harmonised height, no white boxes. */
+.illustration--gallery .ill-grid{display:grid;gap:.45rem;height:clamp(6.5rem,15vh,9.5rem)}
+.illustration--gallery .ill-frame{position:relative;height:100%;aspect-ratio:auto}
+.illustration--gallery img{position:absolute;inset:0}
+.illustration--gallery[data-count="2"] .ill-grid{grid-template-columns:1.6fr 1fr}
+.illustration--gallery[data-count="3"] .ill-grid{grid-template-columns:1.5fr 1fr 1fr}
+.illustration--gallery[data-count="4"] .ill-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+
+.illustration--gallery figcaption{display:block}
+.logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.9rem;
+margin:var(--space-lg) 0 0;padding:0}
+.logo-row img{height:1.55rem;width:auto;max-width:8.5rem;object-fit:contain;
+display:block;opacity:.86}
+.logo-row img.logo--silhouette{filter:grayscale(1) brightness(0) invert(1)}
+.logo-row img.logo--invert{filter:grayscale(1) invert(1);mix-blend-mode:screen}
+.logo-row img.logo--natural{filter:grayscale(.35) brightness(1.05)}
+.logo-row--small img{height:1.15rem;max-width:6.5rem}
+@media(max-height:850px){.illustration--gallery .ill-grid{height:6.2rem}.logo-row{margin-top:var(--space-md)}.logo-row img{height:1.1rem}}
+@media(orientation:portrait){.illustration--gallery .ill-grid{height:clamp(5rem,12vh,7.5rem)}
+.logo-row{gap:.7rem 1.1rem;margin-top:var(--space-md)}
+.logo-row img{height:1.05rem;max-width:5.5rem}}
+@media print{.logo-row img{filter:grayscale(1);mix-blend-mode:normal;opacity:1}}
 /* Canon media: one automatic format — D9 grade, constant ratio, discreet
    caption, lazy. Config lives in data.json; curation cleanup comes later. */
 .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));

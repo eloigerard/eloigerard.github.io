@@ -68,7 +68,7 @@ Design system: one token set for every page (data.json "design"), rendered as ht
 - [profile.json](https://eloigerard.github.io/profile.json): schema.org Person
 - [portfolio.json](https://eloigerard.github.io/portfolio.json): schema.org ItemList of projects
 - [mcp/canon.json](https://eloigerard.github.io/mcp/canon.json): full canon resource — identity, experience, skills, every project (problem, decision, built, surfaces, principles, status, links), recognition, affiliations, education, contact, disclosure. The deep, queryable detail behind the pages.
-- [agent-card.json](https://eloigerard.github.io/agent-card.json): A2A Agent Card v0.3 (discovery)
+- [.well-known/agent-card.json](https://eloigerard.github.io/.well-known/agent-card.json): A2A Agent Card v0.3 (standard discovery; identical copy at [agent-card.json](https://eloigerard.github.io/agent-card.json))
 - MCP server (Streamable HTTP, read-only): https://eloi-mcp.citylayertours-site.workers.dev/ — serves mcp/canon.json as tools + resources; local stdio alternative in /mcp (`server.mjs`)
 - MCP tools: get_profile, list_projects, get_project, get_experience, get_skills, get_recognition, get_contact, search
 - LinkedIn: https://www.linkedin.com/in/eloigerard

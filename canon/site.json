@@ -6,19 +6,19 @@
     "source_generated": "2026-12-31",
     "source_sha256": "95494fff19f5d48efa9529e8af6311cf02be400f954906c2339270fb0521060e",
     "imported_at": "2026-12-31",
-    "filter": "public subset rendered by this site; forbidden/internal material dropped (see refresh_canon.py)",
+    "filter": "public subset rendered by this site; media ready/candidate rights own only (Eloi 2026-12-31), files optimised into assets/canon + assets/logos; forbidden/internal material dropped (see refresh_canon.py)",
     "counts": {
       "works": 24,
       "events": 10,
       "people": 2,
-      "media": 55,
+      "media": 64,
       "press": 13,
       "testimonials": 3,
       "positions": 8,
       "skills": 3,
       "education": 4,
       "awards": 5,
-      "logos": 8
+      "logos": 25
     }
   },
   "works": [
@@ -965,616 +965,130 @@
   ],
   "media": [
     {
-      "id": "media:immersia-platform-cover-immersia-hero",
+      "id": "media:andys-world-cover-end-andys-world-keyart",
       "kind": "cover",
-      "dims": "1536x1024",
+      "role": "keyart-store",
+      "credit": "Configreality Studio",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:andys-world"
+      ],
+      "dims": "844x1125",
+      "file": "assets/canon/andys-world-cover-end-andys-world-keyart.webp",
+      "alt": "Andy's World — keyart store"
+    },
+    {
+      "id": "media:anna-cover-anna-virtual-concierge",
+      "kind": "cover",
       "role": "cover",
-      "credit": "getimmersia.com",
+      "credit": "Nweon (presse)",
       "rights": "own",
-      "publish": "ready",
+      "publish": "candidate",
       "work_ids": [
-        "work:immersia-platform"
-      ]
+        "work:anna"
+      ],
+      "dims": "800x571",
+      "file": "assets/canon/anna-cover-anna-virtual-concierge.webp",
+      "alt": "Anna — the virtual concierge — cover"
     },
     {
-      "id": "media:immersia-platform-cover-immersia-nyc-grand-central-photo",
+      "id": "media:anna-cover-anna-virtual-concierge-video",
       "kind": "cover",
-      "dims": "1800x2250",
-      "role": "secondary",
-      "credit": "getimmersia.com",
+      "role": "video-cover",
+      "credit": "chaîne Immersia (Eloi)",
       "rights": "own",
-      "publish": "ready",
+      "publish": "candidate",
       "work_ids": [
-        "work:immersia-platform",
+        "work:anna"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/anna-cover-anna-virtual-concierge-video.webp",
+      "alt": "Anna — the virtual concierge — video cover"
+    },
+    {
+      "id": "media:anna-photo-iphones-anna-1",
+      "kind": "photo",
+      "role": "product-shot",
+      "credit": "Drive — CrowsNest/Internal Projects/Anna/Pictures + Media Kit",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:anna"
+      ],
+      "dims": "800x571",
+      "file": "assets/canon/anna-photo-iphones-anna-1.webp",
+      "alt": "Anna — the virtual concierge — product shot"
+    },
+    {
+      "id": "media:anna-photo-mockupfichier-5-1",
+      "kind": "photo",
+      "role": "product-shot",
+      "credit": "Drive — CrowsNest/Internal Projects/Anna/Pictures + Media Kit",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:anna"
+      ],
+      "dims": "504x800",
+      "file": "assets/canon/anna-photo-mockupfichier-5-1.webp",
+      "alt": "Anna — the virtual concierge — product shot"
+    },
+    {
+      "id": "media:arabian-heroes-cover-end-arabian-heroes-keyart",
+      "kind": "cover",
+      "role": "keyart-store",
+      "credit": "AltLab / Meta Store (Pixelhunters)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:arabian-heroes"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/arabian-heroes-cover-end-arabian-heroes-keyart.webp",
+      "alt": "Arabian Heroes (VR) — keyart store"
+    },
+    {
+      "id": "media:cannibal-cover-cannibal-trailer",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "Assets cannibal (propre)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:cannibal"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/cannibal-cover-cannibal-trailer.webp",
+      "alt": "Cannibal — cover"
+    },
+    {
+      "id": "media:city-layer-tours-cover-clt-reel-grand-central-cover",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "Assets city-layer-tours (propre)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
         "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-cover-immersia-nyc-glasses-film",
-      "kind": "cover",
-      "dims": "1280x714",
-      "role": "secondary",
-      "credit": "getimmersia.com",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-home-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-home",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-home-full",
-      "kind": "screenshot",
-      "dims": "1440x4168",
-      "role": "web-home-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-how-it-works-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-how-it-works",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-how-it-works-full",
-      "kind": "screenshot",
-      "dims": "1440x2350",
-      "role": "web-how-it-works-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-features-smart-glasses-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-smart-glasses",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-features-smart-glasses-full",
-      "kind": "screenshot",
-      "dims": "1440x4339",
-      "role": "web-smart-glasses-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-features-ai-translation-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-ai-translation",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-features-ai-translation-full",
-      "kind": "screenshot",
-      "dims": "1440x3581",
-      "role": "web-ai-translation-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-case-studies-crowsnest-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-case-studies",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-case-studies-crowsnest-full",
-      "kind": "screenshot",
-      "dims": "1440x3254",
-      "role": "web-case-studies-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-about-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-about",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-about-full",
-      "kind": "screenshot",
-      "dims": "1440x2320",
-      "role": "web-about-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-demo-new-york-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-demo",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-demo-new-york-full",
-      "kind": "screenshot",
-      "dims": "1440x3324",
-      "role": "web-demo-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-app-join",
-      "kind": "screenshot",
-      "dims": "780x1688",
-      "role": "app-join",
-      "credit": "capture Playwright mobile 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-app-signin",
-      "kind": "screenshot",
-      "dims": "780x1688",
-      "role": "app-signin",
-      "credit": "capture Playwright mobile 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-play-screenshot-1",
-      "kind": "screenshot",
-      "dims": "1080x1920",
-      "role": "play-store-1",
-      "credit": "Google Play (capture officielle)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-play-screenshot-2",
-      "kind": "screenshot",
-      "dims": "1080x1920",
-      "role": "play-store-2",
-      "credit": "Google Play (capture officielle)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-play-screenshot-3",
-      "kind": "screenshot",
-      "dims": "1080x1920",
-      "role": "play-store-3",
-      "credit": "Google Play (capture officielle)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-play-screenshot-4",
-      "kind": "screenshot",
-      "dims": "1600x1000",
-      "role": "play-store-4",
-      "credit": "Google Play (capture officielle)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-screenshot-play-screenshot-5",
-      "kind": "screenshot",
-      "dims": "1600x1000",
-      "role": "play-store-5",
-      "credit": "Google Play (capture officielle)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-logo-immersia-icon-1024",
-      "kind": "logo",
-      "dims": "1024x1024",
-      "role": "logo",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-cover-hero-home",
-      "kind": "cover",
-      "dims": "1024x1024",
-      "role": "hero",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-cover-hero-about",
-      "kind": "cover",
-      "dims": "1024x1024",
-      "role": "hero",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-cover-teaser-concept-palace-theater",
-      "kind": "cover",
-      "dims": "1024x1024",
-      "role": "concept",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-chinese-tiger-business-character-portrait",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-french-gallic-rooster-character-portrait",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-golden-eagle-tech-vlogger-smart-glasses",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-golden-eagle-travel-photographer-canyon-sunset",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-immersia-british-shorthair-cat-staff-tablet",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-korean-magpie-character-portrait",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-mexican-axolotl-character-portrait",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-russian-bear-character-portrait",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-spanish-bull-character-portrait",
-      "kind": "graphic",
-      "role": "characters",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-animal-characters-group-guided-city-tour",
-      "kind": "graphic",
-      "role": "scenes",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-animal-characters-harmony-peace-resolution",
-      "kind": "graphic",
-      "role": "scenes",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-animal-characters-magic-synchronization-scene",
-      "kind": "graphic",
-      "role": "scenes",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
-    },
-    {
-      "id": "media:immersia-platform-graphic-urban-jungle-tiger-eagle-cat-shibuya-crossing",
-      "kind": "graphic",
-      "role": "scenes",
-      "credit": "Assets immersia-platform (propre)",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:immersia-platform"
-      ]
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/city-layer-tours-cover-clt-reel-grand-central-cover.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — cover"
     },
     {
       "id": "media:city-layer-tours-cover-clt-smart-glasses-grand-central",
       "kind": "cover",
-      "dims": "1200x800",
       "role": "cover",
       "credit": "citylayertours.com",
       "rights": "own",
       "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-home-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-home",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-home-full",
-      "kind": "screenshot",
-      "dims": "1440x10687",
-      "role": "web-home-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-tour-nyc-smart-glasses-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-tour-nyc",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-tour-nyc-smart-glasses-full",
-      "kind": "screenshot",
-      "dims": "1440x19076",
-      "role": "web-tour-nyc-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-tours-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-tours",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-tours-full",
-      "kind": "screenshot",
-      "dims": "1440x5567",
-      "role": "web-tours-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-about-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-about",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-about-full",
-      "kind": "screenshot",
-      "dims": "1440x4254",
-      "role": "web-about-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-new-york-hero",
-      "kind": "screenshot",
-      "dims": "1440x900",
-      "role": "web-new-york",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
-    },
-    {
-      "id": "media:city-layer-tours-screenshot-new-york-full",
-      "kind": "screenshot",
-      "dims": "1440x3198",
-      "role": "web-new-york-full",
-      "credit": "capture Playwright 2026-12-31",
-      "rights": "own",
-      "publish": "ready",
-      "work_ids": [
-        "work:city-layer-tours"
-      ]
+      ],
+      "dims": "1200x800",
+      "file": "assets/canon/city-layer-tours-cover-clt-smart-glasses-grand-central.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — cover"
     },
     {
       "id": "media:city-layer-tours-logo-city-layer-tours-logo-nobg",
@@ -1585,30 +1099,782 @@
       "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
-      ]
+      ],
+      "dims": "600x600",
+      "file": "assets/logos/city-layer-tours-logo-city-layer-tours-logo-nobg.png",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — logo",
+      "name": "City Layer Tours",
+      "treatment": "silhouette"
     },
     {
-      "id": "media:city-layer-tours-logo-logo-city-layer",
+      "id": "media:city-layer-tours-photo-030-hollywood-film-tour-group",
+      "kind": "photo",
+      "role": "marketing-photo",
+      "credit": "Drive endxr — CLT/Hollywood/Marketing (Victor Photo Shoot 2026 + Amaury)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x800",
+      "file": "assets/canon/city-layer-tours-photo-030-hollywood-film-tour-group.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — marketing photo"
+    },
+    {
+      "id": "media:city-layer-tours-photo-angels-flight-downtown-los-angeles-walking-tour",
+      "kind": "photo",
+      "role": "marketing-photo",
+      "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x800",
+      "file": "assets/canon/city-layer-tours-photo-angels-flight-downtown-los-angeles-walking-tour.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — marketing photo"
+    },
+    {
+      "id": "media:city-layer-tours-photo-central-library-guests-and-tour-guide-downtown-los-angeles-walking-tour",
+      "kind": "photo",
+      "role": "marketing-photo",
+      "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x1800",
+      "file": "assets/canon/city-layer-tours-photo-central-library-guests-and-tour-guide-downtown-los-angeles-walking-tour.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — marketing photo"
+    },
+    {
+      "id": "media:city-layer-tours-photo-dtla-walking-tour-guide-storytelling-moment-with-guests-in-shaded-plaza",
+      "kind": "photo",
+      "role": "marketing-photo",
+      "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x800",
+      "file": "assets/canon/city-layer-tours-photo-dtla-walking-tour-guide-storytelling-moment-with-guests-in-shaded-plaza.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — marketing photo"
+    },
+    {
+      "id": "media:city-layer-tours-photo-dtla-walking-tour-tour-group-at-grand-central-market-exterior-arcade",
+      "kind": "photo",
+      "role": "marketing-photo",
+      "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x800",
+      "file": "assets/canon/city-layer-tours-photo-dtla-walking-tour-tour-group-at-grand-central-market-exterior-arcade.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — marketing photo"
+    },
+    {
+      "id": "media:city-layer-tours-photo-dtla-walking-tour-tour-group-circle-discussion-in-urban-plaza",
+      "kind": "photo",
+      "role": "marketing-photo",
+      "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x800",
+      "file": "assets/canon/city-layer-tours-photo-dtla-walking-tour-tour-group-circle-discussion-in-urban-plaza.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — marketing photo"
+    },
+    {
+      "id": "media:city-layer-tours-photo-xreal-air-glasses",
+      "kind": "photo",
+      "role": "marketing-photo",
+      "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "510x510",
+      "file": "assets/canon/city-layer-tours-photo-xreal-air-glasses.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — marketing photo"
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-home-hero",
+      "kind": "screenshot",
+      "role": "web-home",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x750",
+      "file": "assets/canon/city-layer-tours-screenshot-home-hero.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — web home"
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-new-york-hero",
+      "kind": "screenshot",
+      "role": "web-new-york",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x750",
+      "file": "assets/canon/city-layer-tours-screenshot-new-york-hero.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — web new york"
+    },
+    {
+      "id": "media:drift-king-legend-cover-drift-king-legend-maxres",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "YouTube (chaîne Logitech G — à confirmer pour usage commercial)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:drift-king-legend"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/drift-king-legend-cover-drift-king-legend-maxres.webp",
+      "alt": "The Drift King: A Legend is Born — cover"
+    },
+    {
+      "id": "media:drift-king-legend-photo-drift-king-prod-03",
+      "kind": "photo",
+      "role": "production-photo",
+      "credit": "Drive Eloi — Assets/Logitech/Production Photo",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:drift-king-legend"
+      ],
+      "dims": "1200x900",
+      "file": "assets/canon/drift-king-legend-photo-drift-king-prod-03.webp",
+      "alt": "The Drift King: A Legend is Born — production photo"
+    },
+    {
+      "id": "media:drift-king-legend-photo-drift-king-prod-04",
+      "kind": "photo",
+      "role": "production-photo",
+      "credit": "Drive Eloi — Assets/Logitech/Production Photo",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:drift-king-legend"
+      ],
+      "dims": "1200x900",
+      "file": "assets/canon/drift-king-legend-photo-drift-king-prod-04.webp",
+      "alt": "The Drift King: A Legend is Born — production photo"
+    },
+    {
+      "id": "media:eloi-clt-guide-guide-central-library",
+      "kind": "photo",
+      "role": "portrait",
+      "credit": "Drive endxr — 03-City-Layer-Tours/02 Tours/DTLA/Marketing/Curated",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x1800",
+      "file": "assets/canon/eloi-clt-guide-guide-central-library.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — portrait"
+    },
+    {
+      "id": "media:eloi-clt-guide-headshot-profile",
+      "kind": "photo",
+      "role": "square",
+      "credit": "Drive endxr — 03-City-Layer-Tours/02 Tours/DTLA/Marketing/Curated",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x1200",
+      "file": "assets/canon/eloi-clt-guide-headshot-profile.webp",
+      "alt": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA) — square"
+    },
+    {
+      "id": "media:eloi-vr-eloi-vr-1009",
+      "kind": "photo",
+      "role": "landscape",
+      "credit": "Drive — Marketing/Assets/Eloi/Photo Eloi",
+      "rights": "own",
+      "publish": "candidate",
+      "dims": "1200x800",
+      "file": "assets/canon/eloi-vr-eloi-vr-1009.webp",
+      "alt": "landscape"
+    },
+    {
+      "id": "media:eloi-vr-eloi-vr-1013",
+      "kind": "photo",
+      "role": "landscape",
+      "credit": "Drive — Marketing/Assets/Eloi/Photo Eloi",
+      "rights": "own",
+      "publish": "candidate",
+      "dims": "1200x800",
+      "file": "assets/canon/eloi-vr-eloi-vr-1013.webp",
+      "alt": "landscape"
+    },
+    {
+      "id": "media:fuzhou-cover-fuzhou-360vr",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "Assets fuzhou (propre)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:fuzhou"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/fuzhou-cover-fuzhou-360vr.webp",
+      "alt": "Fuzhou: A Travel Through Time — cover"
+    },
+    {
+      "id": "media:fuzhou-cover-fuzhou-poster-16x9",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "Drive Eloi (production)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:fuzhou"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/fuzhou-cover-fuzhou-poster-16x9.webp",
+      "alt": "Fuzhou: A Travel Through Time — cover"
+    },
+    {
+      "id": "media:hyatt-romance-photo-wechatimg2951",
+      "kind": "photo",
+      "role": "event-photo",
+      "credit": "Drive Eloi — Marketing/Assets/Events Assets/Photo Seoul Hyatt Event",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:hyatt-romance"
+      ],
+      "dims": "1080x1080",
+      "file": "assets/canon/hyatt-romance-photo-wechatimg2951.webp",
+      "alt": "Romance — Hyatt Weddings VR — event photo"
+    },
+    {
+      "id": "media:immersia-platform-cover-immersia-hero",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "getimmersia.com",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x800",
+      "file": "assets/canon/immersia-platform-cover-immersia-hero.webp",
+      "alt": "Immersia — live guided-tour platform — cover"
+    },
+    {
+      "id": "media:immersia-platform-cover-immersia-nyc-glasses-film",
+      "kind": "cover",
+      "role": "secondary",
+      "credit": "getimmersia.com",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x669",
+      "file": "assets/canon/immersia-platform-cover-immersia-nyc-glasses-film.webp",
+      "alt": "Immersia — live guided-tour platform — secondary"
+    },
+    {
+      "id": "media:immersia-platform-cover-immersia-nyc-grand-central-photo",
+      "kind": "cover",
+      "role": "secondary",
+      "credit": "getimmersia.com",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform",
+        "work:city-layer-tours"
+      ],
+      "dims": "1200x1500",
+      "file": "assets/canon/immersia-platform-cover-immersia-nyc-grand-central-photo.webp",
+      "alt": "Immersia — live guided-tour platform — secondary"
+    },
+    {
+      "id": "media:immersia-platform-cover-immersia-teaser-final-cover",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/immersia-platform-cover-immersia-teaser-final-cover.webp",
+      "alt": "Immersia — live guided-tour platform — cover"
+    },
+    {
+      "id": "media:immersia-platform-graphic-animal-characters-group-guided-city-tour",
+      "kind": "graphic",
+      "role": "scenes",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x655",
+      "file": "assets/canon/immersia-platform-graphic-animal-characters-group-guided-city-tour.webp",
+      "alt": "Immersia — live guided-tour platform — scenes"
+    },
+    {
+      "id": "media:immersia-platform-graphic-animal-characters-harmony-peace-resolution",
+      "kind": "graphic",
+      "role": "scenes",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x655",
+      "file": "assets/canon/immersia-platform-graphic-animal-characters-harmony-peace-resolution.webp",
+      "alt": "Immersia — live guided-tour platform — scenes"
+    },
+    {
+      "id": "media:immersia-platform-logo-immersia-icon-1024",
       "kind": "logo",
       "role": "logo",
-      "credit": "Assets city-layer-tours (propre)",
+      "credit": "Assets immersia-platform (propre)",
       "rights": "own",
       "publish": "ready",
       "work_ids": [
-        "work:city-layer-tours"
-      ]
+        "work:immersia-platform"
+      ],
+      "dims": "600x600",
+      "file": "assets/logos/immersia-platform-logo-immersia-icon-1024.png",
+      "alt": "Immersia — live guided-tour platform — logo",
+      "name": "Immersia",
+      "treatment": "natural"
     },
     {
-      "id": "media:city-layer-tours-logo-glasses-icon-master-1080",
-      "kind": "logo",
-      "dims": "1080x1080",
-      "role": "icon",
-      "credit": "Assets city-layer-tours (propre)",
+      "id": "media:immersia-platform-screenshot-app-join",
+      "kind": "screenshot",
+      "role": "app-join",
+      "credit": "capture Playwright mobile 2026-12-31",
       "rights": "own",
       "publish": "ready",
       "work_ids": [
-        "work:city-layer-tours"
-      ]
+        "work:immersia-platform"
+      ],
+      "dims": "780x1688",
+      "file": "assets/canon/immersia-platform-screenshot-app-join.webp",
+      "alt": "Immersia — live guided-tour platform — app join"
+    },
+    {
+      "id": "media:immersia-platform-screenshot-demo-new-york-hero",
+      "kind": "screenshot",
+      "role": "web-demo",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x750",
+      "file": "assets/canon/immersia-platform-screenshot-demo-new-york-hero.webp",
+      "alt": "Immersia — live guided-tour platform — web demo"
+    },
+    {
+      "id": "media:immersia-platform-screenshot-features-ai-translation-hero",
+      "kind": "screenshot",
+      "role": "web-ai-translation",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x750",
+      "file": "assets/canon/immersia-platform-screenshot-features-ai-translation-hero.webp",
+      "alt": "Immersia — live guided-tour platform — web ai translation"
+    },
+    {
+      "id": "media:immersia-platform-screenshot-features-smart-glasses-hero",
+      "kind": "screenshot",
+      "role": "web-smart-glasses",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x750",
+      "file": "assets/canon/immersia-platform-screenshot-features-smart-glasses-hero.webp",
+      "alt": "Immersia — live guided-tour platform — web smart glasses"
+    },
+    {
+      "id": "media:immersia-platform-screenshot-home-hero",
+      "kind": "screenshot",
+      "role": "web-home",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x750",
+      "file": "assets/canon/immersia-platform-screenshot-home-hero.webp",
+      "alt": "Immersia — live guided-tour platform — web home"
+    },
+    {
+      "id": "media:immersia-platform-screenshot-how-it-works-hero",
+      "kind": "screenshot",
+      "role": "web-how-it-works",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1200x750",
+      "file": "assets/canon/immersia-platform-screenshot-how-it-works-hero.webp",
+      "alt": "Immersia — live guided-tour platform — web how it works"
+    },
+    {
+      "id": "media:immersia-platform-screenshot-play-screenshot-1",
+      "kind": "screenshot",
+      "role": "play-store-1",
+      "credit": "Google Play (capture officielle)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1080x1920",
+      "file": "assets/canon/immersia-platform-screenshot-play-screenshot-1.webp",
+      "alt": "Immersia — live guided-tour platform — play store 1"
+    },
+    {
+      "id": "media:immersia-platform-screenshot-play-screenshot-2",
+      "kind": "screenshot",
+      "role": "play-store-2",
+      "credit": "Google Play (capture officielle)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1080x1920",
+      "file": "assets/canon/immersia-platform-screenshot-play-screenshot-2.webp",
+      "alt": "Immersia — live guided-tour platform — play store 2"
+    },
+    {
+      "id": "media:immersia-platform-screenshot-play-screenshot-3",
+      "kind": "screenshot",
+      "role": "play-store-3",
+      "credit": "Google Play (capture officielle)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ],
+      "dims": "1080x1920",
+      "file": "assets/canon/immersia-platform-screenshot-play-screenshot-3.webp",
+      "alt": "Immersia — live guided-tour platform — play store 3"
+    },
+    {
+      "id": "media:metro-20th-anniversary-photo-072",
+      "kind": "photo",
+      "role": "production-photo",
+      "credit": "Drive — Clients/Service Plan/Metro/VR Storyboard/PICTS FROM ROB",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:metro-20th-anniversary"
+      ],
+      "dims": "1200x900",
+      "file": "assets/canon/metro-20th-anniversary-photo-072.webp",
+      "alt": "20th Anniversary of Metro in China — 360° VR film — production photo"
+    },
+    {
+      "id": "media:miele-cover-miele-house-shanghai",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "chaîne Immersia (Eloi)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:miele"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/miele-cover-miele-house-shanghai.webp",
+      "alt": "Miele — 360° VR video — cover"
+    },
+    {
+      "id": "media:misc-cover-eloi-rob-portrait-1",
+      "kind": "cover",
+      "role": "portrait",
+      "credit": "Photo Eloi & Rob by Elsa (Drive)",
+      "rights": "own",
+      "publish": "candidate",
+      "dims": "1200x1800",
+      "file": "assets/canon/misc-cover-eloi-rob-portrait-1.webp",
+      "alt": "portrait"
+    },
+    {
+      "id": "media:misc-logo-crowsnest-full-logo",
+      "kind": "logo",
+      "role": "crowsnest_logo",
+      "credit": "logos CrowsNest (horizontal PNG + transparent + SVG texte/image/full).",
+      "rights": "own",
+      "publish": "candidate",
+      "dims": "",
+      "file": "assets/logos/misc-logo-crowsnest-full-logo.svg",
+      "alt": "crowsnest logo",
+      "name": "CrowsNest XR",
+      "treatment": "silhouette"
+    },
+    {
+      "id": "media:panda-photo-panda-thomas-cook-still",
+      "kind": "photo",
+      "role": "still",
+      "credit": "Drive / Marketing/Assets/Thomas Cook Panda pics (2017)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:panda"
+      ],
+      "dims": "1000x667",
+      "file": "assets/canon/panda-photo-panda-thomas-cook-still.webp",
+      "alt": "Panda — 360° VR comedy — still"
+    },
+    {
+      "id": "media:pipe-dream-co-cover-end-pipe-dream-keyart",
+      "kind": "cover",
+      "role": "keyart-store",
+      "credit": "AltLab / Meta Store (Field Of Vision)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:pipe-dream-co"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/pipe-dream-co-cover-end-pipe-dream-keyart.webp",
+      "alt": "Pipe Dream Co — keyart store"
+    },
+    {
+      "id": "media:plot-point-filmography-cover-cannes-interview-eloi",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "Assets plot-point-filmography (propre)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:plot-point-filmography"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/plot-point-filmography-cover-cannes-interview-eloi.webp",
+      "alt": "Plot Point Prod. — filmographie (agrégat) — cover"
+    },
+    {
+      "id": "media:talks-speaking-photo-conference-01",
+      "kind": "photo",
+      "role": "drive_media",
+      "credit": "Drive Eloi — Assets/Events Assets/Photo from Conference",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:talks-speaking"
+      ],
+      "dims": "1086x724",
+      "file": "assets/canon/talks-speaking-photo-conference-01.webp",
+      "alt": "Speaking — conférences et panels (agrégat) — drive media"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-01",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — posts 2023-03-10 (Belwest Producers Network)",
+      "rights": "own",
+      "publish": "candidate",
+      "event_ids": [
+        "event:belwest-producers-network-2023-03"
+      ],
+      "dims": "1200x745",
+      "file": "assets/canon/talks-speaking-photo-photo-01.webp",
+      "alt": "events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-01-10",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post 2023-01-04 (Startup Wise Guys)",
+      "rights": "own",
+      "publish": "candidate",
+      "event_ids": [
+        "event:startup-wise-guys-mentor-2023"
+      ],
+      "dims": "1200x1200",
+      "file": "assets/canon/talks-speaking-photo-photo-01-10.webp",
+      "alt": "events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-01-3",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post 2022-10-25 (Stereopsia 2022)",
+      "rights": "own",
+      "publish": "candidate",
+      "event_ids": [
+        "event:stereopsia-2022-jury"
+      ],
+      "dims": "1080x720",
+      "file": "assets/canon/talks-speaking-photo-photo-01-3.webp",
+      "alt": "events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-01-4",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post 2021-02-25 (XR-Story)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:xr-story"
+      ],
+      "event_ids": [
+        "event:xr-story-planet-o-2021-02"
+      ],
+      "dims": "1200x800",
+      "file": "assets/canon/talks-speaking-photo-photo-01-4.webp",
+      "alt": "XR-Story — communauté XR — events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-01-5",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post 2019-11-07 (VRCore)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:talks-speaking"
+      ],
+      "event_ids": [
+        "event:vrcore-awards-2019-11"
+      ],
+      "dims": "798x994",
+      "file": "assets/canon/talks-speaking-photo-photo-01-5.webp",
+      "alt": "Speaking — conférences et panels (agrégat) — events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-01-6",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post déc. 2019–févr. 2020 (tournage Under the Skin)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:talks-speaking"
+      ],
+      "event_ids": [
+        "event:under-the-skin-rio-2020-01"
+      ],
+      "dims": "1200x900",
+      "file": "assets/canon/talks-speaking-photo-photo-01-6.webp",
+      "alt": "Speaking — conférences et panels (agrégat) — events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-02-4",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post 2021-02-25 (XR-Story)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:xr-story"
+      ],
+      "event_ids": [
+        "event:xr-story-planet-o-2021-02"
+      ],
+      "dims": "480x320",
+      "file": "assets/canon/talks-speaking-photo-photo-02-4.webp",
+      "alt": "XR-Story — communauté XR — events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-02-6",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post déc. 2019–févr. 2020 (tournage Under the Skin)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:talks-speaking"
+      ],
+      "event_ids": [
+        "event:under-the-skin-rio-2020-01"
+      ],
+      "dims": "480x360",
+      "file": "assets/canon/talks-speaking-photo-photo-02-6.webp",
+      "alt": "Speaking — conférences et panels (agrégat) — events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-03-4",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post 2021-02-25 (XR-Story)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:xr-story"
+      ],
+      "event_ids": [
+        "event:xr-story-planet-o-2021-02"
+      ],
+      "dims": "480x320",
+      "file": "assets/canon/talks-speaking-photo-photo-03-4.webp",
+      "alt": "XR-Story — communauté XR — events gallery"
+    },
+    {
+      "id": "media:talks-speaking-photo-photo-03-6",
+      "kind": "photo",
+      "role": "events_gallery",
+      "credit": "LinkedIn — post déc. 2019–févr. 2020 (tournage Under the Skin)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:talks-speaking"
+      ],
+      "event_ids": [
+        "event:under-the-skin-rio-2020-01"
+      ],
+      "dims": "480x360",
+      "file": "assets/canon/talks-speaking-photo-photo-03-6.webp",
+      "alt": "Speaking — conférences et panels (agrégat) — events gallery"
+    },
+    {
+      "id": "media:thomas-cook-bhutan-cover-bhutan-kingdom-happiness",
+      "kind": "cover",
+      "role": "cover",
+      "credit": "Assets thomas-cook-bhutan (propre)",
+      "rights": "own",
+      "publish": "candidate",
+      "work_ids": [
+        "work:thomas-cook-bhutan"
+      ],
+      "dims": "1200x675",
+      "file": "assets/canon/thomas-cook-bhutan-cover-bhutan-kingdom-happiness.webp",
+      "alt": "Bhutan: A Kingdom of Happiness — cover"
     }
   ],
   "press": [
@@ -1990,45 +2256,155 @@
     }
   ],
   "logos": {
+    "accenture": {
+      "name": "Accenture",
+      "source": "Simple Icons, vérifié 2026-12-31",
+      "file": "assets/logos/accenture.svg",
+      "treatment": "silhouette"
+    },
+    "adidas": {
+      "name": "Adidas",
+      "source": "Simple Icons, vérifié 2026-12-31",
+      "file": "assets/logos/adidas.svg",
+      "treatment": "silhouette"
+    },
     "citroen": {
       "name": "Citroën",
-      "svg": "https://simpleicons.org/icons/citroen.svg",
-      "source": "Simple Icons, vérifié 2026-12-31"
+      "source": "Simple Icons, vérifié 2026-12-31",
+      "file": "assets/logos/citroen.svg",
+      "treatment": "silhouette"
     },
     "club-med": {
       "name": "Club Med",
-      "svg": "https://www.clubmed.com/assets/_next/static/icons/04eb65e2f3bb4257667ae75d2857b5bb/ClubMed.svg",
-      "source": "site officiel clubmed.com (fichier icons Next.js, vérifié 2026-12-31), vérifié 2026-12-31"
+      "source": "site officiel clubmed.com (fichier icons Next.js, vérifié 2026-12-31), vérifié 2026-12-31",
+      "file": "assets/logos/club-med.svg",
+      "treatment": "silhouette"
+    },
+    "codelco": {
+      "name": "Codelco",
+      "source": "site officiel codelco.com, vérifié 2026-12-31",
+      "file": "assets/logos/codelco.svg",
+      "treatment": "silhouette"
+    },
+    "deloitte": {
+      "name": "Deloitte",
+      "source": "site officiel deloitte.com, vérifié 2026-12-31",
+      "file": "assets/logos/deloitte.svg",
+      "treatment": "silhouette"
+    },
+    "metro": {
+      "name": "Metro Cash & Carry",
+      "source": "Simple Icons, vérifié 2026-12-31",
+      "file": "assets/logos/metro.svg",
+      "treatment": "silhouette"
+    },
+    "milliken": {
+      "name": "Milliken",
+      "source": "site officiel milliken.com, vérifié 2026-12-31",
+      "file": "assets/logos/milliken.svg",
+      "treatment": "silhouette"
     },
     "peugeot": {
       "name": "Peugeot",
-      "svg": "https://simpleicons.org/icons/peugeot.svg",
-      "source": "Simple Icons, vérifié 2026-12-31"
+      "source": "Simple Icons, vérifié 2026-12-31",
+      "file": "assets/logos/peugeot.svg",
+      "treatment": "silhouette"
+    },
+    "porsche": {
+      "name": "Porsche",
+      "source": "Simple Icons, vérifié 2026-12-31",
+      "file": "assets/logos/porsche.svg",
+      "treatment": "silhouette"
+    },
+    "startup-wise-guys": {
+      "name": "Startup Wise Guys",
+      "source": "site officiel startupwiseguys.com — version blanche (fond foncé), vérifié 2026-12-31",
+      "file": "assets/logos/startup-wise-guys.svg",
+      "treatment": "silhouette"
     },
     "television-academy": {
       "name": "Television Academy",
-      "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/TelevisionAcademyLogo.svg/500px-TelevisionAcademyLogo.svg.png",
-      "source": "Wikimedia (logo SVG rendu en PNG 500px), vérifié 2026-12-31"
+      "source": "Wikimedia (logo SVG rendu en PNG 500px), vérifié 2026-12-31",
+      "file": "assets/logos/television-academy.png",
+      "treatment": "silhouette"
+    },
+    "usc": {
+      "name": "University of Southern California (USC)",
+      "source": "Wikimedia (sceau USC, SVG rendu en PNG 500px), vérifié 2026-12-31",
+      "file": "assets/logos/usc.png",
+      "treatment": "silhouette"
+    },
+    "belwest": {
+      "name": "Belwest",
+      "source": "site officiel belwest.org (Squarespace), vérifié 2026-12-31",
+      "file": "assets/logos/belwest.png",
+      "treatment": "silhouette"
+    },
+    "stereopsia": {
+      "name": "Stereopsia",
+      "source": "site officiel stereopsia.com, vérifié 2026-12-31",
+      "file": "assets/logos/stereopsia.png",
+      "treatment": "silhouette"
+    },
+    "euromersive": {
+      "name": "Euromersive",
+      "source": "site officiel euromersive.eu, vérifié 2026-12-31",
+      "file": "assets/logos/euromersive.png",
+      "treatment": "silhouette"
+    },
+    "cache-cache": {
+      "name": "Cache Cache",
+      "source": "site officiel cachecache.com, vérifié 2026-12-31",
+      "file": "assets/logos/cache-cache.png",
+      "treatment": "invert"
+    },
+    "xr4europe": {
+      "name": "XR4Europe",
+      "source": "site officiel xr4europe.eu — version blanche (fond foncé), vérifié 2026-12-31",
+      "file": "assets/logos/xr4europe.png",
+      "treatment": "silhouette"
     },
     "thomas-cook": {
       "name": "Thomas Cook",
-      "image": "https://upload.wikimedia.org/wikipedia/en/b/b9/Thomas_Cook_heart_logo.png",
-      "source": "Wikimedia (logo cœur Thomas Cook), vérifié 2026-12-31"
+      "source": "Wikimedia (logo cœur Thomas Cook), vérifié 2026-12-31",
+      "file": "assets/logos/thomas-cook.png",
+      "treatment": "silhouette"
     },
     "logitech": {
       "name": "Logitech",
-      "svg": "https://upload.wikimedia.org/wikipedia/commons/1/17/Logitech_logo.svg",
-      "source": "Wikimedia Commons (logo actuel), vérifié 2026-12-31"
+      "source": "Wikimedia Commons (logo actuel), vérifié 2026-12-31",
+      "file": "assets/logos/logitech.svg",
+      "treatment": "silhouette"
     },
     "miele": {
       "name": "Miele",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Miele_Logo_M_Red_sRGB.svg/960px-Miele_Logo_M_Red_sRGB.svg.png",
-      "source": "Wikimedia (logo SVG rendu en PNG), vérifié 2026-12-31"
+      "source": "Wikimedia (logo SVG rendu en PNG), vérifié 2026-12-31",
+      "file": "assets/logos/miele.png",
+      "treatment": "silhouette"
     },
     "hyatt": {
       "name": "Hyatt",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hyatt_Logo.svg/500px-Hyatt_Logo.svg.png",
-      "source": "Wikimedia (logo SVG rendu en PNG), vérifié 2026-12-31"
+      "source": "Wikimedia (logo SVG rendu en PNG), vérifié 2026-12-31",
+      "file": "assets/logos/hyatt.png",
+      "treatment": "silhouette"
+    },
+    "zeiss": {
+      "name": "Zeiss",
+      "source": "Wikimedia (logo SVG rendu en PNG), vérifié 2026-12-31",
+      "file": "assets/logos/zeiss.png",
+      "treatment": "silhouette"
+    },
+    "vanke": {
+      "name": "Vanke",
+      "source": "Wikimedia (logo 2018, SVG rendu en PNG), vérifié 2026-12-31",
+      "file": "assets/logos/vanke.png",
+      "treatment": "silhouette"
+    },
+    "happy-finish": {
+      "name": "Happy Finish",
+      "source": "site officiel happyfinish.com — icône app 152px (monogramme HF sur fond noir), faute de logo propre, vérifié 2026-12-31",
+      "file": "assets/logos/happy-finish.png",
+      "treatment": "silhouette"
     }
   }
 }
