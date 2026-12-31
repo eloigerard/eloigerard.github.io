@@ -1,6 +1,6 @@
 {
   "name": "Eloi Gerard",
-  "description": "Personal agent endpoint for Eloi Gerard, creative technologist — xr, smart glasses & ai agents, based in New York. Creative technologist designing experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York. This is an automated public endpoint, not a live agent, and it does not store, forward or read messages — discovery only. The best way to reach Eloi is the email reveal on this page, or LinkedIn. Muse, his personal agent, helps prepare replies; nothing is sent or committed on price, money, contracts or dates without Eloi's approval. Reach the full structured career + portfolio detail through the MCP server or the canon resource below.",
+  "description": "Personal agent endpoint for Eloi Gerard, Creative Technologist — XR, smart glasses & AI agents, based in New York. Creative technologist designing experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York. This is an automated public endpoint, not a live agent, and it does not store, forward or read messages — discovery only. The best way to reach Eloi is the email reveal on this page, or LinkedIn. Muse, his personal agent, helps prepare replies; nothing is sent or committed on price, money, contracts or dates without Eloi's approval. Reach the full structured career + portfolio detail through the MCP server or the canon resource below.",
   "url": "https://eloi-a2a.citylayertours-site.workers.dev/",
   "version": "2.5.0",
   "protocolVersion": "0.3",
@@ -25,32 +25,31 @@
   ],
   "skills": [
     {
-      "id": "co-present-experience-design",
-      "name": "Co-present and live experience design",
-      "description": "Product and interaction design for live guided formats and group experiences: place-anchored media, immersive storytelling, live captions and AI translation, human-hosted experiences augmented by personal agents.",
+      "id": "co-present-experiences",
+      "name": "Co-present experiences and shared attention",
+      "description": "Product and interaction design for people physically together: a human host, a real place, and media anchored to that place. The interface supports the shared moment instead of replacing it.",
       "tags": [
         "co-present-group-experiences",
-        "live-experiences",
-        "immersive-storytelling",
         "product-design",
-        "interaction-design"
+        "interaction-design",
+        "immersive-storytelling"
       ]
     },
     {
-      "id": "xr-smart-glasses",
-      "name": "XR, VR, AR and smart glasses",
-      "description": "Smart-glasses experience design, Unity, Unreal Engine, WebXR, real-time 3D, 360 video, projection mapping, 3D scanning.",
+      "id": "smart-glasses-spatial",
+      "name": "Smart glasses and spatial interfaces",
+      "description": "Glanceable spatial interfaces designed for attention in the real world: what appears, when it disappears, and what the host controls.",
       "tags": [
-        "xr",
         "smart-glasses",
+        "xr",
         "webxr",
-        "real-time-3d"
+        "spatial-interfaces"
       ]
     },
     {
       "id": "ai-agents-mcp",
-      "name": "AI agents, MCP and A2A",
-      "description": "Design of agent interfaces for live experiences, MCP (Model Context Protocol) and A2A integration, generative AI APIs, speech and AI translation, generative prototyping.",
+      "name": "AI agents and agent interfaces",
+      "description": "Agent interfaces for live experiences: an authorised AI assistant can operate the product through structured tools, with disclosure levels set by the human.",
       "tags": [
         "ai-agents",
         "mcp",
@@ -59,14 +58,27 @@
       ]
     },
     {
-      "id": "creative-technology-product",
-      "name": "Creative technology and product leadership",
-      "description": "Creative coding in Python, TypeScript and WebGL; product strategy and roadmapping; cross-functional team leadership; international market entry across China, APAC, Europe and the US.",
+      "id": "creative-technology",
+      "name": "Creative technology",
+      "description": "Creative coding and prototyping in production, from real-time engines to generative pipelines, delivered with engineers and designers rather than handed over.",
       "tags": [
         "creative-technologist",
-        "product-strategy",
         "python",
-        "typescript"
+        "typescript",
+        "webgl",
+        "unity",
+        "unreal"
+      ]
+    },
+    {
+      "id": "product-international",
+      "name": "Product and international delivery",
+      "description": "0 to 1 product work across borders: strategy, roadmapping, multicultural teams, clients and vendors in China, APAC, Europe and the US.",
+      "tags": [
+        "product-strategy",
+        "international",
+        "china",
+        "apac"
       ]
     }
   ],

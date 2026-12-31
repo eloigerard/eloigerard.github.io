@@ -8,7 +8,7 @@ Immersia is the flagship case study and carries the product-design proof. Suppor
 
 ## 01 · Immersia — A live presence system for guided groups
 
-2024–present · New York · Founder and creator/designer · Product system · smart glasses · AI agents
+2024–present · New York · Founder — Creative Technologist & Product Lead · Product system · smart glasses · AI agents
 
 A guide leads people who are physically together. Slides, film clips, narration, live captions and AI translation arrive on every guest's phone — and in smart-glasses early access — at the exact moment and place they belong.
 
@@ -88,7 +88,7 @@ Status: CrowsNest XR's most-watched production: over 340,000 views on YouTube.
 
 ## 05 · Under the Skin — Documentary VR, Rio de Janeiro
 
-2020–2021 · Rio de Janeiro · Executive producer & creative consultant · Documentary VR
+2018–2021 · Rio de Janeiro · Executive producer & creative consultant · Documentary VR
 
 A VR documentary directed by João Inada, shot in Rio de Janeiro. World premiere at IDFA DocLab; selected for SXSW Virtual Cinema.
 

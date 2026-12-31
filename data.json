@@ -1,534 +1,1613 @@
 {
-  "analytics": {
-    "gtm_id": "GTM-KVK3MP8W"
+ "analytics": {
+  "ga4_id": "G-6PGHF6NS15",
+  "ga4_property": "properties/572089381",
+  "note": "Dedicated GA4 property 'Eloi Gerard' for eloigerard.github.io (created 2026-12-31). The shared product GTM container GTM-KVK3MP8W was removed: it sent personal-site traffic to the City Layer Tours property G-SLJ084JS9Q and loaded a Meta Pixel."
+ },
+ "motion": {
+  "view_transitions": true,
+  "scroll_reveal": true
+ },
+ "mcp": {
+  "endpoint": "https://eloi-mcp.citylayertours-site.workers.dev/",
+  "canon": "mcp/canon.json"
+ },
+ "affiliations": [
+  {
+   "canon_ref": "logo:television-academy",
+   "name": "Television Academy",
+   "detail": "Voting member, Interactive Media peer group"
   },
-  "motion": {
-    "view_transitions": true,
-    "scroll_reveal": true
-  },
-  "mcp": {
-    "endpoint": "https://eloi-mcp.citylayertours-site.workers.dev/",
-    "canon": "mcp/canon.json"
-  },
-  "affiliations": [
-    {
-      "detail": "Voting member, Interactive Media peer group",
-      "name": "Television Academy"
-    },
-    {
-      "detail": "Founder (2018), community of 500 XR professionals",
-      "name": "XR-Story"
-    }
-  ],
-  "disclosure": {
-    "private": "Full career canon and personal data are never published.",
-    "public": "Identity, career, skills and recognition, as published here.",
-    "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page (email reveal or LinkedIn). The MCP server serves public information only and takes no messages; the A2A endpoint is discovery only and does not store, forward or read messages."
-  },
-  "education": [
-    {
-      "name": "Université de Namur",
-      "detail": "Master of Arts, Business Administration and Management (2002–2004)"
-    },
-    {
-      "name": "UCLouvain Saint-Louis Bruxelles",
-      "detail": "Bachelor of Arts, Economics (2000–2002)"
-    },
-    {
-      "name": "INSAS",
-      "detail": "Sound engineering, attended, never completed; no degree"
-    }
-  ],
-  "experience": [
-    {
-      "detail": "Live guided-tour platform for co-present group experiences, in development since 2024, field testing since 2025, experimental (0→1). A guide syncs slides, film clips and narration to every guest in real time; smart-glasses early access; an MCP server in production lets an authorized AI assistant list, read, search and edit tours. Android app on Google Play, Meta Horizon app, PWA; iOS in testing. City Layer Tours is the New York field brand inside Immersia.",
-      "period": "2024–present",
-      "place": "New York",
-      "role": "Founder and creator/designer, Immersia"
-    },
-    {
-      "detail": "Published VR titles on Meta Quest (Pipe Dream Co, Arabian Heroes, Andy's World — Best Experience Design, FIVARS Los Angeles 2021); testing, marketing and storytelling consulting.",
-      "period": "2021–2024",
-      "place": "Los Angeles",
-      "role": "VR publishing and consulting"
-    },
-    {
-      "detail": "Co-founded with Rob Ellis. Immersive studio called by Labbrand in 2016 the leading VR agency in China. Campaigns for Peugeot Citroën, Thomas Cook, Hyatt, Club Med, Miele, Logitech and Milliken. Executive producer of Under the Skin (SXSW 2021, IDFA DocLab). Speaker at TechCrunch Disrupt, Sandbox and VRCORE.",
-      "period": "2015–2021",
-      "place": "Shanghai",
-      "role": "Co-founder, Creative Technologist and Executive Producer, CrowsNest XR"
-    },
-    {
-      "detail": "Led the Asia-Pacific expansion of a global immersive-technology studio.",
-      "period": "2015",
-      "place": "Shanghai",
-      "role": "Chief Operating Officer APAC, Happy Finish"
-    },
-    {
-      "detail": "E-commerce venture for 3D-printed products from sustainable materials.",
-      "period": "2014–2015",
-      "place": "Hong Kong",
-      "role": "Founder, Made in My Street"
-    },
-    {
-      "detail": "Joined as COO, then Interim CEO for one year, team of 20. Clients included Google, Porsche, Adidas, Hilton, Pepsi and Evisu.",
-      "period": "2012–2014",
-      "place": "Shanghai",
-      "role": "COO, then Interim CEO, Must Ltd"
-    },
-    {
-      "detail": "Audiovisual and branded-entertainment production; feature Cannibal premiered at Raindance, nominated Best Debut Feature.",
-      "period": "2008–2012",
-      "place": "Brussels",
-      "role": "Founder and Executive Producer, Plot Point Prod."
-    },
-    {
-      "detail": "Banking-industry consulting: internet strategies and roadmaps.",
-      "period": "2008",
-      "place": "Brussels",
-      "role": "Consultant, Accenture"
-    },
-    {
-      "detail": "Project management, strategy and design; collaboration system for Bridgestone Europe (3,000 employees); post-merger SAP Portal integration, team of 10.",
-      "period": "2004–2008",
-      "place": "Brussels",
-      "role": "Consultant IT and Human Capital, Deloitte"
-    }
-  ],
-  "languages": "French native, English fluent. Mandarin Chinese and Dutch: passive knowledge only.",
-  "location": "New York, NY, US",
-  "name": "Eloi Gerard",
-  "recognition": [
-    "Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)",
-    "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)",
-    "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)"
-  ],
-  "representative": {
-    "name": "Muse",
-    "role": "The best way to reach Eloi is the email reveal on this page, or LinkedIn. Muse, his personal agent, helps prepare replies; nothing is sent or committed on price, money, contracts or dates without Eloi's approval.",
-    "first_person": "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval.",
-    "mode": "deferred",
-    "real_time_response": false
-  },
-  "sameAs": [
-    "https://www.linkedin.com/in/eloigerard",
-    "https://github.com/eloigerard",
-    "https://getimmersia.com",
-    "https://agents.ml/eloi",
-    "https://www.join39.org/@eloi.json"
-  ],
-  "skills": [
-    {
-      "description": "Product and interaction design for live guided formats and group experiences: place-anchored media, immersive storytelling, live captions and AI translation, human-hosted experiences augmented by personal agents.",
-      "id": "co-present-experience-design",
-      "name": "Co-present and live experience design",
-      "tags": [
-        "co-present-group-experiences",
-        "live-experiences",
-        "immersive-storytelling",
-        "product-design",
-        "interaction-design"
-      ]
-    },
-    {
-      "description": "Smart-glasses experience design, Unity, Unreal Engine, WebXR, real-time 3D, 360 video, projection mapping, 3D scanning.",
-      "id": "xr-smart-glasses",
-      "name": "XR, VR, AR and smart glasses",
-      "tags": [
-        "xr",
-        "smart-glasses",
-        "webxr",
-        "real-time-3d"
-      ]
-    },
-    {
-      "description": "Design of agent interfaces for live experiences, MCP (Model Context Protocol) and A2A integration, generative AI APIs, speech and AI translation, generative prototyping.",
-      "id": "ai-agents-mcp",
-      "name": "AI agents, MCP and A2A",
-      "tags": [
-        "ai-agents",
-        "mcp",
-        "a2a",
-        "generative-ai"
-      ]
-    },
-    {
-      "description": "Creative coding in Python, TypeScript and WebGL; product strategy and roadmapping; cross-functional team leadership; international market entry across China, APAC, Europe and the US.",
-      "id": "creative-technology-product",
-      "name": "Creative technology and product leadership",
-      "tags": [
-        "creative-technologist",
-        "product-strategy",
-        "python",
-        "typescript"
-      ]
-    }
-  ],
-  "summary": "Creative technologist designing experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.",
-  "title": "Creative Technologist — XR, smart glasses & AI agents",
-  "url": "https://eloigerard.github.io/",
-  "headline": "Experiences for people who are physically together, augmented by place-anchored media, live voice and personal AI agents.",
-  "about": [
-    "I design and produce experiences for co-present groups: a human host, people in the same place, and shared attention augmented by media anchored to that place, live captions and translation, smart glasses, and personal AI agents.",
-    "My work sits where XR, live guided formats and AI agents meet. It has taken me from Brussels to Shanghai, where I co-founded the immersive studio CrowsNest XR, then to Los Angeles and New York, where I am building Immersia, a live guided-tour platform now in field testing.",
-    "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval."
-  ],
-  "highlights": [
-    "Co-founded CrowsNest XR in Shanghai (2015–2021), called by Labbrand in 2016 the leading VR agency in China",
-    "Executive producer of Under the Skin (SXSW 2021, IDFA DocLab)",
-    "Founder of XR-Story, a community of 500 XR professionals",
-    "Voting member of the Television Academy, Interactive Media peer group",
-    "Building Immersia in New York: live guided experiences with smart glasses and an MCP server in production"
-  ],
-  "keywords": [
-    "Eloi Gerard",
-    "creative technologist",
-    "product design",
-    "interaction design",
-    "XR",
-    "smart glasses",
-    "AI agents",
-    "co-present group experiences",
-    "immersive storytelling",
-    "MCP",
-    "live guided tours",
-    "New York",
-    "Shanghai"
-  ],
-  "links": [
-    {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/eloigerard"
-    },
-    {
-      "label": "GitHub",
-      "url": "https://github.com/eloigerard"
-    },
-    {
-      "label": "Immersia",
-      "url": "https://getimmersia.com"
-    },
-    {
-      "label": "agents.ml/eloi",
-      "url": "https://agents.ml/eloi"
-    },
-    {
-      "label": "Join39 @eloi",
-      "url": "https://www.join39.org/@eloi.json"
-    }
-  ],
-  "contact": {
-    "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: connect to the MCP endpoint for structured public information or read the published canon (mcp/canon.json); the A2A endpoint is discovery only — messages sent there are not stored, forwarded or read. Contact by email or LinkedIn is deferred, not real-time; replies are prepared by Muse and approved by Eloi.",
-    "a2a": "https://eloi-a2a.citylayertours-site.workers.dev/",
-    "linkedin": "https://www.linkedin.com/in/eloigerard"
-  },
-  "design": {
-    "border": {
-      "focus": "2px",
-      "width": "1px"
-    },
-    "color": {
-      "dark": {
-        "accent": "#a98a3f",
-        "bg": "#000000",
-        "bg-soft": "#0a0a0a",
-        "line": "#3a382f",
-        "muted": "#9a958a",
-        "on-accent": "#000000",
-        "panel": "#0a0a0a",
-        "surface": "#0a0a0a",
-        "text": "#f2efe9"
-      },
-      "light": {
-        "accent": "#a98a3f",
-        "bg": "#000000",
-        "bg-soft": "#0a0a0a",
-        "line": "#3a382f",
-        "muted": "#9a958a",
-        "on-accent": "#000000",
-        "panel": "#0a0a0a",
-        "surface": "#0a0a0a",
-        "text": "#f2efe9"
-      }
-    },
-    "font": {
-      "sans": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
-    },
-    "layout": {
-      "avatar": "240px",
-      "card-min": "260px",
-      "card-min-lg": "320px",
-      "gutter": "1.5rem",
-      "measure": "42rem",
-      "reading": "760px",
-      "when": "160px",
-      "wide": "1180px"
-    },
-    "leading": {
-      "body": "1.7",
-      "display": "1.04",
-      "heading": "1.15"
-    },
-    "name": "Eloi Gerard — D9 L'ange / le guide (dark, sans, lieu fixe)",
-    "radius": {
-      "card": "2px",
-      "panel": "2px",
-      "pill": "999px",
-      "round": "50%"
-    },
-    "shadow": {
-      "md": "none",
-      "sm": "none"
-    },
-    "space": {
-      "2xl": "3rem",
-      "3xl": "5rem",
-      "4xl": "7.5rem",
-      "lg": "1.5rem",
-      "md": ".9rem",
-      "sm": ".5rem",
-      "xl": "2.25rem",
-      "xs": ".3rem"
-    },
-    "text": {
-      "base": "17px",
-      "caption": ".82rem",
-      "display": "clamp(3.2rem, 9vw, 6.8rem)",
-      "eyebrow": ".76rem",
-      "h1-page": "clamp(2.4rem, 5.5vw, 4.2rem)",
-      "h2": "1.5rem",
-      "h2-lg": "clamp(2.2rem, 4.5vw, 3.4rem)",
-      "h3": "1.08rem",
-      "index": "1.55rem",
-      "lede": "clamp(1.15rem, 2.4vw, 1.45rem)",
-      "small": ".92rem",
-      "subtitle": "1.12rem",
-      "title": "2.6rem"
-    },
-    "tracking": {
-      "meta": ".06em",
-      "normal": ".01em",
-      "tight": "-.025em",
-      "wide": ".22em"
-    },
-    "version": "2.0.0",
-    "weight": {
-      "bold": "600",
-      "light": "300",
-      "medium": "500",
-      "regular": "400",
-      "semibold": "500"
-    }
-  },
-  "site": {
-    "nav": [
-      {
-        "label": "Work",
-        "href": "work/"
-      },
-      {
-        "label": "CV",
-        "href": "cv/"
-      },
-      {
-        "label": "Contact",
-        "href": "#contact"
-      }
-    ]
-  },
-  "portfolio": {
-    "title": "Selected work",
-    "headline": "Designing for shared attention.",
-    "intro": "One flagship case study and four supporting projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear, and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.",
-    "note": "Immersia is the flagship case study and carries the product-design proof. Supporting roles are stated exactly; executive-producer credits are not presented as interface design.",
-    "projects": [
-      {
-        "id": "immersia",
-        "index": "01",
-        "title": "Immersia",
-        "subtitle": "A live presence system for guided groups",
-        "period": "2024–present",
-        "place": "New York",
-        "role": "Founder and creator/designer",
-        "kind": "Product system · smart glasses · AI agents",
-        "motif": "rings",
-        "summary": "A guide leads people who are physically together. Slides, film clips, narration, live captions and AI translation arrive on every guest's phone — and in smart-glasses early access — at the exact moment and place they belong.",
-        "problem": "A guided group already has the best interface: a human host, a real place and shared attention. Most tour technology breaks that triangle by sending each guest into a private screen.",
-        "decision": "Design around the host, not around the device. The guide controls the rhythm; media stays glanceable and place-anchored; the phone or glasses support the moment instead of replacing it.",
-        "built": [
-          "Real-time synchronisation from guide to guests, joined by QR code",
-          "Live voice, captions and AI translation for co-present groups",
-          "Smart-glasses early access, designed for glances rather than immersion",
-          "An MCP server in production: an authorised AI assistant can list, read, search and edit tours",
-          "Android app on Google Play, Meta Horizon app and PWA; iOS in testing",
-          "City Layer Tours, the New York field brand inside Immersia, as the live test bed"
-        ],
-        "status": "In development since 2024, field testing since 2025. Experimental, 0→1 — presented as such, not as a mature platform.",
-        "surfaces": [
-          {
-            "name": "Guide",
-            "detail": "Conducts the group. Advances scenes, speaks, keeps eyes on people — not on a dashboard."
-          },
-          {
-            "name": "Guest phone",
-            "detail": "Receives the right visual at the right stop. No account wall between the guest and the story."
-          },
-          {
-            "name": "Smart glasses",
-            "detail": "A glanceable layer over the real place. The street stays the main screen."
-          },
-          {
-            "name": "AI agent",
-            "detail": "Works through MCP on the tour itself — reading and editing structured scenes, not scraping pages."
-          }
-        ],
-        "principles": [
-          {
-            "name": "The host holds attention",
-            "detail": "Technology follows the guide's timing. It never competes with the person leading the group."
-          },
-          {
-            "name": "Place is the interface",
-            "detail": "Each scene belongs to the exact space where it is shown. Geography is a design material, not a backdrop."
-          },
-          {
-            "name": "Glanceable, then gone",
-            "detail": "A visual appears, lands, and releases attention back to the place and the people."
-          },
-          {
-            "name": "Agents get structure",
-            "detail": "Tours are structured data an agent can operate on — the same facts for humans and machines."
-          }
-        ],
-        "links": [
-          {
-            "label": "Immersia",
-            "url": "https://getimmersia.com/"
-          },
-          {
-            "label": "City Layer Tours",
-            "url": "https://www.citylayertours.com/"
-          }
-        ],
-        "tier": "flagship"
-      },
-      {
-        "id": "anna",
-        "index": "02",
-        "title": "Anna",
-        "subtitle": "The virtual concierge",
-        "period": "2020",
-        "place": "Shanghai",
-        "role": "Co-founder / product lead",
-        "kind": "Virtual agent · WebXR · hospitality",
-        "motif": "qr",
-        "summary": "After check-in, a hotel guest scans a QR code and Anna appears on their phone — a multilingual AR concierge answering questions about services, upgrades and the neighbourhood.",
-        "problem": "In 2020, hotels had to serve international guests with fewer staff, less contact and persistent language barriers.",
-        "decision": "No app install, no new hardware: a QR code, the guest's own phone, and a character who is present in the room. The pattern Immersia later rebuilt for tours.",
-        "built": [
-          "Multilingual AR concierge built on Amazon Sumerian, with Amazon China's support",
-          "WebXR / WebGL delivery through a QR code on the guest's phone",
-          "Pilots at Golden Tulip Shanghai Rainbow Hotel and Hongqiao Jin Jiang Hotel"
-        ],
-        "status": "Piloted in two Shanghai hotels; covered by CGTN, Nweon and The Ghost Howls.",
-        "links": [
-          {
-            "label": "Case study",
-            "url": "https://getimmersia.com/case-studies/anna-virtual-concierge"
-          },
-          {
-            "label": "The Ghost Howls",
-            "url": "https://skarredghost.com/2020/12/22/crowsnests-anna-ar-hospitality-hotels/"
-          }
-        ],
-        "tier": "supporting"
-      },
-      {
-        "id": "bhutan",
-        "index": "03",
-        "title": "Bhutan: A Kingdom of Happiness",
-        "subtitle": "A country you cannot visit, in 360°",
-        "period": "2016",
-        "place": "Bhutan",
-        "role": "Executive producer",
-        "kind": "360° documentary · Thomas Cook",
-        "motif": "contours",
-        "summary": "A travel documentary shot entirely in 360° in Bhutan — a country that strictly limits access and filming — for Thomas Cook. Directed by Robert Ellis.",
-        "problem": "Thomas Cook had to sell one of the world's least accessible destinations without reducing it to a brochure.",
-        "decision": "Not an advertisement: a documentary. Presence first, product second — the format itself carried the rarity of the place.",
-        "built": [
-          "Full 360° documentary production in Bhutan",
-          "Produced by CrowsNest XR, Shanghai"
-        ],
-        "status": "Best VR Travel Documentary — Golden Duo Awards, Beijing Normal University.",
-        "links": [
-          {
-            "label": "Watch the 360° film",
-            "url": "https://youtu.be/2Oy3NXFyMig"
-          }
-        ],
-        "tier": "supporting"
-      },
-      {
-        "id": "drift-king",
-        "index": "04",
-        "title": "The Drift King: A Legend Is Born",
-        "subtitle": "A brand film people actually watched",
-        "period": "2018",
-        "place": "Karuizawa, Japan",
-        "role": "Executive producer",
-        "kind": "Brand film · Logitech G",
-        "motif": "track",
-        "summary": "Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa and directed by Robert Ellis. The second phase of a campaign that began in 360° in 2017.",
-        "problem": "Launch a gaming brand in China with a legend — without making a demo reel nobody finishes.",
-        "decision": "Treat it as cinema, not content. If nobody watches, the technology does not matter.",
-        "built": [
-          "Two-phase campaign: 360° film (2017), then brand film (2018)",
-          "Production in Karuizawa, Japan, with Keiichi Tsuchiya"
-        ],
-        "status": "CrowsNest XR's most-watched production: over 340,000 views on YouTube.",
-        "links": [
-          {
-            "label": "Watch on YouTube",
-            "url": "https://www.youtube.com/watch?v=WLWKnOoIRys"
-          },
-          {
-            "label": "Case study",
-            "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
-          }
-        ],
-        "tier": "supporting"
-      },
-      {
-        "id": "under-the-skin",
-        "index": "05",
-        "title": "Under the Skin",
-        "subtitle": "Documentary VR, Rio de Janeiro",
-        "period": "2020–2021",
-        "place": "Rio de Janeiro",
-        "role": "Executive producer & creative consultant",
-        "kind": "Documentary VR",
-        "motif": "waves",
-        "summary": "A VR documentary directed by João Inada, shot in Rio de Janeiro. World premiere at IDFA DocLab; selected for SXSW Virtual Cinema.",
-        "problem": "Documentary in VR fails when the headset becomes the subject. The story has to survive the medium.",
-        "decision": "Creative consulting in service of the director's film — presence as a documentary tool, not an effect.",
-        "built": [
-          "Executive production and creative consulting",
-          "Festival trajectory: IDFA DocLab (2020), SXSW Virtual Cinema (2021)"
-        ],
-        "status": "IDFA DocLab Competition / Forum 2020; SXSW Virtual Cinema Spotlight 2021.",
-        "links": [
-          {
-            "label": "IDFA",
-            "url": "https://www.idfa.nl/en/film/6f6cf0e9-5953-4ad5-a230-15c1853ec712/under-the-skin"
-          },
-          {
-            "label": "MIT Docubase",
-            "url": "https://docubase.mit.edu/project/under-the-skin/"
-          }
-        ],
-        "tier": "supporting"
-      }
-    ]
+  {
+   "canon_ref": "work:xr-story",
+   "name": "XR-Story",
+   "detail": "Founder (2018), community of 500 XR professionals"
   }
+ ],
+ "disclosure": {
+  "private": "Full career canon and personal data are never published.",
+  "public": "Identity, career, skills and recognition, as published here.",
+  "qualified": "Further detail shared on request after a qualified enquiry, through the contact route on this page (email reveal or LinkedIn). The MCP server serves public information only and takes no messages; the A2A endpoint is discovery only and does not store, forward or read messages."
+ },
+ "education": [
+  {
+   "canon_ref": "education:universite-de-namur",
+   "name": "Université de Namur",
+   "detail": "Master of Arts, Business Administration and Management (2002-2004)"
+  },
+  {
+   "canon_ref": "education:uclouvain-saint-louis-bruxelles-universite-saint-louis",
+   "name": "UCLouvain Saint-Louis Bruxelles",
+   "detail": "Bachelor of Arts, Economics (2000-2002)"
+  },
+  {
+   "canon_ref": "education:insas",
+   "name": "INSAS",
+   "detail": "Sound engineering at the Brussels film school: attended, never completed, no degree"
+  },
+  {
+   "canon_ref": "education:the-groundlings-theatre-school-los-angeles",
+   "name": "The Groundlings, Los Angeles",
+   "detail": "Improv Workshop A, improvisational comedy (2025)"
+  }
+ ],
+ "experience": [
+  {
+   "canon_ref": "work:immersia-platform",
+   "role": "Founder and creator/designer, Immersia",
+   "place": "New York",
+   "period": "2024–present",
+   "detail": "Live guided-tour platform for co-present group experiences, in development since 2024, field testing since 2025, experimental (0→1). A guide syncs slides, film clips and narration to every guest in real time; smart-glasses early access; an MCP server in production lets an authorized AI assistant list, read, search and edit tours. Android app on Google Play, Meta Horizon app, PWA; iOS in testing. City Layer Tours is the New York field brand inside Immersia."
+  },
+  {
+   "canon_ref": "position:end-entertainment",
+   "role": "VR publishing and consulting",
+   "place": "Los Angeles",
+   "period": "2021–2024",
+   "detail": "Published VR titles on Meta Quest (Pipe Dream Co, Arabian Heroes, Andy's World — Best Experience Design, FIVARS Los Angeles 2021); testing, marketing and storytelling consulting."
+  },
+  {
+   "canon_ref": "position:crowsnest-xr",
+   "role": "Co-founder, Creative Technologist and Executive Producer, CrowsNest XR",
+   "place": "Shanghai",
+   "period": "2015–2021",
+   "detail": "Co-founded with Rob Ellis. Immersive studio called by Labbrand in 2016 the leading VR agency in China. Campaigns for Peugeot Citroën, Thomas Cook, Hyatt, Club Med, Miele, Logitech and Milliken. Executive producer of Under the Skin (SXSW 2021, IDFA DocLab). Speaker at TechCrunch Disrupt, Sandbox and VRCORE."
+  },
+  {
+   "canon_ref": "position:happy-finish",
+   "role": "Chief Operating Officer APAC, Happy Finish",
+   "place": "Shanghai",
+   "period": "2015",
+   "detail": "Led the Asia-Pacific expansion of a global immersive-technology studio."
+  },
+  {
+   "canon_ref": "position:made-in-my-street",
+   "role": "Founder, Made in My Street",
+   "place": "Hong Kong",
+   "period": "2014–2015",
+   "detail": "E-commerce venture for 3D-printed products from sustainable materials."
+  },
+  {
+   "canon_ref": "position:must-ltd",
+   "role": "COO, then Interim CEO, Must Ltd",
+   "place": "Shanghai",
+   "period": "2012–2014",
+   "detail": "Joined as COO, then Interim CEO for one year, team of 20. Clients included Google, Porsche, Adidas, Hilton, Pepsi and Evisu."
+  },
+  {
+   "canon_ref": "position:plot-point-prod",
+   "role": "Founder and Executive Producer, Plot Point Prod.",
+   "place": "Brussels",
+   "period": "2008–2012",
+   "detail": "Audiovisual and branded-entertainment production; feature Cannibal premiered at Raindance, nominated Best Debut Feature."
+  },
+  {
+   "canon_ref": "position:accenture",
+   "role": "Consultant, Accenture",
+   "place": "Brussels",
+   "period": "2008",
+   "detail": "Banking-industry consulting: internet strategies and roadmaps."
+  },
+  {
+   "canon_ref": "position:deloitte",
+   "role": "Consultant IT and Human Capital, Deloitte",
+   "place": "Brussels",
+   "period": "2004–2008",
+   "detail": "Project management, strategy and design; collaboration system for Bridgestone Europe (3,000 employees); post-merger SAP Portal integration, team of 10."
+  }
+ ],
+ "languages": "French native, English fluent. Mandarin Chinese and Dutch: passive knowledge only.",
+ "location": "New York, NY, US",
+ "name": "Eloi Gerard",
+ "recognition": [
+  {
+   "canon_ref": "award:under-the-skin-selected-sxsw-2021-and-idfa-docla",
+   "display": "Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)"
+  },
+  {
+   "canon_ref": "award:best-experience-design-fivars-los-angeles-2021-a",
+   "display": "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)"
+  },
+  {
+   "canon_ref": "award:best-vr-travel-documentary-golden-duo-awards-201",
+   "display": "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)"
+  },
+  {
+   "canon_ref": "award:fuzhou-museum-installation-3rd-prize-golden-duo-",
+   "display": "Fuzhou Museum installation, 3rd Prize, Golden Duo Awards"
+  }
+ ],
+ "representative": {
+  "name": "Muse",
+  "role": "The best way to reach Eloi is the email reveal on this page, or LinkedIn. Muse, his personal agent, helps prepare replies; nothing is sent or committed on price, money, contracts or dates without Eloi's approval.",
+  "first_person": "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval.",
+  "mode": "deferred",
+  "real_time_response": false
+ },
+ "sameAs": [
+  "https://www.linkedin.com/in/eloigerard",
+  "https://github.com/eloigerard",
+  "https://getimmersia.com",
+  "https://agents.ml/eloi",
+  "https://www.join39.org/@eloi.json"
+ ],
+ "skills": [
+  {
+   "canon_refs": [
+    "skill:ai-product"
+   ],
+   "id": "co-present-experiences",
+   "name": "Co-present experiences and shared attention",
+   "description": "Product and interaction design for people physically together: a human host, a real place, and media anchored to that place. The interface supports the shared moment instead of replacing it.",
+   "proof": "Immersia in New York; Anna, the AR concierge piloted in two Shanghai hotels (2020).",
+   "tools": "Live guided formats, place-anchored media, live captions and AI translation",
+   "tags": [
+    "co-present-group-experiences",
+    "product-design",
+    "interaction-design",
+    "immersive-storytelling"
+   ]
+  },
+  {
+   "canon_refs": [
+    "skill:creative-technology"
+   ],
+   "id": "smart-glasses-spatial",
+   "name": "Smart glasses and spatial interfaces",
+   "description": "Glanceable spatial interfaces designed for attention in the real world: what appears, when it disappears, and what the host controls.",
+   "proof": "Immersia smart-glasses early access, tested live with guided groups in New York; XR work in China since 2015.",
+   "tools": "Smart glasses, WebXR, real-time 3D, 360 video, projection mapping",
+   "tags": [
+    "smart-glasses",
+    "xr",
+    "webxr",
+    "spatial-interfaces"
+   ]
+  },
+  {
+   "canon_refs": [
+    "skill:ai-product"
+   ],
+   "id": "ai-agents-mcp",
+   "name": "AI agents and agent interfaces",
+   "description": "Agent interfaces for live experiences: an authorised AI assistant can operate the product through structured tools, with disclosure levels set by the human.",
+   "proof": "Immersia MCP server in production (list, read, search and edit tours); personal MCP server publishing this site's canon read-only. A2A is discovery only, messages are not read.",
+   "tools": "MCP, A2A discovery, generative AI APIs, speech and AI translation, generative prototyping",
+   "tags": [
+    "ai-agents",
+    "mcp",
+    "a2a",
+    "generative-ai"
+   ]
+  },
+  {
+   "canon_refs": [
+    "skill:creative-technology"
+   ],
+   "id": "creative-technology",
+   "name": "Creative technology",
+   "description": "Creative coding and prototyping in production, from real-time engines to generative pipelines, delivered with engineers and designers rather than handed over.",
+   "proof": "Immersia built and maintained end to end; Anna delivered in WebXR/WebGL; CrowsNest XR campaigns in Unity and Unreal.",
+   "tools": "Python, TypeScript, WebGL, Unity, Unreal Engine, WebXR, real-time 3D, 360 video, projection mapping",
+   "tags": [
+    "creative-technologist",
+    "python",
+    "typescript",
+    "webgl",
+    "unity",
+    "unreal"
+   ]
+  },
+  {
+   "canon_refs": [
+    "skill:leadership-international",
+    "skill:ai-product"
+   ],
+   "id": "product-international",
+   "name": "Product and international delivery",
+   "description": "0 to 1 product work across borders: strategy, roadmapping, multicultural teams, clients and vendors in China, APAC, Europe and the US.",
+   "proof": "Co-founded CrowsNest XR in Shanghai (2015-2021); COO then Interim CEO of Must; Happy Finish APAC from Shanghai; Immersia product lead in New York.",
+   "tools": "Product strategy, roadmapping, rapid prototyping, cross-border program delivery, international market entry",
+   "tags": [
+    "product-strategy",
+    "international",
+    "china",
+    "apac"
+   ]
+  }
+ ],
+ "summary": "Creative technologist designing experiences for people who are physically together: a human host, a group in the same place, and shared attention augmented by place-anchored media, live voice, captions and translation, and personal AI agents. Work at the meeting point of XR, smart glasses, live guided formats and AI agents, across Brussels, Shanghai, Los Angeles and New York.",
+ "title": "Creative Technologist — XR, smart glasses & AI agents",
+ "url": "https://eloigerard.github.io/",
+ "headline": "Experiences for people who are physically together, augmented by place-anchored media, live voice and personal AI agents.",
+ "about": [
+  "I design and produce experiences for co-present groups: a human host, people in the same place, and shared attention augmented by media anchored to that place, live captions and translation, smart glasses, and personal AI agents.",
+  "My work sits where XR, live guided formats and AI agents meet. It has taken me from Brussels to Shanghai, where I co-founded the immersive studio CrowsNest XR, then to Los Angeles and New York, where I am building Immersia, a live guided-tour platform now in field testing.",
+  "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval."
+ ],
+ "highlights": [
+  "Co-founded CrowsNest XR in Shanghai (2015–2021), called by Labbrand in 2016 the leading VR agency in China",
+  "Executive producer of Under the Skin (SXSW 2021, IDFA DocLab)",
+  "Founder of XR-Story, a community of 500 XR professionals",
+  "Voting member of the Television Academy, Interactive Media peer group",
+  "Building Immersia in New York: live guided experiences with smart glasses and an MCP server in production"
+ ],
+ "keywords": [
+  "Eloi Gerard",
+  "creative technologist",
+  "product design",
+  "interaction design",
+  "XR",
+  "smart glasses",
+  "AI agents",
+  "co-present group experiences",
+  "immersive storytelling",
+  "MCP",
+  "live guided tours",
+  "New York",
+  "Shanghai"
+ ],
+ "links": [
+  {
+   "label": "LinkedIn",
+   "url": "https://www.linkedin.com/in/eloigerard"
+  },
+  {
+   "label": "GitHub",
+   "url": "https://github.com/eloigerard"
+  },
+  {
+   "label": "Immersia",
+   "url": "https://getimmersia.com"
+  },
+  {
+   "label": "City Layer Tours",
+   "url": "https://www.citylayertours.com/"
+  },
+  {
+   "label": "IMDb",
+   "url": "https://www.imdb.com/name/nm3538645/"
+  }
+ ],
+ "contact": {
+  "note": "Humans: use the email reveal button on this page, or LinkedIn. Agents: connect to the MCP endpoint for structured public information or read the published canon (mcp/canon.json); the A2A endpoint is discovery only — messages sent there are not stored, forwarded or read. Contact by email or LinkedIn is deferred, not real-time; replies are prepared by Muse and approved by Eloi.",
+  "a2a": "https://eloi-a2a.citylayertours-site.workers.dev/",
+  "linkedin": "https://www.linkedin.com/in/eloigerard"
+ },
+ "design": {
+  "border": {
+   "focus": "2px",
+   "width": "1px"
+  },
+  "color": {
+   "dark": {
+    "accent": "#a98a3f",
+    "bg": "#000000",
+    "bg-soft": "#0a0a0a",
+    "line": "#3a382f",
+    "muted": "#9a958a",
+    "on-accent": "#000000",
+    "panel": "#0a0a0a",
+    "surface": "#0a0a0a",
+    "text": "#f2efe9"
+   },
+   "light": {
+    "accent": "#a98a3f",
+    "bg": "#000000",
+    "bg-soft": "#0a0a0a",
+    "line": "#3a382f",
+    "muted": "#9a958a",
+    "on-accent": "#000000",
+    "panel": "#0a0a0a",
+    "surface": "#0a0a0a",
+    "text": "#f2efe9"
+   }
+  },
+  "font": {
+   "sans": "Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+  },
+  "layout": {
+   "avatar": "240px",
+   "card-min": "260px",
+   "card-min-lg": "320px",
+   "gutter": "1.5rem",
+   "measure": "42rem",
+   "reading": "760px",
+   "when": "160px",
+   "wide": "1180px"
+  },
+  "leading": {
+   "body": "1.55",
+   "display": "1.08",
+   "heading": "1.12"
+  },
+  "name": "Eloi Gerard — D9 L'ange / le guide (dark, sans, lieu fixe)",
+  "radius": {
+   "card": "2px",
+   "panel": "2px",
+   "pill": "999px",
+   "round": "50%"
+  },
+  "shadow": {
+   "md": "none",
+   "sm": "none"
+  },
+  "space": {
+   "2xl": "3rem",
+   "3xl": "5rem",
+   "4xl": "7.5rem",
+   "lg": "1.5rem",
+   "md": ".9rem",
+   "sm": ".5rem",
+   "xl": "2.25rem",
+   "xs": ".3rem"
+  },
+  "text": {
+   "base": "17px",
+   "caption": ".6875rem",
+   "display": "clamp(2.5rem,5vw,3.25rem)",
+   "eyebrow": ".6875rem",
+   "h1-page": "clamp(2rem,4vw,2.625rem)",
+   "h2": "1.625rem",
+   "h2-lg": "clamp(1.75rem,3vw,2.125rem)",
+   "h3": "1.125rem",
+   "index": "1.375rem",
+   "lede": "clamp(1.125rem,1.6vw,1.3125rem)",
+   "small": ".85rem",
+   "subtitle": "1.1875rem",
+   "title": "2.125rem"
+  },
+  "tracking": {
+   "meta": ".06em",
+   "normal": ".01em",
+   "tight": "-.025em",
+   "wide": ".22em"
+  },
+  "version": "2.0.0",
+  "weight": {
+   "bold": "600",
+   "light": "300",
+   "medium": "500",
+   "regular": "400",
+   "semibold": "500"
+  },
+  "accent_print": "#8f722f"
+ },
+ "site": {
+  "nav": [
+   {
+    "label": "Home",
+    "href": "./"
+   },
+   {
+    "label": "Work",
+    "href": "work/"
+   },
+   {
+    "label": "Expertise",
+    "href": "expertise/"
+   },
+   {
+    "label": "CV",
+    "href": "cv/"
+   },
+   {
+    "label": "Recognition",
+    "href": "recognition/"
+   },
+   {
+    "label": "Press",
+    "href": "press/"
+   },
+   {
+    "label": "Education",
+    "href": "education/"
+   },
+   {
+    "label": "Contact",
+    "href": "contact/"
+   }
+  ]
+ },
+ "portfolio": {
+  "title": "Selected work",
+  "headline": "Designing for shared attention.",
+  "intro": "One flagship case study and four supporting projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear, and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.",
+  "note": "Immersia is the flagship case study and carries the product-design proof. Supporting roles are stated exactly; executive-producer credits are not presented as interface design.",
+  "projects": [
+   {
+    "canon_ref": "work:immersia-platform",
+    "canon_refs": [
+     "work:city-layer-tours"
+    ],
+    "id": "immersia",
+    "index": "01",
+    "title": "Immersia",
+    "subtitle": "A live presence system for guided groups",
+    "place": "New York",
+    "kind": "Product system · smart glasses · AI agents",
+    "motif": "rings",
+    "summary": "A guide leads people who are physically together. Slides, film clips, narration, live captions and AI translation arrive on every guest's phone — and in smart-glasses early access — at the exact moment and place they belong.",
+    "problem": "A guided group already has the best interface: a human host, a real place and shared attention. Most tour technology breaks that triangle by sending each guest into a private screen.",
+    "decision": "Design around the host, not around the device. The guide controls the rhythm; media stays glanceable and place-anchored; the phone or glasses support the moment instead of replacing it.",
+    "built": [
+     "Real-time synchronisation from guide to guests, joined by QR code",
+     "Live voice, captions and AI translation for co-present groups",
+     "Smart-glasses early access, designed for glances rather than immersion",
+     "An MCP server in production: an authorised AI assistant can list, read, search and edit tours",
+     "Android app on Google Play, Meta Horizon app and PWA; iOS in testing",
+     "City Layer Tours, the New York field brand inside Immersia, as the live test bed"
+    ],
+    "status": "In development since 2024, field testing since 2025. Experimental, 0→1 — presented as such, not as a mature platform.",
+    "surfaces": [
+     {
+      "name": "Guide",
+      "detail": "Conducts the group. Advances scenes, speaks, keeps eyes on people — not on a dashboard."
+     },
+     {
+      "name": "Guest phone",
+      "detail": "Receives the right visual at the right stop. No account wall between the guest and the story."
+     },
+     {
+      "name": "Smart glasses",
+      "detail": "A glanceable layer over the real place. The street stays the main screen."
+     },
+     {
+      "name": "AI agent",
+      "detail": "Works through MCP on the tour itself — reading and editing structured scenes, not scraping pages."
+     }
+    ],
+    "principles": [
+     {
+      "name": "The host holds attention",
+      "detail": "Technology follows the guide's timing. It never competes with the person leading the group."
+     },
+     {
+      "name": "Place is the interface",
+      "detail": "Each scene belongs to the exact space where it is shown. Geography is a design material, not a backdrop."
+     },
+     {
+      "name": "Glanceable, then gone",
+      "detail": "A visual appears, lands, and releases attention back to the place and the people."
+     },
+     {
+      "name": "Agents get structure",
+      "detail": "Tours are structured data an agent can operate on — the same facts for humans and machines."
+     }
+    ],
+    "links": [
+     {
+      "label": "Immersia",
+      "url": "https://getimmersia.com/"
+     },
+     {
+      "label": "City Layer Tours",
+      "url": "https://www.citylayertours.com/"
+     }
+    ],
+    "tier": "flagship"
+   },
+   {
+    "canon_ref": "work:anna",
+    "id": "anna",
+    "index": "02",
+    "title": "Anna",
+    "subtitle": "The virtual concierge",
+    "place": "Shanghai",
+    "kind": "Virtual agent · WebXR · hospitality",
+    "motif": "qr",
+    "summary": "After check-in, a hotel guest scans a QR code and Anna appears on their phone — a multilingual AR concierge answering questions about services, upgrades and the neighbourhood.",
+    "problem": "In 2020, hotels had to serve international guests with fewer staff, less contact and persistent language barriers.",
+    "decision": "No app install, no new hardware: a QR code, the guest's own phone, and a character who is present in the room. The pattern Immersia later rebuilt for tours.",
+    "built": [
+     "Multilingual AR concierge built on Amazon Sumerian, with Amazon China's support",
+     "WebXR / WebGL delivery through a QR code on the guest's phone",
+     "Pilots at Golden Tulip Shanghai Rainbow Hotel and Hongqiao Jin Jiang Hotel"
+    ],
+    "status": "Piloted in two Shanghai hotels; covered by CGTN, Nweon and The Ghost Howls.",
+    "links": [
+     {
+      "label": "Case study",
+      "url": "https://getimmersia.com/case-studies/anna-virtual-concierge"
+     },
+     {
+      "label": "The Ghost Howls",
+      "url": "https://skarredghost.com/2020/12/22/crowsnests-anna-ar-hospitality-hotels/"
+     }
+    ],
+    "tier": "supporting"
+   },
+   {
+    "canon_ref": "work:thomas-cook-bhutan",
+    "id": "bhutan",
+    "index": "03",
+    "title": "Bhutan: A Kingdom of Happiness",
+    "subtitle": "A country you cannot visit, in 360°",
+    "place": "Bhutan",
+    "kind": "360° documentary · Thomas Cook",
+    "motif": "contours",
+    "summary": "A travel documentary shot entirely in 360° in Bhutan — a country that strictly limits access and filming — for Thomas Cook. Directed by Robert Ellis.",
+    "problem": "Thomas Cook had to sell one of the world's least accessible destinations without reducing it to a brochure.",
+    "decision": "Not an advertisement: a documentary. Presence first, product second — the format itself carried the rarity of the place.",
+    "built": [
+     "Full 360° documentary production in Bhutan",
+     "Produced by CrowsNest XR, Shanghai"
+    ],
+    "status": "Best VR Travel Documentary — Golden Duo Awards, Beijing Normal University.",
+    "links": [
+     {
+      "label": "Watch the 360° film",
+      "url": "https://youtu.be/2Oy3NXFyMig"
+     }
+    ],
+    "tier": "supporting",
+    "video": {
+     "youtube": "2Oy3NXFyMig",
+     "title": "Bhutan: A Kingdom of Happiness — 360° film"
+    }
+   },
+   {
+    "canon_ref": "work:drift-king-legend",
+    "id": "drift-king",
+    "index": "04",
+    "title": "The Drift King: A Legend Is Born",
+    "subtitle": "A brand film people actually watched",
+    "place": "Karuizawa, Japan",
+    "kind": "Brand film · Logitech G",
+    "motif": "track",
+    "summary": "Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa and directed by Robert Ellis. The second phase of a campaign that began in 360° in 2017.",
+    "problem": "Launch a gaming brand in China with a legend — without making a demo reel nobody finishes.",
+    "decision": "Treat it as cinema, not content. If nobody watches, the technology does not matter.",
+    "built": [
+     "Two-phase campaign: 360° film (2017), then brand film (2018)",
+     "Production in Karuizawa, Japan, with Keiichi Tsuchiya"
+    ],
+    "status": "CrowsNest XR's most-watched production: over 340,000 views on YouTube.",
+    "links": [
+     {
+      "label": "Watch on YouTube",
+      "url": "https://www.youtube.com/watch?v=WLWKnOoIRys"
+     },
+     {
+      "label": "Case study",
+      "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
+     }
+    ],
+    "tier": "supporting",
+    "video": {
+     "youtube": "WLWKnOoIRys",
+     "title": "The Drift King: A Legend Is Born — brand film"
+    }
+   },
+   {
+    "canon_ref": "work:under-the-skin",
+    "id": "under-the-skin",
+    "index": "05",
+    "title": "Under the Skin",
+    "subtitle": "Documentary VR, Rio de Janeiro",
+    "place": "Rio de Janeiro",
+    "kind": "Documentary VR",
+    "motif": "waves",
+    "summary": "A VR documentary directed by João Inada, shot in Rio de Janeiro. World premiere at IDFA DocLab; selected for SXSW Virtual Cinema.",
+    "problem": "Documentary in VR fails when the headset becomes the subject. The story has to survive the medium.",
+    "decision": "Creative consulting in service of the director's film — presence as a documentary tool, not an effect.",
+    "built": [
+     "Executive production and creative consulting",
+     "Festival trajectory: IDFA DocLab (2020), SXSW Virtual Cinema (2021)"
+    ],
+    "status": "IDFA DocLab Competition / Forum 2020; SXSW Virtual Cinema Spotlight 2021.",
+    "links": [
+     {
+      "label": "IDFA",
+      "url": "https://www.idfa.nl/en/film/6f6cf0e9-5953-4ad5-a230-15c1853ec712/under-the-skin"
+     },
+     {
+      "label": "MIT Docubase",
+      "url": "https://docubase.mit.edu/project/under-the-skin/"
+     }
+    ],
+    "tier": "supporting"
+   }
+  ]
+ },
+ "splat": {
+  "enabled": false,
+  "lib": "https://esm.sh/gsplat@1.2.9",
+  "url": "assets/chapel-nave.splat",
+  "note": "SPIKE 'the site inside the splat' (Eloi, 2026-12-31): the home page lives by default inside a Gaussian-splat chapel nave; DOM panels stay the real site, scroll drives the camera down the nave, horizontal scroll moves laterally. Interior = 'chapel-nave' from charter-worlds/demo-showcase (Hugging Face dataset, MIT; manifest lists the asset as Apache-2.0, commercialUseAllowed true; original MIT/CC0 procedural Gothic scene). Source .spz 2,514,757 B, 149,996 gaussians; converted SPZ -> PLY with @playcanvas/splat-transform, then PLY -> .splat (32 B/gaussian), outlier-cropped: 149,238 gaussians, 4,775,616 B, self-hosted in assets/. Loaded deferred after first paint; save-data / slow connection / no WebGL2 / reduced-motion keep the flat site. Set enabled=false to return to the flat home without touching HTML.",
+  "lookDir": [
+   -0.12,
+   0.0,
+   -1
+  ],
+  "pathStart": 0.62,
+  "pathEnd": 0.38,
+  "lateralMax": 0.16,
+  "eyeHeight": 0.08,
+  "grade": {
+   "grayscale": 1,
+   "brightness": 0.68,
+   "contrast": 1.12,
+   "saturate": 0,
+   "sepia": 0
+  },
+  "credit": "Environment: ‘chapel-nave’ Gaussian splat from charter-worlds/demo-showcase (Hugging Face; dataset MIT, asset Apache-2.0, commercial use allowed) — an original procedural Gothic scene, converted and self-hosted. The text is the site; the splat is only the room it stands in."
+ },
+ "seo": {
+  "home": "Eloi Gerard — Creative Technologist (XR, smart glasses & AI agents) in New York. Designing for shared attention: live guided experiences, Immersia, CrowsNest XR Shanghai, XR-Story.",
+  "work": "Selected work by Eloi Gerard: Immersia (flagship), Anna, Bhutan in 360°, The Drift King and Under the Skin. Designing for shared attention, from Shanghai to New York.",
+  "immersia": "Immersia case study: a live presence system for guided groups — guide, guest phone, smart glasses and an MCP-connected AI agent around one shared moment. Experimental, field testing since 2025.",
+  "cv": "CV of Eloi Gerard, Creative Technologist — XR, smart glasses & AI agents. Brussels, Shanghai (CrowsNest XR 2015–2021), Los Angeles, New York. Television Academy voting member, founder of XR-Story (500).",
+  "contact": "Contact Eloi Gerard in New York: email reveal, LinkedIn, GitHub, and machine-readable routes for agents (MCP endpoint, llms.txt, canon.json, agent card).",
+  "press": "Press about Eloi Gerard: Entreprendre.fr, ISPR and Logitech Japan on Anna and The Drift King, Labbrand on CrowsNest XR, China Paradigm and CGTN interviews.",
+  "expertise": "Expertise of Eloi Gerard: co-present experience design, smart glasses and spatial interfaces, AI agents and MCP, creative technology, product and international delivery.",
+  "recognition": "Recognition and affiliations of Eloi Gerard: Television Academy voting member, founder of XR-Story (500), SXSW and IDFA DocLab, FIVARS and Golden Duo awards.",
+  "education": "Education of Eloi Gerard: MA Business Administration, Université de Namur; BA Economics, UCLouvain Saint-Louis Bruxelles; INSAS sound engineering studies; languages."
+ },
+ "journey": [
+  {
+   "place": "Brussels",
+   "period": "2004–2012",
+   "text": "Strategy and IT consulting at Deloitte, then audiovisual and branded-entertainment production with Plot Point Prod. — the feature Cannibal premiered at Raindance. The through-line starts here: systems, stories, and groups of people in a place."
+  },
+  {
+   "place": "Shanghai",
+   "period": "2012–2021",
+   "text": "COO then Interim CEO of Must Ltd, then co-founder of CrowsNest XR with Rob Ellis (2015–2021), called by Labbrand in 2016 the leading VR agency in China. Campaigns for Peugeot Citroën, Thomas Cook, Hyatt, Club Med, Miele, Logitech and Milliken; executive producer of Under the Skin (SXSW 2021, IDFA DocLab); Anna, the virtual concierge, piloted in two Shanghai hotels."
+  },
+  {
+   "place": "Los Angeles",
+   "period": "2021–2024",
+   "text": "VR publishing on Meta Quest — Pipe Dream Co, Arabian Heroes, Andy's World (Best Experience Design, FIVARS Los Angeles 2021) — plus testing, marketing and storytelling consulting."
+  },
+  {
+   "place": "New York",
+   "period": "2024–present",
+   "text": "Building Immersia, a live guided-tour platform in field testing since 2025, with City Layer Tours as its New York field brand. Smart-glasses early access and an MCP server in production let a guide — and an authorised AI agent — conduct a co-present group."
+  }
+ ],
+ "now": {
+  "title": "Now, in New York",
+  "text": "Immersia is in development since 2024 and field testing since 2025 — experimental, 0→1, presented as such. A guide syncs slides, film clips and narration to every guest in real time; live captions and AI translation keep the group together across languages; smart glasses add a glanceable layer over the real place.",
+  "points": [
+   "Android app on Google Play, Meta Horizon app and PWA; iOS in testing",
+   "MCP server in production: an authorised AI assistant can list, read, search and edit tours",
+   "City Layer Tours is the New York field brand inside Immersia — the live test bed, guided on real streets",
+   "Founder of XR-Story (500 XR professionals) and voting member of the Television Academy"
+  ]
+ },
+ "contact_page": {
+  "title": "Get in touch.",
+  "intro": "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed on price, money, contracts or dates without my approval. Replies are deferred, not real-time.",
+  "agents": "Agents and AI systems: the public facts on this site are also published as structured data. Connect to the read-only MCP endpoint, read llms.txt or the canon, or fetch the agent card. The A2A endpoint is discovery only — messages sent there are not stored, forwarded or read."
+ },
+ "footer": {
+  "note": "No offers or pricing are published here; contact is by email reveal or LinkedIn.",
+  "machine": "Machine-readable: llms.txt · profile.json · portfolio.json · mcp/canon.json · agent-card.json · design-tokens.json · sitemap.xml"
+ },
+ "site_copy": {
+  "now_text": "In development since 2024, field testing since 2025 — experimental, 0→1, presented as such. A guide syncs slides, film and narration to every guest in real time; live captions and AI translation keep the group together across languages; smart glasses add a glanceable layer over the real place.",
+  "field_points": [
+   "Android app on Google Play, Meta Horizon app and PWA; iOS in testing",
+   "An MCP server in production: an authorised AI assistant can list, read, search and edit tours",
+   "City Layer Tours is the New York field brand inside Immersia — real guided groups on real streets are the test bed"
+  ],
+  "journey_lines": [
+   "Strategy and IT consulting, then audiovisual production. Systems, stories, groups in a place.",
+   "Co-founded CrowsNest XR with Rob Ellis — called by Labbrand in 2016 the leading VR agency in China.",
+   "VR publishing on Meta Quest, plus testing, marketing and storytelling consulting.",
+   "Building Immersia, in field testing since 2025, with City Layer Tours as its field brand."
+  ],
+  "about": [
+   "I design and produce experiences for co-present groups: a human host, people in the same place, and shared attention augmented by media anchored to that place.",
+   "The work sits where XR, live guided formats and AI agents meet — from Brussels to Shanghai, where I co-founded CrowsNest XR, then Los Angeles and New York."
+  ],
+  "expertise_short": {
+   "co-present-experiences": "Immersia in New York; Anna, the AR concierge piloted in two Shanghai hotels (2020).",
+   "smart-glasses-spatial": "Immersia smart-glasses early access, tested live with guided groups in New York; XR work in China since 2015.",
+   "ai-agents-mcp": "Immersia MCP server in production (list, read, search and edit tours); personal MCP server publishing this site's canon read-only. A2A is discovery only, messages are not read.",
+   "creative-technology": "Immersia built and maintained end to end; Anna delivered in WebXR/WebGL; CrowsNest XR campaigns in Unity and Unreal.",
+   "product-international": "Co-founded CrowsNest XR in Shanghai (2015-2021); COO then Interim CEO of Must; Happy Finish APAC from Shanghai; Immersia product lead in New York."
+  },
+  "work_intro_short": "One flagship case study and four supporting projects. People in the same place, a story anchored to that place, and technology that knows when to appear — and when to disappear.",
+  "contact_intro_short": "The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me prepare replies; nothing is sent or committed without my approval. Replies are deferred, not real-time."
+ },
+ "press": [
+  {
+   "group": "Featured",
+   "title": "Je start-up mon rêve : Eloi Gerard, entrepreneur belge à Shanghai",
+   "source": "Entreprendre.fr",
+   "date": "18 June 2021",
+   "kind": "Profile",
+   "url": "https://www.entreprendre.fr/article/international/2021/06/18/4767/je-start-up-mon-reve-eloi-gerard-entrepreneur-belge-a-shanghai/",
+   "text": "A Belgian entrepreneur in Shanghai: the CrowsNest XR years and Anna, the virtual concierge.",
+   "canon_id": "press:eloi-gerard-entreprendre-2021"
+  },
+  {
+   "group": "Featured",
+   "title": "CrowsNest XR's virtual concierge Anna is the future of hospitality",
+   "source": "ISPR, International Society for Presence Research",
+   "date": "23 December 2020",
+   "kind": "Research society feature",
+   "url": "https://ispr.info/2020-12-23/crowsnest-xrs-virtual-concierge-anna-is-the-future-of-hospitality/",
+   "text": "The presence-research society on Anna, the AR concierge piloted in Shanghai hotels.",
+   "canon_id": "press:ispr-anna-hospitality"
+  },
+  {
+   "group": "Featured",
+   "title": "Ride with the Drift King, official Logitech G release with Keiichi Tsuchiya",
+   "source": "Logitech Japan",
+   "date": "19 October 2017",
+   "kind": "Official press release",
+   "url": "https://press.logicool.co.jp/ja-jp/YuanreshingudoraibadorihutokingudorikinkotoTuWuGuiShitokoraboreshiyondorikinnoZhuShouXiniChengtsuteiruyounaTiYangadekiruvrDongHuaride-with-the-drift-kingwoGongKai",
+   "text": "Logitech G's official release for the 360 degree film with drift legend Keiichi Tsuchiya.",
+   "canon_id": "press:logitech-jp-press-ride-drift-king"
+  },
+  {
+   "group": "Featured",
+   "title": "Labbrand hosts event on applications of Virtual Reality",
+   "source": "Labbrand",
+   "date": "5 May 2016",
+   "kind": "Event report",
+   "url": "https://labbrand.com/news/lab-news/labbrand-develops-brand-strategy-and-chinese-brand-identities-for-thomas-cook-group-and-its-brands.html",
+   "text": "Labbrand's Shanghai seminar with Crow's Nest, described there as the leading VR agency in China.",
+   "canon_id": "press:labbrand-leading-vr-agency"
+  },
+  {
+   "group": "Interviews and podcasts",
+   "title": "Fast forward to the future of XR/AR/VR and their China challenge",
+   "source": "China Paradigm podcast, Daxue Consulting",
+   "date": "17 April 2020",
+   "kind": "Podcast interview",
+   "url": "https://soundcloud.com/china-paradigms-daxue/90-fast-forward-to-the-future-of-xr-ar-vr-av-and-their-china-challenge",
+   "text": "A long interview on China's XR ecosystem and immersive content for brands, recorded in Shanghai.",
+   "canon_id": "press:china-paradigm-90-soundcloud",
+   "canon_pending_export": true
+  },
+  {
+   "group": "Interviews and podcasts",
+   "title": "XR interview",
+   "source": "XR Roam Podcast",
+   "date": "19 January 2020",
+   "kind": "Podcast interview",
+   "url": "https://youtu.be/fonUus2c-2o",
+   "text": "Guest on an Indian AR/VR podcast, on the Shanghai XR scene.",
+   "canon_id": "press:xr-roam-podcast",
+   "canon_pending_export": true
+  },
+  {
+   "group": "Interviews and podcasts",
+   "title": "Anna and XR, video interview",
+   "source": "CGTN Français",
+   "date": "20 May 2021",
+   "kind": "TV interview",
+   "url": "https://francais.cgtn.com/n/BfJEA-BEA-FAA/EAFfIA/index.html",
+   "text": "Interview on Chinese national television in French, about Anna and XR in China.",
+   "canon_id": "press:cgtn-francais-anna",
+   "canon_pending_export": true
+  },
+  {
+   "group": "Interviews and podcasts",
+   "title": "Interview at the Cannes Film Festival",
+   "source": "YouTube",
+   "date": "23 May 2010",
+   "kind": "Video interview",
+   "url": "https://youtu.be/M2ZD0znZ4z4",
+   "text": "Plateau interview at Cannes, with the Cannibal poster on the Carlton.",
+   "canon_id": "press:cannes-interview-video",
+   "canon_pending_export": true
+  },
+  {
+   "group": "Coverage by work",
+   "title": "Anna, the AR character",
+   "source": "Nweon",
+   "date": "13 November 2020",
+   "kind": "Article",
+   "url": "https://news.nweon.com/79876",
+   "text": "Korean XR coverage of Anna, the virtual concierge.",
+   "canon_id": "press:nweon-anna-ar",
+   "canon_pending_export": true
+  },
+  {
+   "group": "Coverage by work",
+   "title": "CrowsNest's Anna: AR hospitality in hotels",
+   "source": "The Ghost Howls",
+   "date": "22 December 2020",
+   "kind": "Article",
+   "url": "https://skarredghost.com/2020-12-22/crowsnests-anna-ar-hospitality-hotels/",
+   "text": "Antony Vitillo on Anna and AR hospitality.",
+   "canon_id": "press:skarredghost-anna-hotels",
+   "canon_pending_export": true
+  },
+  {
+   "group": "Coverage by work",
+   "title": "Logicool G presents: race the Drift King",
+   "source": "Game Watch, Impress",
+   "date": "14 November 2017",
+   "kind": "Event report",
+   "url": "https://game.watch.impress.co.jp/docs/news/1091595.html",
+   "text": "Japanese coverage of the Logitech G Drift King event.",
+   "canon_id": "press:game-watch-impress-drift-king-event",
+   "canon_pending_export": true
+  },
+  {
+   "group": "Coverage by work",
+   "title": "Under the Skin",
+   "source": "IDFA DocLab",
+   "date": "2020",
+   "kind": "Festival selection",
+   "url": "https://www.idfa.nl/en/film/6f6cf0e9-5953-4ad5-a230-15c1853ec712/under-the-skin",
+   "text": "IDFA DocLab selection for the VR documentary, executive producer.",
+   "canon_id": "press:under-the-skin-idfa",
+   "canon_pending_export": true
+  },
+  {
+   "group": "Coverage by work",
+   "title": "Cannibal en terres castelbrainoises",
+   "source": "La Libre Belgique",
+   "date": "23 July 2009",
+   "kind": "Article",
+   "url": "http://www.lalibre.be/regions/brabant/cannibal-en-terres-castelbrainoises-51b8ad79e4b0de6db9b777db",
+   "text": "Belgian press on the Cannibal shoot, Plot Point era.",
+   "canon_id": "press:cannibal-la-libre",
+   "canon_pending_export": true
+  }
+ ],
+ "background": {
+  "enabled": true,
+  "mode": "sprite",
+  "note": "v11 (Eloi 2026-12-31): ONE street for the whole site, independent of the menu. Every forward navigation (menu click, sub-menu click, scroll down, next section) advances one step through the AI night-street frame series; scroll up / back walks it backward; end of series loops to the start. Card emerges at the point reached (AR-glasses feel).",
+  "transition": {
+   "mode": "advance",
+   "duration_ms": 620,
+   "incoming_scale": 0.84,
+   "outgoing_scale": 1.16,
+   "background_plunge": 0.14,
+   "anchors": [
+    [
+     62,
+     46
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     40,
+     46
+    ],
+    [
+     50,
+     42
+    ],
+    [
+     60,
+     48
+    ],
+    [
+     46,
+     44
+    ]
+   ],
+   "note": "One anchor per station, cycling: successive geographic points along the place. Forward = plunge in, card emerges at the anchor; backward = exact reverse. Reduced motion = simple fade."
+  },
+  "street": {
+   "label": "New York",
+   "sprite": "assets/ny-night-sprite.webp",
+   "poster": "assets/ny-night-poster.jpg",
+   "frames": 60,
+   "cols": 5,
+   "rows": 12,
+   "frame_width": 960,
+   "frame_height": 540,
+   "frames_per_step": 6,
+   "presence": 0.94,
+   "page_presence": {
+    "cv": 0.55
+   },
+   "credit": "Background: an AI-generated night walk through a New York street, graded black-and-white. Every step forward walks it further; the text is the site, the street is only where it stands."
+  },
+  "media_thumbs": {
+   "home": {
+    "image": "assets/home-ny.webp"
+   },
+   "work": {
+    "image": "assets/work-shanghai.webp"
+   },
+   "press": {
+    "image": "assets/press-brussels.webp"
+   },
+   "expertise": {
+    "image": "assets/expertise-ny-intersection.webp"
+   },
+   "recognition": {
+    "image": "assets/recognition-brussels.webp"
+   },
+   "education": {
+    "image": "assets/education-shanghai.webp"
+   },
+   "contact": {
+    "image": "assets/contact-ny-brownstones.webp"
+   },
+   "cv": {
+    "image": "assets/contact-ny-brownstones.webp"
+   }
+  }
+ },
+ "illustrations": {
+  "note": "v13 (Eloi 2026-12-31): canon illustrations remapped to the validated 44-station structure, relevance per station, config-driven. Placeholders flagged in relevance where the canon has no pertinent image (Los Angeles, Under the Skin still).",
+  "stations": {
+   "home:now": {
+    "caption": "Brooklyn brownstones at night",
+    "credit": "AI-generated image",
+    "image": "assets/contact-ny-brownstones.webp",
+    "relevance": "Immersia now, New York/Brooklyn (v13 station home:now)",
+    "layout": "strip"
+   },
+   "home:selected-proof": {
+    "caption": "New York intersection at night",
+    "credit": "AI-generated image",
+    "image": "assets/expertise-ny-intersection.webp",
+    "relevance": "Immersia tested live in New York streets (v13 station home:selected-proof)",
+    "layout": "strip"
+   },
+   "home:journey": {
+    "caption": "Grand-Place, Brussels",
+    "credit": "Photo by François Genon (Unsplash)",
+    "image": "assets/press-brussels.webp",
+    "relevance": "Journey starts in Brussels (v13 station home:journey)",
+    "layout": "strip"
+   },
+   "home:point-of-view": {
+    "caption": "Eloi Gerard",
+    "credit": "Portrait, canon pack",
+    "image": "assets/eloi-waist.webp",
+    "relevance": "About = the guide himself (v13 station home:point-of-view)",
+    "layout": "strip"
+   },
+   "home:highlights": {
+    "caption": "Eloi Gerard",
+    "credit": "Portrait, canon pack",
+    "image": "assets/eloi-studio.webp",
+    "relevance": "Five facts about Eloi (v13 station home:highlights)",
+    "layout": "strip"
+   },
+   "work:work": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "Portfolio intro, Shanghai origin of the work (v13 station work:work)",
+    "layout": "strip"
+   },
+   "work:immersia-problem": {
+    "caption": "New York intersection at night",
+    "credit": "AI-generated image",
+    "image": "assets/expertise-ny-intersection.webp",
+    "relevance": "Problem in real streets (v13 station work:immersia-problem)",
+    "layout": "strip"
+   },
+   "work:immersia-surfaces": {
+    "caption": "Brooklyn brownstones at night",
+    "credit": "AI-generated image",
+    "image": "assets/contact-ny-brownstones.webp",
+    "relevance": "Surfaces over Brooklyn streets (v13 station work:immersia-surfaces)",
+    "layout": "strip"
+   },
+   "work:immersia-decisions": {
+    "caption": "New York intersection at night",
+    "credit": "AI-generated image",
+    "image": "assets/expertise-ny-intersection.webp",
+    "relevance": "Decision: live groups in real streets (v13 station work:immersia-decisions)",
+    "layout": "strip"
+   },
+   "work:immersia-field": {
+    "caption": "Brooklyn brownstones at night",
+    "credit": "AI-generated image",
+    "image": "assets/contact-ny-brownstones.webp",
+    "relevance": "Status, Brooklyn field testing (v13 station work:immersia-field)",
+    "layout": "strip"
+   },
+   "work:immersia-status": {
+    "caption": "New York street at night",
+    "credit": "Photo by Matteo Modica (Unsplash)",
+    "image": "assets/home-ny.webp",
+    "relevance": "Built and tested in New York (v13 station work:immersia-status)",
+    "layout": "strip"
+   },
+   "work:anna": {
+    "caption": "Shanghai, closer",
+    "credit": "Photo via Pexels",
+    "image": "assets/education-shanghai.webp",
+    "relevance": "Anna decision, Shanghai hospitality (v13 station work:anna)",
+    "layout": "strip"
+   },
+   "work:bhutan": {
+    "caption": "Bhutan: A Kingdom of Happiness, 360° film still",
+    "credit": "YouTube thumbnail, canon video",
+    "image": "https://i.ytimg.com/vi/2Oy3NXFyMig/hqdefault.jpg",
+    "relevance": "Bhutan film (v13 station work:bhutan)",
+    "layout": "strip"
+   },
+   "work:drift-king": {
+    "caption": "The Drift King, brand film still",
+    "credit": "YouTube thumbnail, canon video",
+    "image": "https://i.ytimg.com/vi/WLWKnOoIRys/hqdefault.jpg",
+    "relevance": "Drift King film (v13 station work:drift-king)",
+    "layout": "strip"
+   },
+   "work:under-the-skin": {
+    "caption": "Grand-Place, Brussels, closer",
+    "credit": "Photo by François Genon (Unsplash)",
+    "image": "assets/recognition-brussels.webp",
+    "relevance": "IDFA selection; no film still in canon, Brussels closer crop as placeholder to validate (v13 station work:under-the-skin)",
+    "layout": "strip"
+   },
+   "work:archive-shanghai": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "Portfolio intro, Shanghai origin of the work (v13 station work:archive-shanghai)",
+    "layout": "strip"
+   },
+   "work:archive-film": {
+    "caption": "Grand-Place, Brussels",
+    "credit": "Photo by François Genon (Unsplash)",
+    "image": "assets/press-brussels.webp",
+    "relevance": "INSAS Brussels (v13 station work:archive-film)",
+    "layout": "strip"
+   },
+   "work:archive-games": {
+    "caption": "New York intersection at night",
+    "credit": "AI-generated image",
+    "image": "assets/expertise-ny-intersection.webp",
+    "relevance": "FIVARS Los Angeles; no LA image in canon, NY intersection placeholder to validate (v13 station work:archive-games)",
+    "layout": "strip"
+   },
+   "work:archive-community": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "XR-Story connects China's XR scene, Shanghai (v13 station work:archive-community)",
+    "layout": "strip"
+   },
+   "expertise:exp-co-present-experiences": {
+    "caption": "Brooklyn brownstones at night",
+    "credit": "AI-generated image",
+    "image": "assets/contact-ny-brownstones.webp",
+    "relevance": "Co-present groups in a place (v13 station expertise:exp-co-present-experiences)",
+    "layout": "strip"
+   },
+   "expertise:exp-smart-glasses-spatial": {
+    "caption": "New York intersection at night",
+    "credit": "AI-generated image",
+    "image": "assets/expertise-ny-intersection.webp",
+    "relevance": "Smart glasses over a New York intersection (v13 station expertise:exp-smart-glasses-spatial)",
+    "layout": "strip"
+   },
+   "expertise:exp-ai-agents-mcp": {
+    "caption": "New York street at night",
+    "credit": "Photo by Matteo Modica (Unsplash)",
+    "image": "assets/home-ny.webp",
+    "relevance": "Agents anchored in the city (v13 station expertise:exp-ai-agents-mcp)",
+    "layout": "strip"
+   },
+   "expertise:exp-creative-technology": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "Creative technology built in Shanghai (v13 station expertise:exp-creative-technology)",
+    "layout": "strip"
+   },
+   "expertise:exp-product-international": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "Selected work spans Shanghai to New York; Bund = CrowsNest years (v13 station expertise:exp-product-international)",
+    "layout": "strip"
+   },
+   "cv:period-new-york-los-angeles": {
+    "caption": "New York street at night",
+    "credit": "Photo by Matteo Modica (Unsplash)",
+    "image": "assets/home-ny.webp",
+    "relevance": "Position in New York (v13 station cv:period-new-york-los-angeles)",
+    "layout": "strip"
+   },
+   "cv:period-shanghai": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "Position in Shanghai (v13 station cv:period-shanghai)",
+    "layout": "strip"
+   },
+   "cv:period-brussels": {
+    "caption": "Grand-Place, Brussels",
+    "credit": "Photo by François Genon (Unsplash)",
+    "image": "assets/press-brussels.webp",
+    "relevance": "Position in Brussels (v13 station cv:period-brussels)",
+    "layout": "strip"
+   },
+   "cv:print": {
+    "caption": "Eloi Gerard",
+    "credit": "Portrait, canon pack",
+    "image": "assets/eloi-full.webp",
+    "relevance": "CV intro portrait (v13 station cv:print)",
+    "layout": "strip"
+   },
+   "recognition:tv-academy": {
+    "caption": "New York intersection at night",
+    "credit": "AI-generated image",
+    "image": "assets/expertise-ny-intersection.webp",
+    "relevance": "Television Academy, US industry / New York (v13 station recognition:tv-academy)",
+    "layout": "strip"
+   },
+   "recognition:xr-story": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "XR-Story connects China's XR scene, Shanghai (v13 station recognition:xr-story)",
+    "layout": "strip"
+   },
+   "recognition:awards": {
+    "caption": "Bhutan: A Kingdom of Happiness, 360° film still",
+    "credit": "YouTube thumbnail, canon video",
+    "image": "https://i.ytimg.com/vi/2Oy3NXFyMig/hqdefault.jpg",
+    "relevance": "Bhutan award, film still (v13 station recognition:awards)",
+    "layout": "strip"
+   },
+   "recognition:jury-mentoring": {
+    "caption": "Shanghai, closer",
+    "credit": "Photo via Pexels",
+    "image": "assets/education-shanghai.webp",
+    "relevance": "Languages across Brussels/Shanghai/New York (v13 station recognition:jury-mentoring)",
+    "layout": "strip"
+   },
+   "recognition:testimonials": {
+    "caption": "Eloi Gerard",
+    "credit": "Portrait, canon pack",
+    "image": "assets/eloi-waist.webp",
+    "relevance": "About = the guide himself (v13 station recognition:testimonials)",
+    "layout": "strip"
+   },
+   "press:featured": {
+    "caption": "Shanghai, closer",
+    "credit": "Photo via Pexels",
+    "image": "assets/education-shanghai.webp",
+    "relevance": "Labbrand Shanghai seminar (v13 station press:featured)",
+    "layout": "strip"
+   },
+   "press:interviews": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "China/Shanghai XR press (v13 station press:interviews)",
+    "layout": "strip"
+   },
+   "press:coverage": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "China/Shanghai XR press (v13 station press:coverage)",
+    "layout": "strip"
+   },
+   "press:talks": {
+    "caption": "The Bund, Shanghai",
+    "credit": "Photo via Pexels",
+    "image": "assets/work-shanghai.webp",
+    "relevance": "China/Shanghai XR press (v13 station press:talks)",
+    "layout": "strip"
+   },
+   "education:degrees": {
+    "caption": "Grand-Place, Brussels",
+    "credit": "Photo by François Genon (Unsplash)",
+    "image": "assets/press-brussels.webp",
+    "relevance": "Belgian education, Brussels Grand-Place (v13 station education:degrees)",
+    "layout": "strip"
+   },
+   "education:film-improv": {
+    "caption": "Grand-Place, Brussels",
+    "credit": "Photo by François Genon (Unsplash)",
+    "image": "assets/press-brussels.webp",
+    "relevance": "INSAS Brussels (v13 station education:film-improv)",
+    "layout": "strip"
+   },
+   "education:languages": {
+    "caption": "Shanghai, closer",
+    "credit": "Photo via Pexels",
+    "image": "assets/education-shanghai.webp",
+    "relevance": "Languages across Brussels/Shanghai/New York (v13 station education:languages)",
+    "layout": "strip"
+   },
+   "contact:elsewhere": {
+    "caption": "New York intersection at night",
+    "credit": "AI-generated image",
+    "image": "assets/expertise-ny-intersection.webp",
+    "relevance": "Immersia tested live in New York streets (v13 station contact:elsewhere)",
+    "layout": "strip"
+   },
+   "work:immersia": {
+    "caption": "Brooklyn brownstones at night",
+    "credit": "AI-generated image",
+    "image": "assets/contact-ny-brownstones.webp",
+    "relevance": "Status, Brooklyn field testing (v13 station work:immersia)",
+    "layout": "strip"
+   },
+   "work:problem": {
+    "caption": "New York intersection at night",
+    "credit": "AI-generated image",
+    "image": "assets/expertise-ny-intersection.webp",
+    "relevance": "Problem in real streets (v13 station work:problem)",
+    "layout": "strip"
+   },
+   "work:surfaces": {
+    "caption": "Brooklyn brownstones at night",
+    "credit": "AI-generated image",
+    "image": "assets/contact-ny-brownstones.webp",
+    "relevance": "Surfaces over Brooklyn streets (v13 station work:surfaces)",
+    "layout": "strip"
+   },
+   "work:principles": {
+    "caption": "Eloi Gerard",
+    "credit": "Portrait, canon pack",
+    "image": "assets/eloi-waist.webp",
+    "relevance": "Design principles, the designer (v13 station work:principles)",
+    "layout": "strip"
+   },
+   "work:built": {
+    "caption": "New York street at night",
+    "credit": "Photo by Matteo Modica (Unsplash)",
+    "image": "assets/home-ny.webp",
+    "relevance": "Built and tested in New York (v13 station work:built)",
+    "layout": "strip"
+   },
+   "work:status": {
+    "caption": "Brooklyn brownstones at night",
+    "credit": "AI-generated image",
+    "image": "assets/contact-ny-brownstones.webp",
+    "relevance": "Status, Brooklyn field testing (v13 station work:status)",
+    "layout": "strip"
+   }
+  }
+ },
+ "selected_proof": [
+  "The Drift King for Logitech G: over 340,000 YouTube views (reported 2026)",
+  "City Layer Tours, the Immersia field brand: 4.8/5 from 107 reviews as of 3 December 2026",
+  "XR-Story: a community of 500 XR professionals, founded in 2018 (count seen 23 December 2026)"
+ ],
+ "point_of_view": [
+  "People gathered in the same place. A story anchored in that place. Technology that knows when to appear and when to disappear.",
+  "I design for the host and the group first. The device comes last, and it earns its place only if the shared moment gets stronger."
+ ],
+ "jury_mentoring": [
+  {
+   "canon_ref": "event:stereopsia-2022-jury",
+   "display": "Jury member, Stereopsia Awards competition and pitch jury, Belgium (2022)"
+  },
+  {
+   "canon_ref": "event:startup-wise-guys-mentor-2023",
+   "display": "Mentor and jury member, Startup Wise Guys XR programs (2022-2025)"
+  },
+  {
+   "display": "Jury member and mentor, USC Games Summer Bridge (2021)",
+   "editorial_only": true
+  },
+  {
+   "display": "Mentor and master class, European Creators Lab; mentor, XR4Heritage; jury, XR4Europe",
+   "editorial_only": true
+  },
+  {
+   "display": "Led the VR section of La French Tech in Shanghai for several years",
+   "editorial_only": true
+  }
+ ],
+ "testimonials": [
+  {
+   "canon_ref": "testimonial:joao-inada-under-the-skin",
+   "author": "João Inada, director of Under the Skin",
+   "url": "https://getimmersia.com/case-studies/under-the-skin-vr"
+  },
+  {
+   "canon_ref": "testimonial:eric-vanhaastrecht-anna",
+   "author": "Eric Jan van Haastrecht, General Manager, Golden Tulip Shanghai Rainbow Hotel (2020)",
+   "url": "https://getimmersia.com/case-studies/anna-virtual-concierge",
+   "quote_sentences": 1
+  },
+  {
+   "canon_ref": "testimonial:clt-review-eloi-guide",
+   "author": "City Layer Tours guest review, TripAdvisor / Viator (3 December 2026)",
+   "url": "https://citylayertours.com/reviews"
+  }
+ ],
+ "talks": [
+  {
+   "canon_ref": "event:techcrunch",
+   "display": "TechCrunch Disrupt, Shanghai (2015): VR/AR summit panel"
+  },
+  {
+   "canon_ref": "event:sif-2019",
+   "display": "Sandbox Immersive Festival, Qingdao (2019): panel moderator"
+  },
+  {
+   "canon_ref": "event:vrcore-awards-2019-11",
+   "display": "VRCORE Awards, Shanghai (2019): invited speaker"
+  },
+  {
+   "canon_ref": "event:itcm-china",
+   "display": "ITCM China (2019): innovation themes in travel technology"
+  },
+  {
+   "canon_ref": "event:nft-music-conference-2021-09",
+   "display": "NFT for Music, Paris (2021): moderator"
+  },
+  {
+   "canon_ref": "event:gamesbeat-2022",
+   "display": "GamesBeat Summit (2022): participant and panel"
+  },
+  {
+   "canon_ref": "event:belwest-producers-network-2023-03",
+   "display": "Belwest Producers Network, Los Angeles (2023): organiser and moderator"
+  },
+  {
+   "canon_ref": "event:frenchfounders-beverly-hills-2022-11",
+   "display": "FrenchFounders, Beverly Hills (2022): interviewer"
+  }
+ ],
+ "archive": [
+  {
+   "id": "archive-shanghai",
+   "label": "Shanghai brands",
+   "title": "Shanghai brands, 2015-2021",
+   "note": "The 16 CrowsNest XR case studies. Executive producer unless stated. Hyatt and Milliken live here, in the archive, below the five selected projects.",
+   "items": [
+    {
+     "canon_ref": "work:anna",
+     "title": "Anna, virtual concierge",
+     "meta": "Golden Tulip / Jin Jiang, 2020",
+     "url": "https://getimmersia.com/case-studies/anna-virtual-concierge"
+    },
+    {
+     "canon_ref": "work:thomas-cook-bhutan",
+     "title": "Bhutan: A Kingdom of Happiness",
+     "meta": "Thomas Cook, 2016",
+     "url": "https://getimmersia.com/case-studies/bhutan-vr-documentary"
+    },
+    {
+     "canon_ref": "work:milliken-boundaries",
+     "title": "Boundaries",
+     "meta": "Milliken, 2019",
+     "url": "https://getimmersia.com/case-studies/boundaries-milliken"
+    },
+    {
+     "canon_ref": "work:hyatt-romance",
+     "title": "Romance, Hyatt Weddings VR",
+     "meta": "Hyatt, 2017",
+     "url": "https://getimmersia.com/case-studies/hyatt-romance-vr"
+    },
+    {
+     "canon_ref": "work:drift-king-legend",
+     "title": "The Drift King: A Legend Is Born",
+     "meta": "Logitech G, 2018",
+     "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
+    },
+    {
+     "canon_ref": "work:ride-with-the-drift-king",
+     "title": "Ride with the Drift King 360",
+     "meta": "Logitech G, 2017",
+     "url": "https://getimmersia.com/case-studies/drift-king-ride-360"
+    },
+    {
+     "canon_ref": "work:under-the-skin",
+     "title": "Under the Skin",
+     "meta": "VR documentary, 2018-2021",
+     "url": "https://getimmersia.com/case-studies/under-the-skin-vr"
+    },
+    {
+     "canon_ref": "work:fuzhou",
+     "title": "Fuzhou: A Travel Through Time",
+     "meta": "Fuzhou Museum, 2016",
+     "url": "https://getimmersia.com/case-studies/fuzhou-museum-vr"
+    },
+    {
+     "canon_ref": "work:thomas-cook-thailand",
+     "title": "Visit Thailand",
+     "meta": "Thomas Cook, 2015",
+     "url": "https://getimmersia.com/case-studies/thomas-cook-visit-thailand"
+    },
+    {
+     "canon_ref": "work:panda",
+     "title": "Panda, 360 comedy",
+     "meta": "Thomas Cook, 2016",
+     "url": "https://getimmersia.com/case-studies/panda-360-vr"
+    },
+    {
+     "canon_ref": "work:club-med-yabuli",
+     "title": "Club Med Yabuli ski VR",
+     "meta": "Club Med, 2016",
+     "url": "https://getimmersia.com/case-studies/club-med-yabuli"
+    },
+    {
+     "canon_ref": "work:metro-20th-anniversary",
+     "title": "Metro 20th Anniversary",
+     "meta": "Metro Cash & Carry, 2016",
+     "url": "https://getimmersia.com/case-studies/metro-20th-anniversary"
+    },
+    {
+     "canon_ref": "work:cache-cache",
+     "title": "Cache Cache new concept store",
+     "meta": "Cache Cache, 2016",
+     "url": "https://getimmersia.com/case-studies/cache-cache-new-concept-store"
+    },
+    {
+     "canon_ref": "work:mei-com",
+     "title": "Mei.com 360 film",
+     "meta": "Mei.com, 2017",
+     "url": "https://getimmersia.com/case-studies/mei-com-vr"
+    },
+    {
+     "canon_ref": "work:miele",
+     "title": "Miele 360 VR",
+     "meta": "Miele, 2017",
+     "url": "https://getimmersia.com/case-studies/miele-360-vr"
+    },
+    {
+     "canon_ref": "work:peugeot-citroen-innovation",
+     "title": "Peugeot Citroën innovation 360",
+     "meta": "PSA Group, 2015",
+     "url": "https://getimmersia.com/case-studies/peugeot-citroen-360-vr"
+    }
+   ]
+  },
+  {
+   "id": "archive-film",
+   "label": "Film, Brussels",
+   "title": "Film, Brussels",
+   "note": "Plot Point Prod., founded in Brussels. Feature production before XR.",
+   "items": [
+    {
+     "canon_ref": "work:cannibal",
+     "title": "Cannibal",
+     "meta": "Producer, 2010, Raindance premiere",
+     "url": "https://www.imdb.com/title/tt1475531/"
+    },
+    {
+     "title": "Cannibal on Wikipedia",
+     "meta": "Feature film, 2010",
+     "url": "https://en.wikipedia.org/wiki/Cannibal_(2010_film)",
+     "editorial_only": true
+    },
+    {
+     "title": "Eloi Gerard on IMDb",
+     "meta": "Producer credits, Plot Point era",
+     "url": "https://www.imdb.com/name/nm3538645/",
+     "editorial_only": true
+    }
+   ]
+  },
+  {
+   "id": "archive-games",
+   "label": "Games, Los Angeles",
+   "title": "Games, Los Angeles",
+   "note": "VR publishing on Meta Quest, 2021. Publisher, not developer.",
+   "items": [
+    {
+     "canon_ref": "work:andys-world",
+     "title": "Andy's World",
+     "meta": "Publisher, Best Experience Design, FIVARS Los Angeles 2021",
+     "url": ""
+    },
+    {
+     "canon_ref": "work:pipe-dream-co",
+     "title": "Pipe Dream Co",
+     "meta": "Publisher, Meta Quest, 2021",
+     "url": "https://meta.com/experiences/pipe-dream-co/4954434134626713"
+    },
+    {
+     "canon_ref": "work:arabian-heroes",
+     "title": "Arabian Heroes",
+     "meta": "Publisher, Meta Quest VR, 2021",
+     "url": "https://meta.com/experiences/4435179176537680"
+    }
+   ]
+  },
+  {
+   "id": "archive-community",
+   "label": "Community and talks",
+   "title": "Community and talks",
+   "note": "XR-Story, conferences and podcasts, connecting China's XR scene with the rest of the world.",
+   "items": [
+    {
+     "canon_ref": "work:xr-story",
+     "title": "XR-Story",
+     "meta": "Founder, 2018, 500 members",
+     "url": "https://skarredghost.com/2018-12-21/11-cool-suggestions-to-follow-if-you-have-to-attend-or-speak-at-a-vr-event/"
+    },
+    {
+     "canon_ref": "work:podcasts",
+     "title": "China Paradigm podcast",
+     "meta": "Interview, 2020",
+     "url": "https://soundcloud.com/china-paradigms-daxue/90-fast-forward-to-the-future-of-xr-ar-vr-av-and-their-china-challenge"
+    },
+    {
+     "title": "CrowsNest XR on YouTube",
+     "meta": "Showreels and 360 films, 2015-2021",
+     "url": "https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg",
+     "editorial_only": true
+    }
+   ]
+  }
+ ],
+ "clients": [
+  {
+   "logo_refs": [
+    "logo:peugeot",
+    "logo:citroen"
+   ],
+   "display": "Peugeot Citroën"
+  },
+  {
+   "logo_refs": [
+    "logo:thomas-cook"
+   ],
+   "display": "Thomas Cook"
+  },
+  {
+   "logo_refs": [
+    "logo:hyatt"
+   ],
+   "display": "Hyatt"
+  },
+  {
+   "logo_refs": [
+    "logo:club-med"
+   ],
+   "display": "Club Med"
+  },
+  {
+   "logo_refs": [
+    "logo:miele"
+   ],
+   "display": "Miele"
+  },
+  {
+   "logo_refs": [
+    "logo:logitech"
+   ],
+   "display": "Logitech G"
+  }
+ ],
+ "canon": {
+  "snapshot": "canon/site.json",
+  "refresh": "python3 refresh_canon.py (reads ~/Developer/perso), then generate.py + validate.py",
+  "note": "Facts live in the canon (eloigerard/perso, career/build/site.json) and reach this site only through the committed snapshot canon/site.json, filtered to public fields. data.json keeps the site layer: design tokens D9, menu and stations, editorial copy, configured illustrations, SEO, and display wording. canon_ref entries are resolved at build time; a missing id fails the build.",
+  "pending_press_ids": [
+   "press:china-paradigm-90-soundcloud",
+   "press:xr-roam-podcast",
+   "press:cgtn-francais-anna",
+   "press:cannes-interview-video",
+   "press:nweon-anna-ar",
+   "press:skarredghost-anna-hotels",
+   "press:game-watch-impress-drift-king-event",
+   "press:under-the-skin-idfa",
+   "press:cannibal-la-libre"
+  ]
+ }
 }

@@ -90,65 +90,65 @@
       "$type": "dimension"
     },
     "caption": {
-      "$value": ".82rem",
+      "$value": ".6875rem",
       "$type": "dimension"
     },
     "display": {
-      "$value": "clamp(3.2rem, 9vw, 6.8rem)",
+      "$value": "clamp(2.5rem,5vw,3.25rem)",
       "$type": "dimension"
     },
     "eyebrow": {
-      "$value": ".76rem",
+      "$value": ".6875rem",
       "$type": "dimension"
     },
     "h1-page": {
-      "$value": "clamp(2.4rem, 5.5vw, 4.2rem)",
+      "$value": "clamp(2rem,4vw,2.625rem)",
       "$type": "dimension"
     },
     "h2": {
-      "$value": "1.5rem",
+      "$value": "1.625rem",
       "$type": "dimension"
     },
     "h2-lg": {
-      "$value": "clamp(2.2rem, 4.5vw, 3.4rem)",
+      "$value": "clamp(1.75rem,3vw,2.125rem)",
       "$type": "dimension"
     },
     "h3": {
-      "$value": "1.08rem",
+      "$value": "1.125rem",
       "$type": "dimension"
     },
     "index": {
-      "$value": "1.55rem",
+      "$value": "1.375rem",
       "$type": "dimension"
     },
     "lede": {
-      "$value": "clamp(1.15rem, 2.4vw, 1.45rem)",
+      "$value": "clamp(1.125rem,1.6vw,1.3125rem)",
       "$type": "dimension"
     },
     "small": {
-      "$value": ".92rem",
+      "$value": ".85rem",
       "$type": "dimension"
     },
     "subtitle": {
-      "$value": "1.12rem",
+      "$value": "1.1875rem",
       "$type": "dimension"
     },
     "title": {
-      "$value": "2.6rem",
+      "$value": "2.125rem",
       "$type": "dimension"
     }
   },
   "leading": {
     "body": {
-      "$value": "1.7",
+      "$value": "1.55",
       "$type": "number"
     },
     "display": {
-      "$value": "1.04",
+      "$value": "1.08",
       "$type": "number"
     },
     "heading": {
-      "$value": "1.15",
+      "$value": "1.12",
       "$type": "number"
     }
   },
