@@ -67,13 +67,15 @@ Project management, strategy and design; collaboration system for Bridgestone Eu
 - Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)
 - Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)
 - Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)
+- Fuzhou Museum installation, 3rd Prize, Golden Duo Awards
 
 ## Skills
 
-- **Co-present and live experience design** — Product and interaction design for live guided formats and group experiences: place-anchored media, immersive storytelling, live captions and AI translation, human-hosted experiences augmented by personal agents.
-- **XR, VR, AR and smart glasses** — Smart-glasses experience design, Unity, Unreal Engine, WebXR, real-time 3D, 360 video, projection mapping, 3D scanning.
-- **AI agents, MCP and A2A** — Design of agent interfaces for live experiences, MCP (Model Context Protocol) and A2A integration, generative AI APIs, speech and AI translation, generative prototyping.
-- **Creative technology and product leadership** — Creative coding in Python, TypeScript and WebGL; product strategy and roadmapping; cross-functional team leadership; international market entry across China, APAC, Europe and the US.
+- **Co-present experiences and shared attention** — Product and interaction design for people physically together: a human host, a real place, and media anchored to that place. The interface supports the shared moment instead of replacing it.
+- **Smart glasses and spatial interfaces** — Glanceable spatial interfaces designed for attention in the real world: what appears, when it disappears, and what the host controls.
+- **AI agents and agent interfaces** — Agent interfaces for live experiences: an authorised AI assistant can operate the product through structured tools, with disclosure levels set by the human.
+- **Creative technology** — Creative coding and prototyping in production, from real-time engines to generative pipelines, delivered with engineers and designers rather than handed over.
+- **Product and international delivery** — 0 to 1 product work across borders: strategy, roadmapping, multicultural teams, clients and vendors in China, APAC, Europe and the US.
 
 ## Affiliations & community
 
@@ -82,9 +84,10 @@ Project management, strategy and design; collaboration system for Bridgestone Eu
 
 ## Education
 
-- **Université de Namur** — Master of Arts, Business Administration and Management (2002–2004).
-- **UCLouvain Saint-Louis Bruxelles** — Bachelor of Arts, Economics (2000–2002).
-- **INSAS** — Sound engineering studies at the Brussels film school.
+- **Université de Namur** — Master of Arts, Business Administration and Management (2002-2004).
+- **UCLouvain Saint-Louis Bruxelles** — Bachelor of Arts, Economics (2000-2002).
+- **INSAS** — Sound engineering at the Brussels film school: attended, never completed, no degree.
+- **The Groundlings, Los Angeles** — Improv Workshop A, improvisational comedy (2025).
 
 ## Languages
 
@@ -106,5 +109,5 @@ French native, English fluent. Mandarin Chinese and Dutch: passive knowledge onl
 - [LinkedIn](https://www.linkedin.com/in/eloigerard)
 - [GitHub](https://github.com/eloigerard)
 - [Immersia](https://getimmersia.com)
-- [agents.ml/eloi](https://agents.ml/eloi)
-- [Join39 @eloi](https://www.join39.org/@eloi.json)
+- [City Layer Tours](https://www.citylayertours.com/)
+- [IMDb](https://www.imdb.com/name/nm3538645/)

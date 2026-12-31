@@ -33,7 +33,7 @@ check("Flagship case study" in home, "home missing flagship label")
 contact = (HERE / "contact/index.html").read_text()
 check("Get in touch." in contact, "contact heading drift")
 check('aria-current="page">Contact' in contact, "contact not in main menu")
-check(home.count('class="station"') >= 7, "home stations shrank")
+check(home.count('class="station"') == 6, "v13: home must have 6 stations")
 for rel in ["index.html", "work/index.html", "press/index.html", "cv/index.html",
             "expertise/index.html", "recognition/index.html", "education/index.html",
             "contact/index.html"]:
@@ -97,9 +97,8 @@ print("validator OK: D1-D9 conformance on", len(outputs), "outputs")
 # v5: 3-level menu, CV positions by city period (no Hong Kong, no Elsewhere),
 # Expertise/Recognition/Education/Press as main-menu pages, print CV complete.
 check("Elsewhere" not in cv, "v5: CV Elsewhere must be gone")
-check("data-group=\"Hong Kong\"" not in cv and "Made in My Street" not in cv.split("application/ld+json")[0], "v5: CV must ignore Hong Kong")
-for city in ["New York", "Los Angeles", "Shanghai", "Brussels"]:
-    check(f'data-group="{city}"' in cv, f"v5: CV period group missing: {city}")
+check("data-group=\"Hong Kong\"" not in cv, "v13: Hong Kong must not be a CV period")
+check("Made in My Street" in cv, "v13: Made in My Street sits inside the Asia period")
 check("print-only" in cv and "Television Academy" in cv, "v5: print CV must stay complete")
 for rel, label in [("press/index.html","Press"),("expertise/index.html","Expertise"),
                    ("recognition/index.html","Recognition"),("education/index.html","Education")]:
@@ -187,7 +186,7 @@ _css_hexes = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{3,8}\b", css)}
 check(_css_hexes <= _token_hexes,
       f"v9: non-token colours in site.css: {_css_hexes - _token_hexes}")
 check(css.count("media-card") >= 5, "v9: canon media card system missing")
-for rel in ["index.html", "work/index.html", "press/index.html", "contact/index.html"]:
+for rel in ["press/index.html", "contact/index.html"]:  # v13: home/work use index lists, not media cards
     t = (HERE / rel).read_text()
     check(t.count("media-card") >= 3, f"v9: too few canon media cards on {rel}")
 if errors:
@@ -254,3 +253,33 @@ check(_all.count('class="illustration') >= 40, "v12: illustrations not rendered"
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v12 illustrations")
+
+# v13 (Eloi 2026-12-31): validated structure, 8 menu entries, 44 stations.
+check([n["label"] for n in D["site"]["nav"]] ==
+      ["Home", "Work", "Expertise", "CV", "Recognition", "Press", "Education", "Contact"],
+      "v13: menu order drift")
+_counts = {"index.html": 6, "work/index.html": 14, "expertise/index.html": 5,
+           "cv/index.html": 4, "recognition/index.html": 5, "press/index.html": 5,
+           "education/index.html": 3, "contact/index.html": 2}
+for _rel, _n in _counts.items():
+    check((HERE / _rel).read_text().count('class="station"') == _n,
+          f"v13: {_rel} must have {_n} stations")
+check(sum(_counts.values()) == 44, "v13: total stations must be 44")
+check(len(D["skills"]) == 5 and all(s.get("proof") and s.get("tools") for s in D["skills"]),
+      "v13: expertise must be 5 areas with proof and tools")
+check(len(D.get("archive", [])) == 4, "v13: work archive must have 4 eras")
+check(len(D["archive"][0]["items"]) == 16, "v13: Shanghai archive must list 16 cases")
+check(len(D.get("testimonials", [])) == 3, "v13: only the 3 ready testimonials")
+check(all(p.get("canon_id") for p in D.get("press", [])), "v13: press must trace to canon ids")
+_all13 = "".join((HERE / r).read_text() for r in _pages)
+for _b in ["Puppedy", "US Ghost Adventures", "Reuters", "San Francisco Tribune",
+           "1,023", "demo project", "Work with me", "Book a call", "$/hour", "per hour"]:
+    check(_b not in _all13, f"v13: banned content on site: {_b}")
+check("4.8/5 from 107 reviews as of 3 December 2026" in _all13,
+      "v13: dated CLT field proof missing")
+check("attended, never completed, no degree" in _all13, "v13: INSAS wording drift")
+check("passive knowledge only" in _all13, "v13: languages wording drift")
+check("My role: Executive producer" in work, "v13: exact supporting roles missing")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v13 structure")

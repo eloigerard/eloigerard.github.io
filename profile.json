@@ -27,10 +27,11 @@
     }
   },
   "knowsAbout": [
-    "Co-present and live experience design",
-    "XR, VR, AR and smart glasses",
-    "AI agents, MCP and A2A",
-    "Creative technology and product leadership",
+    "Co-present experiences and shared attention",
+    "Smart glasses and spatial interfaces",
+    "AI agents and agent interfaces",
+    "Creative technology",
+    "Product and international delivery",
     "Eloi Gerard",
     "creative technologist",
     "product design",
@@ -68,23 +69,29 @@
     {
       "@type": "EducationalOrganization",
       "name": "Université de Namur",
-      "description": "Master of Arts, Business Administration and Management (2002–2004)"
+      "description": "Master of Arts, Business Administration and Management (2002-2004)"
     },
     {
       "@type": "EducationalOrganization",
       "name": "UCLouvain Saint-Louis Bruxelles",
-      "description": "Bachelor of Arts, Economics (2000–2002)"
+      "description": "Bachelor of Arts, Economics (2000-2002)"
     },
     {
       "@type": "EducationalOrganization",
       "name": "INSAS",
-      "description": "Sound engineering studies at the Brussels film school"
+      "description": "Sound engineering at the Brussels film school: attended, never completed, no degree"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "The Groundlings, Los Angeles",
+      "description": "Improv Workshop A, improvisational comedy (2025)"
     }
   ],
   "award": [
     "Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)",
     "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)",
-    "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)"
+    "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)",
+    "Fuzhou Museum installation, 3rd Prize, Golden Duo Awards"
   ],
   "x-portfolio": {
     "url": "https://eloigerard.github.io/work/",

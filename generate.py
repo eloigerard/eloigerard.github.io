@@ -470,6 +470,12 @@ text-transform:uppercase;color:var(--color-accent);margin:0 0 .3rem}
 .media-card .media-title{font-size:.98rem;line-height:1.35;margin:0;font-weight:var(--weight-regular)}
 .media-card .media-meta{font-size:.74rem;color:var(--color-muted);margin:.3rem 0 0}
 .media-card figure{padding:var(--space-md);border:0;background:transparent}
+.archive-index{list-style:none;padding:0;margin:var(--space-lg) 0 0;display:grid;
+grid-template-columns:1fr 1fr;gap:var(--space-sm) var(--space-xl)}
+.archive-index li{font-size:.92rem;line-height:1.4}
+.archive-index a{color:var(--color-text);text-decoration:none}
+.archive-index a:hover{color:var(--color-accent)}
+.archive-index .s{display:block;color:var(--color-muted);font-size:.76rem}
 .media-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));
 gap:var(--space-sm);margin:var(--space-lg) 0 0}
 @media(orientation:portrait){
@@ -477,6 +483,9 @@ gap:var(--space-sm);margin:var(--space-lg) 0 0}
 .panel{max-width:100%;padding:var(--space-md) var(--space-lg)}
 .station-nav a,.station-nav button{padding:.14rem 0 .14rem .55rem}
 .media-grid,.media-strip{grid-template-columns:1fr 1fr;gap:var(--space-sm)}
+.archive-index{gap:.45rem .8rem;margin-top:var(--space-md)}
+.archive-index li{font-size:.78rem;line-height:1.3}
+.archive-index .s{display:none}
 .media-card .media-thumb{aspect-ratio:2.7/1}
 .media-card .media-body{padding:.4rem .6rem .55rem}
 .media-card .media-title{font-size:.78rem;line-height:1.28}
@@ -968,9 +977,9 @@ def place_thumb(page_key, prefix=""):
     return (prefix + pl["image"]) if pl.get("image") else ""
 
 # World shell: left station menu (pages + stations), no top bar.
-PAGES = [("Home", "", "home"), ("Work", "work/", "work"), ("Press", "press/", "press"),
-         ("CV", "cv/", "cv"), ("Expertise", "expertise/", "expertise"),
-         ("Recognition", "recognition/", "recognition"),
+PAGES = [("Home", "", "home"), ("Work", "work/", "work"),
+         ("Expertise", "expertise/", "expertise"), ("CV", "cv/", "cv"),
+         ("Recognition", "recognition/", "recognition"), ("Press", "press/", "press"),
          ("Education", "education/", "education"), ("Contact", "contact/", "contact")]
 
 def world_nav(prefix, page, sections, extra_sub=()):
@@ -1266,7 +1275,7 @@ llms = f"""# {D['name']}
 
 """ + "\n".join(f"- {p['title']} — {p['subtitle']} ({p['period']}, {p['role']}): {p['summary']} {D['url']}work/#{p['id']}" for p in D["portfolio"]["projects"]) + f"""
 
-Pages: home {D['url']} · portfolio {D['url']}work/ · press {D['url']}press/ · CV {D['url']}cv/ · expertise {D['url']}expertise/ · recognition {D['url']}recognition/ · education {D['url']}education/ · contact {D['url']}contact/
+Pages: home {D['url']} · work {D['url']}work/ · expertise {D['url']}expertise/ · CV {D['url']}cv/ · recognition {D['url']}recognition/ · press {D['url']}press/ · education {D['url']}education/ · contact {D['url']}contact/
 
 Portfolio: {D['url']}work/ · portfolio.json: {D['url']}portfolio.json · work.md: {D['url']}work.md
 
@@ -1417,55 +1426,45 @@ work_plain_index = "\n".join(
     f'<li><span class="n">{p["index"]}</span><span class="t">{E(p["title"].split(":")[0])}</span>'
     f'<span class="s">{E(p["subtitle"])} · {E(p["period"])}</span></li>'
     for p in D["portfolio"]["projects"])
+proof_html = "\n".join(f"<li>{E(x)}</li>" for x in D.get("selected_proof", []))
+pov_html = "\n".join(f"<p>{E(x)}</p>" for x in D.get("point_of_view", []))
+# v13 (Eloi 2026-12-31): Home = 6 stations, validated structure.
 home_sections = [
     ("Identity", "identity", f"""
 <section class="page-hero hero-grid">
 <div>
 <p class="eyebrow">{E(D['title'])} · New York</p>
 <h1>{E(D['name'])}</h1>
-<p class="lede">{E(D['headline'])}</p>
+<p class="lede">{E(D["portfolio"]["headline"])}</p>
+<p class="detail">{E(D['headline'])}</p>
 </div>
 <img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
 </section>""", False),
     ("Now", "now", f"""
-<p class="eyebrow">Flagship case study · {E(flagship['period'])} · {E(flagship['place'])}</p>
-<h2 class="station-title">{E(flagship['title'])}</h2>
+<p class="eyebrow">Now · Flagship case study · New York · {E(flagship['period'])}</p>
+<h2 class="station-title">Immersia</h2>
 <p class="subtitle">{E(flagship['subtitle'])}</p>
-<p class="lede">{E(SC.get('now_text', D['now']['text']))}</p>""", False),
-    ("In the field", "field", f"""
-<p class="eyebrow">Immersia · in the field</p>
-<h2 class="station-title">Built, and being tested live</h2>
+<p class="lede">{E(SC.get('now_text', D['now']['text']))}</p>
 <ul class="facts">
 {field_html}
 </ul>""", False),
-    ("Work", "work", f"""
-<p class="eyebrow">Selected work</p>
-<h2 class="station-title">{E(D["portfolio"]["headline"])}</h2>
-<p class="detail">{E(SC.get('work_intro_short', D["portfolio"]["intro"]))}</p>
-<ol class="plain-index">
-{work_plain_index}
-</ol>""", True),
+    ("Selected proof", "selected-proof", f"""
+<p class="eyebrow">Selected proof</p>
+<h2 class="station-title">Three numbers, dated</h2>
+<ul class="facts">
+{proof_html}
+</ul>""", False),
     ("Journey", "journey", f"""
 <p class="eyebrow">Journey</p>
-<h2 class="station-title">Brussels → Shanghai →<br>Los Angeles → New York</h2>
+<h2 class="station-title">Brussels, Shanghai,<br>Los Angeles, New York</h2>
 <ol class="journey">
 {journey_short_html}
 </ol>""", False),
-    ("Places", "places", f"""
-<p class="eyebrow">Places</p>
-<h2 class="station-title">The cities, at night</h2>
-<div class="media-grid">
-{media_card("https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg", "Shanghai · 2015–2021", "CrowsNest XR films", "YouTube channel", place_thumb("work"))}
-{media_card("https://getimmersia.com/", "New York · now", "Immersia in the field", "getimmersia.com", place_thumb("home"))}
-{media_card("https://www.citylayertours.com/", "New York · field brand", "City Layer Tours", "citylayertours.com", place_thumb("contact"))}
-{media_card("https://www.labbrand.com/news/lab-news/labbrand-develops-brand-strategy-and-chinese-brand-identities-for-thomas-cook-group-and-its-brands.html", "Shanghai · 2016", "Labbrand VR seminar", "labbrand.com", place_thumb("education"))}
-</div>
-""", True),
-    ("About", "about", f"""
-<p class="eyebrow">About</p>
+    ("Point of view", "point-of-view", f"""
+<p class="eyebrow">Point of view</p>
 <h2 class="station-title">A guide, augmented</h2>
 <div class="lede">
-{about_short_html}
+{pov_html}
 </div>""", False),
     ("Highlights", "highlights", f"""
 <p class="eyebrow">Highlights</p>
@@ -1485,31 +1484,39 @@ cv_head_flat = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", p
 def exp_station(items):
     return "\n".join(
         f'<li><div class="when">{E(e["period"])}<span>{E(e["place"])}</span></div>'
-        f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(e["detail"])}</p></div></li>'
+        f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(e["detail"].split(". ")[0].rstrip("."))}.</p></div></li>'
         for e in items)
-# v5: CV = positions only, grouped in city periods (Hong Kong ignored).
-# Expertise / Recognition / Education are main-menu pages; the print CV stays
-# complete via a print-only block assembled from the same data.
-_periods = [("New York", "2024–present"), ("Los Angeles", "2021–2024"),
-            ("Shanghai", "2012–2021"), ("Brussels", "2004–2012")]
-cv_sections = [
-    ("CV", "cv", f"""
+# v13: CV = positions only, 3 city-period stations + print station.
+# Hong Kong is not a period: Made in My Street sits inside the Asia period.
+_cv_periods = [
+    ("New York / Los Angeles", "period-new-york-los-angeles", "2021 to today",
+     [e for e in D["experience"] if e["place"] in ("New York", "Los Angeles")]),
+    ("Shanghai", "period-shanghai", "2012 to 2021",
+     [e for e in D["experience"] if e["place"] in ("Shanghai", "Hong Kong")]),
+    ("Brussels", "period-brussels", "2004 to 2012",
+     [e for e in D["experience"] if e["place"] == "Brussels"]),
+]
+cv_sections = []
+for _city, _sid, _span, _items in _cv_periods:
+    _rows = "\n".join(
+        f'<li><div class="when">{E(e["period"])}<span>{E(e["place"])}</span></div>'
+        f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(e["detail"].split(". ")[0].rstrip("."))}.</p></div></li>'
+        for e in _items)
+    cv_sections.append((_city, _sid, f"""
+<p class="eyebrow">CV · positions · {E(_span)}</p>
+<h2 class="station-title">{E(_city)}</h2>
+<ol class="index">{_rows}</ol>""", True, "Positions"))
+cv_sections.append(("Print CV", "print", f"""
 <section class="page-hero page-hero--interior">
-<p class="eyebrow">Curriculum vitae · positions</p>
+<p class="eyebrow">Curriculum vitae · print</p>
 <h1>{E(D['name'])}</h1>
 <p class="lede">{E(D['title'])}.</p>
-<p class="place">New York · Brussels → Shanghai → Los Angeles → New York</p>
+<p class="place">New York · Brussels, Shanghai, Los Angeles, New York</p>
 <p class="detail">{E(D['languages'])}</p>
-</section>""", False),
-]
-for _city, _span in _periods:
-    for _e in [e for e in D["experience"] if e["place"] == _city]:
-        _short = _e["role"].split(",")[-1].strip() if "," in _e["role"] else _e["role"]
-        cv_sections.append((_short, "exp-" + _e["period"].replace("–", "-") + "-" + _city.lower().replace(" ", "-"), f"""
-<p class="eyebrow">{E(_city)} · {E(_span)}</p>
-<h2 class="station-title">{E(_e['role'])}</h2>
-<p class="meta">{E(_e['period'])} · {E(_city)}</p>
-<p class="lede">{E(_e['detail'])}</p>""", False, _city))
+<p class="detail">Print this page for the complete CV on white. LinkedIn is the
+canonical professional profile.</p>
+<p class="links"><a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">LinkedIn, eloigerard ↗</a></p>
+</section>""", False, "Positions"))
 _print_extra = f"""
 <div class="print-only">
 <h2>Expertise</h2>
@@ -1527,8 +1534,8 @@ if WORLD:
     cv = assemble_world("../", "cv",
         page_head(f"{D['name']} — CV", D["seo"]["cv"], D["url"] + "cv/", "../",
                   [person, breadcrumb([("Home", D["url"]), ("CV", D["url"] + "cv/")])],
-                  "profile", body_class="world", next_href="../expertise/", page="cv"), cv_sections,
-        next_url="../expertise/", prev_url="../press/#last")
+                  "profile", body_class="world", next_href="../recognition/", page="cv"), cv_sections,
+        next_url="../recognition/", prev_url="../expertise/#last")
 else:
     cv = cv_head_flat + site_header("../", "cv") + "".join(
         f'<section class="block">{html}</section>' for _l, _i, html, _w in cv_sections) + site_footer("../")
@@ -1615,6 +1622,8 @@ portfolio_ld = {"@context": "https://schema.org", "@type": "ItemList",
 # No internal links in cards: external links only; the left menu navigates.
 projects_html = ""
 project_sections = []
+# v13 (Eloi 2026-12-31): Work = overview, Immersia in 5 sub-stations,
+# 4 supporting projects in 1 station each, archive in 4 era stations.
 for p in PF["projects"]:
     built = "\n".join(f"<li>{E(b)}</li>" for b in p["built"])
     links = "".join(f'<a href="{E(l["url"])}" target="_blank" rel="noopener noreferrer">{E(l["label"])} ↗</a>' for l in p["links"])
@@ -1628,8 +1637,8 @@ for p in PF["projects"]:
                   f'<figcaption>{E(p["video"]["title"])} (YouTube).</figcaption></figure>')
     else:
         _media = (f'<figure>{motif_svg(p["motif"])}'
-                  f'<figcaption>System diagram, not a photograph — {E(p["kind"])}.</figcaption></figure>')
-    _head = f"""
+                  f'<figcaption>System diagram, not a photograph, {E(p["kind"])}.</figcaption></figure>')
+    projects_html += f"""
 <article class="project project--{tier}" id="{p['id']}">
 <p class="tier">{"Flagship case study" if tier == "flagship" else "Supporting work"}</p>
 <p class="meta">{p['index']} · {E(p['period'])} · {E(p['place'])}</p>
@@ -1638,83 +1647,94 @@ for p in PF["projects"]:
 <p class="role">{E(p['role'])}</p>
 <p class="lede">{E(p['summary'])}</p>
 {_media}
-</article>"""
-    _decision = f"""
-<article class="project project--{tier}">
-<p class="eyebrow">{E(short)} · the decision</p>
-<h2 class="station-title">Problem, then decision</h2>
-<p class="lede"><strong>The problem.</strong> {E(p['problem'])}</p>
-<p class="lede"><strong>The decision.</strong> {E(p['decision'])}</p>
-</article>"""
-    _built = f"""
-<article class="project project--{tier}">
-<p class="eyebrow">{E(short)} · built</p>
-<h2 class="station-title">Built, and where it landed</h2>
+<p><strong>The problem.</strong> {E(p['problem'])}</p>
+<p><strong>The decision.</strong> {E(p['decision'])}</p>
 <ul class="facts">{built}</ul>
 <p class="status">{E(p['status'])}</p>
 <p class="links">{links}</p>
 </article>"""
-    projects_html += _head + _decision + _built
-    project_sections.append(("Overview", p["id"], _head, False, short))
-    project_sections.append(("Decision", p["id"] + "-decision", _decision, False, short))
-    if len(p["built"]) > 4:
-        half = (len(p["built"]) + 1) // 2
-        b1 = "\n".join(f"<li>{E(b)}</li>" for b in p["built"][:half])
-        b2 = "\n".join(f"<li>{E(b)}</li>" for b in p["built"][half:])
-        project_sections.append(("Built", p["id"] + "-built", f"""
-<article class="project project--{tier}">
-<p class="eyebrow">{E(short)} · built</p>
-<h2 class="station-title">What is built</h2>
-<ul class="facts">{b1}</ul>
-</article>""", False, short))
-        project_sections.append(("Built II", p["id"] + "-built-2", f"""
-<article class="project project--{tier}">
-<p class="eyebrow">{E(short)} · built</p>
-<h2 class="station-title">Built, and where it landed</h2>
-<ul class="facts">{b2}</ul>
-<p class="status">{E(p['status'])}</p>
-<p class="links">{links}</p>
-</article>""", False, short))
+    if tier == "flagship":
+        _surfaces = "\n".join(f'<li><h3>{E(x["name"])}</h3><p>{E(x["detail"])}</p></li>' for x in p["surfaces"])
+        _principles = "\n".join(f'<li><h3>{E(x["name"])}</h3><p>{E(x["detail"].split(". ")[0])}.</p></li>' for x in p["principles"])
+        project_sections += [
+            ("Problem", "immersia-problem", f"""
+<article class="project project--flagship" id="{p['id']}">
+<p class="eyebrow">Immersia · flagship case study · {E(p['period'])} · {E(p['place'])}</p>
+<h2 class="station-title">The problem</h2>
+<p class="role">{E(p['role'])}</p>
+<p class="lede">{E(p['summary'])}</p>
+<p><strong>The problem.</strong> {E(p['problem'])}</p>
+</article>""", False, "Immersia"),
+            ("Surfaces", "immersia-surfaces", f"""
+<p class="eyebrow">Immersia · surfaces</p>
+<h2 class="station-title">Guide, guest phone, glasses, agent</h2>
+<ul class="skill-list">{_surfaces}</ul>""", True, "Immersia"),
+            ("Decisions", "immersia-decisions", f"""
+<p class="eyebrow">Immersia · decisions</p>
+<h2 class="station-title">Design around the host</h2>
+<p class="lede"><strong>The decision.</strong> {E(p['decision'])}</p>
+<ul class="skill-list">{_principles}</ul>""", True, "Immersia"),
+            ("In the field", "immersia-field", f"""
+<p class="eyebrow">Immersia · in the field</p>
+<h2 class="station-title">City Layer Tours is the test bed</h2>
+<p class="lede">Real guided groups on real streets in New York, classic and
+smart-glasses versions. City Layer Tours runs inside Immersia, it is not a
+separate employer.</p>
+<ul class="facts">
+<li>4.8/5 from 107 reviews as of 3 December 2026</li>
+<li>33 stops, 33 synchronised scenes, calibrated to the exact filming locations</li>
+<li>Smart-glasses version: early, small-scale, very experimental</li>
+</ul>
+<p class="links"><a href="https://www.citylayertours.com/" target="_blank" rel="noopener noreferrer">City Layer Tours ↗</a></p>""", False, "Immersia"),
+            ("Status and proof", "immersia-status", f"""
+<p class="eyebrow">Immersia · status and proof</p>
+<h2 class="station-title">Status, honestly</h2>
+<p class="lede">{E(p['status'])}</p>
+<ul class="facts">{"".join(f"<li>{E(b)}</li>" for b in p["built"][:4])}</ul>
+<p class="links">{links}</p>""", True, "Immersia"),
+        ]
     else:
-        project_sections.append(("Built", p["id"] + "-built", _built, False, short))
-    _cards = []
-    if p.get("video"):
-        _cards.append(media_card(
-            "https://www.youtube.com/watch?v=" + p["video"]["youtube"],
-            "Video", p["video"]["title"], "YouTube",
-            "https://i.ytimg.com/vi/" + p["video"]["youtube"] + "/hqdefault.jpg"))
-    _seen = set()
-    for _l in p["links"]:
-        if _l["url"] in _seen: continue
-        _seen.add(_l["url"])
-        _thumb = {"immersia": place_thumb("home"), "anna": place_thumb("work"),
-                  "under-the-skin": place_thumb("recognition")}.get(p["id"], "")
-        _cards.append(media_card(_l["url"], "Link", _l["label"],
-                                 _l["url"].split("/")[2],
-                                 ("../" + _thumb) if _thumb else ""))
-    project_sections.append(("Media", p["id"] + "-media", f"""
-<article class="project project--{tier}">
-<p class="eyebrow">{E(short)} · media</p>
-<h2 class="station-title">Watch, read, visit</h2>
-<div class="media-grid">{''.join(_cards)}</div>
-</article>""", True, short))
-
+        project_sections.append((short, p["id"], f"""
+<article class="project project--supporting" id="{p['id']}">
+<p class="eyebrow">Supporting work · {E(p['period'])} · {E(p['place'])}</p>
+<h2 class="station-title">{E(p['title'])}</h2>
+<p class="subtitle">{E(p['subtitle'])}</p>
+<p class="role">My role: {E(p['role'])}</p>
+<p><strong>Problem.</strong> {E(p['problem'].split(". ")[0])}.</p>
+<p><strong>Decision.</strong> {E(p['decision'].split(". ")[0])}.</p>
+<p><strong>Proof.</strong> {E(p['status'])}</p>
+<p class="links">{links}</p>
+</article>""", False, "Supporting work"))
+for _era in D.get("archive", []):
+    _rows = "".join(
+        f'<li><a href="{E(_it["url"])}" target="_blank" rel="noopener noreferrer">{E(_it["title"])} ↗</a>'
+        f'<span class="s">{E(_it["meta"])}</span></li>' if _it.get("url") else
+        f'<li>{E(_it["title"])}<span class="s">{E(_it["meta"])}</span></li>'
+        for _it in _era["items"])
+    project_sections.append((_era["label"], _era["id"], f"""
+<p class="eyebrow">Work · archive</p>
+<h2 class="station-title">{E(_era['title'])}</h2>
+<p class="detail">{E(_era['note'])}</p>
+<ul class="archive-index">{_rows}</ul>""", True, "Archive"))
+_clients = " · ".join(D.get("clients", []))
 work_sections = [
     ("Work", "work", f"""
 <section class="page-hero page-hero--interior">
 <p class="eyebrow">{E(PF['title'])}</p>
 <h1>{E(PF['headline'])}</h1>
-<p class="lede">{E(SC.get('work_intro_short', PF['intro']))}</p>
-<p class="note">{E(PF['note'])}</p>
-</section>""", False),
+<ol class="plain-index">
+{work_plain_index}
+</ol>
+<p class="meta">Clients and brands: {E(_clients)}</p>
+</section>""", True),
 ] + project_sections
 if WORLD:
     # Immersia case study is reached from the left menu only (after its stations).
     work_html = assemble_world("../", "work",
         page_head(f"{D['name']} — {PF['title']}: {PF['headline']}", D["seo"]["work"], WORK_URL, "../",
                   [portfolio_ld, breadcrumb([("Home", D["url"]), ("Work", WORK_URL)])],
-                  body_class="world", next_href="../press/", page="work"), work_sections,
-        next_url="../press/", prev_url="../#last",
+                  body_class="world", next_href="../expertise/", page="work"), work_sections,
+        next_url="../expertise/", prev_url="../#last",
         extra_sub=[("Immersia", "Case study", "work/immersia/")])
 else:
     work_html = work_head(f"{D['name']} — {PF['title']}: {PF['headline']}", PF["intro"], WORK_URL, portfolio_ld) + f"""
@@ -1782,7 +1802,7 @@ very experimental.</p>
 <div class="media-grid">
 {media_card("https://getimmersia.com/", "Product", "Immersia", "getimmersia.com", "../../" + place_thumb("home"))}
 {media_card("https://www.citylayertours.com/", "Field brand", "City Layer Tours", "citylayertours.com", "../../" + place_thumb("contact"))}
-{media_card("https://thesanfranciscotribune.com/5-founders-bringing-the-physical-and-digital-worlds-closer-together/", "Press · 2026", "5 Founders, San Francisco Tribune", "thesanfranciscotribune.com", "../../" + place_thumb("expertise"))}
+{media_card("https://citylayertours.com/reviews", "Field proof · 2026", "Guest reviews, 4.8/5, 107 reviews", "citylayertours.com", "../../" + place_thumb("expertise"))}
 </div>""", True, "Immersia"),
 ]
 if WORLD:
@@ -1791,8 +1811,8 @@ if WORLD:
                   WORK_URL + "immersia/", "../../",
                   [im_ld, breadcrumb([("Home", D["url"]), ("Work", WORK_URL),
                                       ("Immersia", WORK_URL + "immersia/")])],
-                  body_class="world", next_href="../../press/", page="work"), im_sections,
-        next_url="../../press/", prev_url="../#last")
+                  body_class="world", next_href="../../expertise/", page="work"), im_sections,
+        next_url="../../expertise/", prev_url="../#last")
 else:
     immersia_html = work_head(f"Immersia — case study · {D['name']}", im["summary"],
                                WORK_URL + "immersia/", im_ld, "../../") + "".join(
@@ -1818,31 +1838,48 @@ def simple_page(key, title, desc, sections, next_url, prev_url, ld_extra=None):
     (HERE / key / "index.html").write_text(html)
     return html
 
-press_sections = [("Press", "press", f"""
-<section class="page-hero page-hero--interior">
-<p class="eyebrow">Press</p>
-<h1>Interviews, articles, talks</h1>
-<p class="lede">What others have written and recorded about the work — from Shanghai VR
-to Immersia in New York. Every item links to its source.</p>
-</section>""", False)]
-_press_cards = "".join(
-    media_card(_p["url"], _p["kind"], _p["title"],
-               _p["source"] + " · " + _p["date"],
-               "../" + place_thumb("expertise" if "San Francisco" in _p["source"]
-                                   else "education" if "Labbrand" in _p["source"] else "work"))
-    for _p in D.get("press", []))
-press_sections.append(("All press", "press-all", f"""
+def _press_cards_for(group):
+    return "".join(
+        media_card(_p["url"], _p["kind"], _p["title"], _p["source"] + " · " + _p["date"],
+                   {"Entreprendre.fr": "../" + place_thumb("press"),
+                    "Logitech Japan": "https://i.ytimg.com/vi/WLWKnOoIRys/hqdefault.jpg",
+                    "CGTN Français": "../" + place_thumb("education"),
+                    "YouTube": "../" + place_thumb("recognition")}.get(_p["source"], "../" + place_thumb("work")))
+        for _p in D.get("press", []) if _p["group"] == group)
+def _press_station(label, sid, title, intro, group):
+    _tag = "h1" if sid == "featured" else "h2"
+    if sid == "coverage":
+        _body = '<ul class="archive-index">' + "".join(
+            f'<li><a href="{E(_p["url"])}" target="_blank" rel="noopener noreferrer">{E(_p["title"])} ↗</a>'
+            f'<span class="s">{E(_p["source"])} · {E(_p["date"])}</span></li>'
+            for _p in D.get("press", []) if _p["group"] == group) + '</ul>'
+    else:
+        _body = f'<div class="media-grid">{_press_cards_for(group)}</div>'
+    return (label, sid, f"""
+<p class="eyebrow">Press · {E(label.lower())}</p>
+<{_tag} class="station-title">{E(title)}</{_tag}>
+<p class="detail">{E(intro)}</p>
+{_body}""", True)
+press_sections = [
+    _press_station("Featured", "featured", "Featured press",
+                   "Four pieces that carry the story: Shanghai, Anna, the Drift King, and the agency Labbrand named in 2016.", "Featured"),
+    _press_station("Interviews", "interviews", "Interviews and podcasts",
+                   "Long-form conversations, from Cannes in 2010 to CGTN in 2021.", "Interviews and podcasts"),
+    _press_station("Coverage", "coverage", "Coverage by work",
+                   "What was written about Anna, the Drift King, Under the Skin and Cannibal.", "Coverage by work"),
+    ("Talks", "talks", f"""
+<p class="eyebrow">Press · talks and panels</p>
+<h2 class="station-title">Talks and panels</h2>
+<ul class="facts">
+{''.join(f"<li>{E(t)}</li>" for t in D.get("talks", []))}
+</ul>""", False),
+    ("All press", "all-press", f"""
 <p class="eyebrow">Press · index</p>
-<h2 class="station-title">All of it, at the source</h2>
-<div class="media-grid">{_press_cards}</div>
-""", True))
-for _p in D.get("press", []):
-    press_sections.append((_p["source"].split(" (")[0], "press-" + _p["title"][:24].lower().replace(" ", "-").replace("'", ""), f"""
-<p class="eyebrow">{E(_p['kind'])} · {E(_p['date'])}</p>
-<h2 class="station-title">{E(_p['title'])}</h2>
-<p class="meta">{E(_p['source'])}</p>
-<p class="lede">{E(_p['text'])}</p>
-<p class="links"><a href="{E(_p['url'])}" target="_blank" rel="noopener noreferrer">Read at the source ↗</a></p>""", False, _p["group"]))
+<h2 class="station-title">All press, at the source</h2>
+<ul class="archive-index">
+{''.join(f'<li><a href="{E(_p["url"])}" target="_blank" rel="noopener noreferrer">{E(_p["title"])} ↗</a><span class="s">{E(_p["source"])} · {E(_p["date"])}</span></li>' for _p in D.get("press", []))}
+</ul>""", True),
+]
 press_ld = {"@context": "https://schema.org", "@type": "ItemList",
             "name": f"{D['name']} — Press", "url": D["url"] + "press/",
             "itemListElement": [{"@type": "ListItem", "position": i + 1,
@@ -1850,87 +1887,82 @@ press_ld = {"@context": "https://schema.org", "@type": "ItemList",
                                           "url": p["url"], "publisher": p["source"]}}
                                 for i, p in enumerate(D.get("press", []))]}
 simple_page("press", "Press", D["seo"]["press"], press_sections,
-            "../cv/", "../work/#last", [press_ld])
+            "../education/", "../recognition/#last", [press_ld])
 
-expertise_sections = [("Expertise", "expertise", f"""
-<section class="page-hero page-hero--interior">
+# v13: Expertise = 5 stations, claim + proof + tools, no keyword soup.
+expertise_sections = []
+for _i, _s in enumerate(D["skills"]):
+    _tag = "h1" if _i == 0 else "h2"
+    expertise_sections.append((_s["name"].split(" and ")[0], "exp-" + _s["id"], f"""
 <p class="eyebrow">Expertise</p>
-<h1>Areas of expertise</h1>
-<p class="lede">Four areas, one through-line: people physically together, a place,
-and technology that augments their shared attention.</p>
-<div class="media-strip">
-{media_card("https://getimmersia.com/", "Live formats", "Immersia", "getimmersia.com", "../" + place_thumb("home"))}
-{media_card("https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg", "XR film", "CrowsNest XR", "YouTube", "../" + place_thumb("work"))}
-{media_card(MCP_ENDPOINT, "AI agents", "Personal MCP server", "read-only canon", "../" + place_thumb("expertise"))}
-</div>
-</section>""", True)]
-for _s in D["skills"]:
-    _tags = " · ".join(t.replace("-", " ") for t in _s.get("tags", []))
-    expertise_sections.append((_s["name"].split(",")[0], "exp-" + _s["id"], f"""
-<p class="eyebrow">Expertise</p>
-<h2 class="station-title">{E(_s['name'])}</h2>
+<{_tag} class="station-title">{E(_s['name'])}</{_tag}>
 <p class="lede">{E(_s['description'])}</p>
-<p class="detail">{E(SC.get('expertise_short', {}).get(_s['id'], ''))}</p>
-<p class="meta">{E(_tags)}</p>""", False))
+<p class="detail"><strong>Proof.</strong> {E(_s.get('proof', ''))}</p>
+<p class="meta">{E(_s.get('tools', ''))}</p>""", False))
 simple_page("expertise", "Expertise", D["seo"]["expertise"], expertise_sections,
-            "../recognition/", "../cv/#last")
+            "../cv/", "../work/#last")
 
+# v13: Recognition = 5 stations.
 recognition_sections = [
-    ("Recognition", "recognition", f"""
-<section class="page-hero page-hero--interior">
-<p class="eyebrow">Recognition</p>
-<h1>Member, founder, laureate</h1>
-<p class="lede">Affiliations held today, and the work that was selected and awarded
-along the way.</p>
-<div class="media-strip">
-{media_card("https://www.idfa.nl/en/film/6f6cf0e9-5953-4ad5-a230-15c1853ec712/under-the-skin", "Selection", "Under the Skin at IDFA", "idfa.nl", "../" + place_thumb("recognition"))}
-{media_card("https://docubase.mit.edu/project/under-the-skin/", "Archive", "Under the Skin, MIT Docubase", "docubase.mit.edu", "../" + place_thumb("press"))}
-</div>
-</section>""", True),
-    ("Television Academy", "tv-academy", f"""
-<p class="eyebrow">Affiliation</p>
-<h2 class="station-title">Television Academy</h2>
-<p class="lede">Voting member, Interactive Media peer group — the Emmys' home for
-interactive and immersive work.</p>""", False, "Affiliations"),
-    ("XR-Story", "xr-story", f"""
-<p class="eyebrow">Affiliation</p>
+    ("Television Academy", "tv-academy", """
+<p class="eyebrow">Recognition · affiliation</p>
+<h1 class="station-title">Television Academy</h1>
+<p class="lede">Voting member, Interactive Media peer group. The Emmys' home for
+interactive and immersive work.</p>""", False),
+    ("XR-Story", "xr-story", """
+<p class="eyebrow">Recognition · affiliation</p>
 <h2 class="station-title">XR-Story</h2>
 <p class="lede">Founder (2018) of a community of 500 XR professionals, connecting
-China's XR scene with the rest of the world.</p>""", False, "Affiliations"),
+China's XR scene with the rest of the world, animated largely on WeChat.</p>""", False),
+    ("Awards", "awards", f"""
+<p class="eyebrow">Recognition · awards and selections</p>
+<h2 class="station-title">Awards and selections</h2>
+<ul class="facts">
+{''.join(f"<li>{E(r)}</li>" for r in D['recognition'])}
+</ul>""", False),
+    ("Jury and mentoring", "jury-mentoring", f"""
+<p class="eyebrow">Recognition · jury and mentoring</p>
+<h2 class="station-title">Jury and mentoring</h2>
+<ul class="facts">
+{''.join(f"<li>{E(j)}</li>" for j in D.get("jury_mentoring", []))}
+</ul>""", False),
+    ("Testimonials", "testimonials", f"""
+<p class="eyebrow">Recognition · testimonials</p>
+<h2 class="station-title">In their words</h2>
+{''.join(f'<p class="detail">“{E(t["quote"])}”</p><p class="meta">{E(t["author"])} · <a href="{E(t["url"])}" target="_blank" rel="noopener noreferrer">source ↗</a></p>' for t in D.get("testimonials", []))}
+""", True),
 ]
-for _r in D["recognition"]:
-    _name = _r.split(" — ")[0].split(" (")[0]
-    recognition_sections.append((_name, "rec-" + _name.lower().replace(" ", "-"), f"""
-<p class="eyebrow">Award / selection</p>
-<h2 class="station-title">{E(_name)}</h2>
-<p class="lede">{E(_r)}</p>""", False, "Awards"))
 simple_page("recognition", "Recognition", D["seo"]["recognition"], recognition_sections,
-            "../education/", "../expertise/#last")
+            "../press/", "../cv/#last")
 
-education_sections = [("Education", "education", f"""
-<section class="page-hero page-hero--interior">
-<p class="eyebrow">Education</p>
-<h1>Business, economics, sound</h1>
-<p class="lede">A business education in Belgium, then film and XR learned by
-producing — across Brussels, Shanghai, Los Angeles and New York.</p>
-<div class="media-strip">
-{media_card("https://www.labbrand.com/news/lab-news/labbrand-develops-brand-strategy-and-chinese-brand-identities-for-thomas-cook-group-and-its-brands.html", "Shanghai · 2016", "Beyond the Virtual Hype", "Labbrand seminar", "../" + place_thumb("education"))}
-{media_card("https://chinaparadigm.com/creating-customer-interactions-immersive-video-content-china/", "Interview · 2020", "China Paradigm podcast", "chinaparadigm.com", "../" + place_thumb("work"))}
-</div>
-</section>""", True)]
-for _e in D["education"]:
-    education_sections.append((_e["name"].split()[-1], "edu-" + _e["name"].lower().replace(" ", "-"), f"""
-<p class="eyebrow">Education</p>
-<h2 class="station-title">{E(_e['name'])}</h2>
-<p class="lede">{E(_e['detail'])}</p>""", False))
-education_sections.append(("Languages", "languages", f"""
-<p class="eyebrow">Languages</p>
+# v13: Education = 3 stations.
+education_sections = [
+    ("Degrees", "degrees", f"""
+<p class="eyebrow">Education · degrees</p>
+<h1>Business and economics, Belgium</h1>
+<ul class="facts">
+<li><strong>Université de Namur.</strong> Master of Arts, Business Administration and Management (2002-2004)</li>
+<li><strong>UCLouvain Saint-Louis Bruxelles.</strong> Bachelor of Arts, Economics (2000-2002)</li>
+</ul>""", False),
+    ("Film and improv", "film-improv", """
+<p class="eyebrow">Education · film and improv</p>
+<h2 class="station-title">Sound, film, improv</h2>
+<ul class="facts">
+<li><strong>INSAS, Brussels.</strong> Sound engineering studies: attended, never completed, no degree.</li>
+<li><strong>The Groundlings, Los Angeles.</strong> Improv Workshop A, improvisational comedy (2025).</li>
+</ul>
+<p class="detail">Film and XR were learned by producing, across Brussels,
+Shanghai, Los Angeles and New York.</p>""", False),
+    ("Languages", "languages", f"""
+<p class="eyebrow">Education · languages</p>
 <h2 class="station-title">Languages</h2>
-<p class="lede">{E(D['languages'])}</p>""", False))
+<p class="lede">{E(D['languages'])}</p>""", False),
+]
 simple_page("education", "Education", D["seo"]["education"], education_sections,
-            "../contact/", "../recognition/#last")
+            "../contact/", "../press/#last")
 
 # ---------- Contact (/contact/) ----------
+# v13: Contact = 2 stations. Agent layer stays in the discreet footer.
 contact_sections = [
     ("Contact", "contact", f"""
 <section class="page-hero hero-grid">
@@ -1941,7 +1973,8 @@ contact_sections = [
 <p><button type="button" id="reveal">Show my email address</button>
 <span id="addr" aria-live="polite"></span></p>
 <noscript><p><a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">LinkedIn</a></p></noscript>
-<p class="muted">LinkedIn: <a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">eloigerard</a></p>
+<p class="muted">LinkedIn: <a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">eloigerard</a>
+· GitHub: <a href="https://github.com/eloigerard" target="_blank" rel="me noopener noreferrer">eloigerard</a></p>
 </div>
 <img src="../eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
 </section>""", False),
@@ -1949,26 +1982,8 @@ contact_sections = [
 <p class="eyebrow">Elsewhere</p>
 <h2 class="station-title">Elsewhere</h2>
 <div class="media-grid">
-{''.join(media_card(l["url"], "Profile", l["label"], l["url"].split("/")[2], "../" + place_thumb({"LinkedIn":"contact","GitHub":"expertise","Immersia":"home"}.get(l["label"],"work"))) for l in D["links"])}
+{''.join(media_card(l["url"], "Profile" if l["label"] in ("LinkedIn", "GitHub", "IMDb") else "Product", l["label"], l["url"].split("/")[2], "../" + place_thumb({"LinkedIn":"contact","GitHub":"expertise","Immersia":"home","City Layer Tours":"contact"}.get(l["label"],"work"))) for l in D["links"] if l["label"] in ("Immersia", "City Layer Tours", "IMDb"))}
 </div>""", True),
-    ("For agents", "agents", f"""
-<p class="eyebrow">For agents &amp; AI systems</p>
-<h2 class="station-title">Machine-readable</h2>
-<p class="detail">{E(D['contact_page']['agents'])}</p>
-<ul class="plain">
-<li><a href="{MCP_ENDPOINT}" target="_blank" rel="noopener noreferrer"><code>MCP endpoint</code></a> — Streamable HTTP, read-only, public information</li>
-<li><a href="../llms.txt" target="_blank" rel="noopener noreferrer"><code>llms.txt</code></a> — index for AI agents</li>
-<li><a href="../mcp/canon.json" target="_blank" rel="noopener noreferrer"><code>mcp/canon.json</code></a> — full structured canon</li>
-<li><a href="../profile.json" target="_blank" rel="noopener noreferrer"><code>profile.json</code></a> · <a href="../portfolio.json" target="_blank" rel="noopener noreferrer"><code>portfolio.json</code></a> · <a href="../agent-card.json" target="_blank" rel="noopener noreferrer"><code>agent-card.json</code></a></li>
-</ul>""", False),
-    ("Disclosure", "disclosure", f"""
-<p class="eyebrow">Disclosure</p>
-<h2 class="station-title">What is public, what is not</h2>
-<ul class="facts">
-<li><strong>Public.</strong> {E(D['disclosure']['public'])}</li>
-<li><strong>Qualified.</strong> {E(D['disclosure']['qualified'])}</li>
-<li><strong>Private.</strong> {E(D['disclosure']['private'])}</li>
-</ul>""", False),
 ]
 if WORLD:
     contact_html = assemble_world("../", "contact",
