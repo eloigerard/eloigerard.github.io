@@ -283,3 +283,161 @@ check("My role: Executive producer" in work, "v13: exact supporting roles missin
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v13 structure")
+
+# v14 (Eloi 2026-12-31): canon wiring. Facts come from the private canon
+# through the committed filtered snapshot canon/site.json; data.json keeps
+# design, stations, editorial copy, illustrations, SEO and display wording.
+_snap_path = HERE / "canon" / "site.json"
+check(_snap_path.exists(), "v14: canon/site.json snapshot missing")
+check((HERE / "refresh_canon.py").exists(), "v14: refresh_canon.py missing")
+_snap = json.loads(_snap_path.read_text())
+_prov = _snap.get("provenance", {})
+check(_prov.get("source_repo") == "eloigerard/perso"
+      and _prov.get("source_path") == "career/build/site.json",
+      f"v14: snapshot provenance source drift: {_prov}")
+check(bool(re.fullmatch(r"[0-9a-f]{7,40}", _prov.get("source_commit", ""))),
+      "v14: snapshot provenance commit missing/invalid")
+check(bool(re.fullmatch(r"[0-9a-f]{64}", _prov.get("source_sha256", ""))),
+      "v14: snapshot provenance sha256 missing/invalid")
+check(bool(_prov.get("imported_at")) and bool(_prov.get("source_generated")),
+      "v14: snapshot provenance dates missing")
+check(_prov.get("counts") == {k: len(v) for k, v in _snap.items() if k != "provenance"},
+      "v14: snapshot provenance counts incoherent")
+_canon = {}
+for _section in ("works", "events", "people", "media", "press", "testimonials",
+                 "positions", "skills", "education", "awards"):
+    for _entity in _snap[_section]:
+        _canon[_entity["id"]] = _entity
+for _key, _logo in _snap["logos"].items():
+    _canon["logo:" + _key] = _logo
+def _refs(o, acc):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k in ("canon_ref", "logo_ref") and isinstance(v, str):
+                acc.add(v)
+            elif k in ("canon_refs", "logo_refs") and isinstance(v, list):
+                acc.update(x for x in v if isinstance(x, str))
+            else:
+                _refs(v, acc)
+    elif isinstance(o, list):
+        for x in o:
+            _refs(x, acc)
+    return acc
+_unresolved = sorted(r for r in _refs(D, set()) if r not in _canon)
+check(not _unresolved, f"v14: unresolved canon_refs: {_unresolved}")
+_featured = {w["id"] for w in _snap["works"] if w.get("featured")}
+check(_featured == {"work:immersia-platform", "work:anna", "work:thomas-cook-bhutan",
+                     "work:drift-king-legend", "work:under-the-skin"},
+      f"v14: featured works must be the D3 five: {_featured}")
+check([p["canon_ref"] for p in D["portfolio"]["projects"]] ==
+      ["work:immersia-platform", "work:anna", "work:thomas-cook-bhutan",
+       "work:drift-king-legend", "work:under-the-skin"],
+      "v14: portfolio order must be flagship + 4 supporting (D3)")
+check({t["id"] for t in _snap["testimonials"]} ==
+      {t["canon_ref"] for t in D["testimonials"]} and len(_snap["testimonials"]) == 3,
+      "v14: only the 3 ready testimonials, all referenced")
+check(all(m.get("publish") == "ready" and m.get("rights") in ("own", "client_official")
+          for m in _snap["media"]),
+      "v14: snapshot media must be publish-ready with own/client_official rights")
+check(all("path" not in m for m in _snap["media"]),
+      "v14: internal media paths must not enter the public snapshot")
+# Press: own case studies, store listings and the LinkedIn profile stay out
+# of the Press page; entries the canon export does not carry yet are pinned.
+_pending = sorted(p["canon_id"] for p in D["press"] if p.get("canon_pending_export"))
+check(_pending == sorted(D["canon"]["pending_press_ids"]),
+      f"v14: pending press set drifted: {_pending}")
+_press_html = (HERE / "press/index.html").read_text()
+for _p in _snap["press"]:
+    if _p.get("type") in ("feature", "sales_listing") \
+            or "getimmersia.com/case-studies" in _p["url"]:
+        check(_p["url"] not in _press_html,
+              f"v14: own/store/profile press leaked into Press page: {_p['id']}")
+check(all(p["canon_id"] != "press:eloi-gerard-linkedin" for p in D["press"]),
+      "v14: LinkedIn profile must stay out of Press items")
+for _p in D["press"]:
+    if not _p.get("canon_pending_export"):
+        check(_canon.get(_p["canon_id"], {}).get("url") == _p["url"],
+              f"v14: resolved press drifted from canon: {_p['canon_id']}")
+# Forbidden / private content: zero in the snapshot and in generated HTML.
+_snap_text = _snap_path.read_text()
+_html_all = "".join((HERE / r).read_text() for r in _pages)
+for _bad in ["Puppedy", "ECRU", "AIIB", "46,xx", "US Ghost", "docs.google.com", "Work with me",
+             "Book a call", "$/hour", "per hour", "1,023", "demo project"]:
+    check(_bad not in _snap_text, f"v14: forbidden {_bad!r} in canon snapshot")
+    check(_bad not in _html_all, f"v14: forbidden {_bad!r} in generated HTML")
+check(not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", _html_all),
+      "v14: plain-text email in generated HTML")
+check(not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", _snap_text),
+      "v14: plain-text email in canon snapshot")
+# Exact roles and dated field proof, resolved from the canon.
+_roles = {w["id"]: w["role"] for w in _snap["works"]}
+check(_roles["work:anna"] == "Co-founder / product lead", "v14: Anna role drift")
+for _wid in ("work:thomas-cook-bhutan", "work:drift-king-legend"):
+    check(_roles[_wid] == "Executive producer", f"v14: exact role drift {_wid}")
+check("4.8/5 from 107 reviews as of 3 December 2026" in _html_all,
+      "v14: dated CLT proof missing")
+check("canon_source" not in D and D.get("canon", {}).get("snapshot") == "canon/site.json",
+      "v14: data.json canon wiring block drift")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v14 canon wiring")
+
+# v14 SEO + GA4 (Eloi 2026-12-31): clean before production.
+_seo_pages = {"index.html": "", "work/index.html": "work/",
+              "work/immersia/index.html": "work/immersia/",
+              "expertise/index.html": "expertise/", "cv/index.html": "cv/",
+              "recognition/index.html": "recognition/", "press/index.html": "press/",
+              "education/index.html": "education/", "contact/index.html": "contact/"}
+_titles, _descs = set(), set()
+for _rel, _path in _seo_pages.items():
+    _t = (HERE / _rel).read_text()
+    _title = re.search(r"<title>(.*?)</title>", _t, re.S)
+    _desc = re.search(r'<meta name="description" content="(.*?)"', _t)
+    check(bool(_title and _title.group(1).strip()), f"SEO: {_rel} missing title")
+    check(bool(_desc and 50 <= len(_desc.group(1)) <= 220),
+          f"SEO: {_rel} meta description missing or out of range")
+    if _title: _titles.add(_title.group(1))
+    if _desc: _descs.add(_desc.group(1))
+    check(f'<link rel="canonical" href="https://eloigerard.github.io/{_path}">' in _t,
+          f"SEO: {_rel} canonical drift")
+    for _prop in ("og:title", "og:description", "og:url", "og:image"):
+        check(f'property="{_prop}"' in _t, f"SEO: {_rel} missing {_prop}")
+    check('name="twitter:card"' in _t, f"SEO: {_rel} missing twitter card")
+    check("https://eloigerard.github.io/eloi.jpg" in _t, f"SEO: {_rel} OG image drift")
+    _h1 = [m.start() for m in re.finditer(r"<h1\b", _t)]
+    _h2 = [m.start() for m in re.finditer(r"<h2\b", _t)]
+    check(len(_h1) == 1 and (not _h2 or _h1[0] < _h2[0]),
+          f"SEO: {_rel} must have one H1 before any H2")
+    for _img in re.findall(r"<img [^>]*>", _t):
+        check("alt=" in _img, f"SEO: {_rel} image without alt: {_img[:80]}")
+    # Dedicated GA4 only, exactly one config per page, no product ids, no GTM.
+    check(_t.count("gtag/js?id=G-6PGHF6NS15") == 1
+          and _t.count("gtag('config','G-6PGHF6NS15')") == 1,
+          f"GA4: {_rel} dedicated tag missing or duplicated")
+    for _bad_id in ("GTM-KVK3MP8W", "G-SLJ084JS9Q", "G-YMZMCM6LL9", "fbevents"):
+        check(_bad_id not in _t, f"GA4: {_rel} still carries product tag {_bad_id}")
+check(len(_titles) == len(_seo_pages), "SEO: page titles must be unique")
+check(len(_descs) == len(_seo_pages), "SEO: meta descriptions must be unique")
+_sitemap = (HERE / "sitemap.xml").read_text()
+check(sorted(re.findall(r"<loc>(.*?)</loc>", _sitemap)) ==
+      sorted("https://eloigerard.github.io/" + p for p in _seo_pages.values()),
+      "SEO: sitemap must list exactly the public pages")
+_robots = (HERE / "robots.txt").read_text()
+check("Allow: /" in _robots and "Sitemap: https://eloigerard.github.io/sitemap.xml" in _robots,
+      "SEO: robots.txt drift")
+check((HERE / "404.html").exists() and "noindex" in (HERE / "404.html").read_text(),
+      "SEO: 404.html missing or indexable")
+_profile_alias = (HERE / "profile/index.html").read_text()
+check('rel="canonical" href="https://eloigerard.github.io/cv/"' in _profile_alias,
+      "SEO: /profile/ must canonicalise to /cv/")
+for _rel in ("profile.json", "mcp/canon.json", "agent-card.json"):
+    _doc = (HERE / _rel).read_text()
+    check("makesOffer" not in _doc, f"SEO: {_rel} must carry no offer (D4)")
+    check("Creative Technologist" in _doc and "smart glasses" in _doc,
+          f"SEO: {_rel} title D2 drift")
+_llms = (HERE / "llms.txt").read_text()
+check("Creative Technologist" in _llms and "Television Academy" in _llms
+      and "XR-Story" in _llms, "SEO: llms.txt coherence drift")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v14 SEO + GA4")

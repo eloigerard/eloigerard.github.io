@@ -8,11 +8,11 @@ The best way to reach me is email or LinkedIn. Muse, my personal agent, helps me
 
 ## Selected work
 
-- [Immersia](https://eloigerard.github.io/work/#immersia) — A live presence system for guided groups (2024–present, Founder and creator/designer)
+- [Immersia](https://eloigerard.github.io/work/#immersia) — A live presence system for guided groups (2024–present, Founder — Creative Technologist & Product Lead)
 - [Anna](https://eloigerard.github.io/work/#anna) — The virtual concierge (2020, Co-founder / product lead)
 - [Bhutan: A Kingdom of Happiness](https://eloigerard.github.io/work/#bhutan) — A country you cannot visit, in 360° (2016, Executive producer)
 - [The Drift King: A Legend Is Born](https://eloigerard.github.io/work/#drift-king) — A brand film people actually watched (2018, Executive producer)
-- [Under the Skin](https://eloigerard.github.io/work/#under-the-skin) — Documentary VR, Rio de Janeiro (2020–2021, Executive producer & creative consultant)
+- [Under the Skin](https://eloigerard.github.io/work/#under-the-skin) — Documentary VR, Rio de Janeiro (2018–2021, Executive producer & creative consultant)
 
 Full portfolio: https://eloigerard.github.io/work/ · machine-readable: https://eloigerard.github.io/portfolio.json
 

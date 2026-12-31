@@ -1,0 +1,2058 @@
+{
+  "provenance": {
+    "source_repo": "eloigerard/perso",
+    "source_path": "career/build/site.json",
+    "source_commit": "582e19458de2a868a26b8e88ac0504cddea7fc50",
+    "source_generated": "2026-12-31",
+    "source_sha256": "95494fff19f5d48efa9529e8af6311cf02be400f954906c2339270fb0521060e",
+    "imported_at": "2026-12-31",
+    "filter": "public subset rendered by this site; forbidden/internal material dropped (see refresh_canon.py)",
+    "counts": {
+      "works": 24,
+      "events": 10,
+      "people": 2,
+      "media": 57,
+      "press": 13,
+      "testimonials": 3,
+      "positions": 8,
+      "skills": 3,
+      "education": 4,
+      "awards": 5,
+      "logos": 8
+    }
+  },
+  "works": [
+    {
+      "id": "work:immersia-platform",
+      "title": "Immersia — live guided-tour platform",
+      "type": "product",
+      "client": "Immersia (produit propre)",
+      "brand": "Immersia",
+      "role": "Founder — Creative Technologist & Product Lead",
+      "start": "2024",
+      "location": "Los Angeles · New York",
+      "featured": true,
+      "links": [
+        {
+          "type": "official",
+          "title": "Immersia — site officiel",
+          "url": "https://getimmersia.com/"
+        },
+        {
+          "type": "official",
+          "title": "Immersia sur VRDB (fiche Meta Horizon Store)",
+          "url": "https://vrdb.App/game/immersia/4505461089771613",
+          "note": "Développeur : END Entertainment Inc ; sortie boutique 10 déc. 2026 selon VRDB."
+        },
+        {
+          "type": "official",
+          "title": "Immersia sur SideQuest",
+          "url": "https://side.quest/app/65395"
+        }
+      ],
+      "press_ids": [
+        "press:immersia-meta-quest",
+        "press:immersia-google-play",
+        "press:immersia-linkedin-company",
+        "press:eloi-gerard-linkedin"
+      ]
+    },
+    {
+      "id": "work:city-layer-tours",
+      "title": "City Layer Tours — tours guidés (marque d'END Entertainment, née Touchdown in LA)",
+      "type": "tour",
+      "client": "City Layer Tours (opérateur propre)",
+      "brand": "City Layer Tours",
+      "role": "Founder, creative director & lead guide",
+      "start": "2024",
+      "location": "Los Angeles · New York",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "City Layer Tours — site officiel",
+          "url": "https://www.citylayertours.com/"
+        },
+        {
+          "type": "review",
+          "title": "City Layer Tours sur TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Attraction_Review-g60763-d28052861-Reviews-City_Layer_Tours-New_York_City_New_York.html"
+        },
+        {
+          "type": "press",
+          "title": "Field report Immersia sur le tour de New York",
+          "url": "https://getimmersia.com/blog/city-layer-tours-new-york-field-report"
+        }
+      ],
+      "press_ids": [
+        "press:architecturaldays-touchdown-review",
+        "press:citylayertours-reviews",
+        "press:eloi-gerard-linkedin"
+      ]
+    },
+    {
+      "id": "work:andys-world",
+      "title": "Andy's World",
+      "type": "vr_experience",
+      "client": "Configreality / Yomov",
+      "brand": "Andy's World",
+      "role": "Publisher",
+      "start": "2021",
+      "end": "2021",
+      "location": "Los Angeles (publication)",
+      "featured": false,
+      "links": [
+        {
+          "type": "festival",
+          "title": "FIVARS — page Wikipedia du festival (palmarès 2021)",
+          "url": "https://en.wikipedia.org/wiki/Festival_of_International_Virtual_%26_Augmented_Reality_Stories",
+          "note": "Confirme : Excellence in Experience Design 2021 — Andy's World, dir. Liquan Liu."
+        },
+        {
+          "type": "festival",
+          "title": "FIVARS 2021 Award Winners (palmarès officiel)",
+          "url": "https://fivars.net/archives/fivars-2021/fivars-2021-award-winners-and-a-year-in-review",
+          "note": "Excellence in Experience Design WINNER — Andy's World, dir. Liquan Liu (Chine, 15 min, redirected walking)."
+        },
+        {
+          "type": "festival",
+          "title": "FIVARS in Fall 2021 — Official Selections (fiche Andy's World)",
+          "url": "https://fivars.net/fivars-in-fall-2021-selections-list"
+        },
+        {
+          "type": "official",
+          "title": "Configreality Studio — fiche Andy's World (description, 2019, SIF 2019)",
+          "url": "https://www.configreality.com/studio#work-18",
+          "note": "Année studio 2019 ; publication END aux États-Unis en 2021."
+        },
+        {
+          "type": "trailer",
+          "title": "Andy's World — 位形空间 (Configreality) 官方宣传片 (Bilibili)",
+          "url": "https://www.bilibili.com/video/BV1yS4y1F74u/",
+          "note": "Seul teaser public localisé (52 s, 640×360) — téléchargé via API Bilibili 2026-12-31."
+        }
+      ],
+      "awards": [
+        "Best Experience Design — FIVARS Los Angeles 2021 (Excellence in Experience Design, FIVARS in FALL)"
+      ],
+      "press_ids": [
+        "press:eloi-gerard-linkedin"
+      ]
+    },
+    {
+      "id": "work:arabian-heroes",
+      "title": "Arabian Heroes (VR)",
+      "type": "vr_experience",
+      "client": "Pixelhunters",
+      "brand": "Arabian Heroes",
+      "role": "Publisher",
+      "start": "2021",
+      "end": "2021",
+      "location": "Los Angeles (publication)",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "Arabian Heroes — fiche AltLab (Meta Quest)",
+          "url": "https://www.altlabvr.com/arabian-heroes",
+          "note": "Éditeur : END Entertainment ; sortie 2 déc. 2021."
+        },
+        {
+          "type": "official",
+          "title": "Arabian Heroes sur VRDB",
+          "url": "https://vrdb.app/game/arabian-heroes/4435179176537680"
+        },
+        {
+          "type": "client",
+          "title": "Pixelhunters — page Own IP",
+          "url": "https://www.pixelhunters.com/en/own-ip"
+        },
+        {
+          "type": "official",
+          "title": "Arabian Heroes — fiche Meta Quest (4.7/5, 3 avis)",
+          "url": "https://meta.com/experiences/4435179176537680"
+        },
+        {
+          "type": "official",
+          "title": "Pixelhunters — page Arabian Heroes (VR)",
+          "url": "https://pixelhunters.com/en/arabian-heroes",
+          "note": "VR dispo pour events ; jeu original lancé au Cyber Quest 2017."
+        }
+      ],
+      "awards": [
+        "Sélection Raindance Immersive Arcade (selon Portfolio 2022 — non retrouvée en ligne le 22 déc. 2026)"
+      ]
+    },
+    {
+      "id": "work:pipe-dream-co",
+      "title": "Pipe Dream Co",
+      "type": "vr_experience",
+      "client": "Field of Vision",
+      "brand": "Pipe Dream Co",
+      "role": "Publisher",
+      "start": "2021",
+      "end": "2021",
+      "location": "Los Angeles (publication)",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "Pipe Dream Co — fiche AltLab (Meta Quest)",
+          "url": "https://www.altlabvr.com/pipe-dream-co",
+          "note": "Sortie 6 avr. 2021 ; éditeur Field Of Vision sur la fiche boutique, E.N.D. Entertainment chez Metacritic."
+        },
+        {
+          "type": "official",
+          "title": "Pipe Dream Co — page Oculus (lien du dossier O-1)",
+          "url": "https://www.oculus.com/experiences/quest/4954434134626713"
+        },
+        {
+          "type": "review",
+          "title": "Pipe Dream Co sur Metacritic",
+          "url": "https://www.metacritic.com/game/pipe-dream-co/",
+          "note": "Publisher : E.N.D. Entertainment ; sortie 7 avr. 2021."
+        },
+        {
+          "type": "trailer",
+          "title": "Pipe Dream Co. — Oculus Quest Launch Trailer (Field Of Vision)",
+          "url": "https://youtu.be/Ed9d_ZEo3BI",
+          "note": "Vérifié live 2026-12-30 (oEmbed)."
+        },
+        {
+          "type": "trailer",
+          "title": "Pipe Dream Co: A VR Puzzle (E.N.D. Entertainment)",
+          "url": "https://youtu.be/zXAtwb22nm0",
+          "note": "Chaîne E.N.D. Entertainment ; 65 s ; vérifié yt-dlp 2026-12-31 (lien alternatif)."
+        },
+        {
+          "type": "press",
+          "title": "GamesPress — Pipe Dream Co. floods onto the Oculus Quest Store via App Lab (8 avr. 2021)",
+          "url": "https://gamespress.com/uk-UA/Pipe-Dream-Co-floods-onto-the-Oculus-Quest-Store-via-App-Lab"
+        },
+        {
+          "type": "press",
+          "title": "GamesPress — Pipe Dream Co. Launches Mixed Reality Update (25 nov. 2025)",
+          "url": "https://gamespress.com/en-US/Meta-Quest-Puzzle-Game-Pipe-Dream-Co-Launches-Mixed-Reality-Update"
+        },
+        {
+          "type": "official",
+          "title": "Pipe Dream Co — SideQuest",
+          "url": "https://sidequestvr.com/app/3643/pipe-dream-co"
+        }
+      ],
+      "press_ids": [
+        "press:pipe-dream-oculus"
+      ]
+    },
+    {
+      "id": "work:under-the-skin",
+      "title": "Under the Skin",
+      "type": "vr_experience",
+      "client": "Tarantula / João Inada",
+      "brand": "Under the Skin",
+      "role": "Executive producer & creative consultant",
+      "start": "2018",
+      "end": "2021",
+      "location": "Rio de Janeiro",
+      "featured": true,
+      "links": [
+        {
+          "type": "festival",
+          "title": "Under the Skin — page IDFA",
+          "url": "https://www.idfa.nl/en/film/6f6cf0e9-5953-4ad5-a230-15c1853ec712/under-the-skin"
+        },
+        {
+          "type": "official",
+          "title": "Under the Skin — Tarantula",
+          "url": "https://tarantula.be/film/under-the-skin/?lang=en"
+        },
+        {
+          "type": "official",
+          "title": "Under the Skin — MIT Docubase",
+          "url": "https://docubase.mit.edu/project/under-the-skin/"
+        },
+        {
+          "type": "festival",
+          "title": "Under the Skin — SXSW Online (lien du dossier O-1)",
+          "url": "https://online.sxsw.com/event/sxsw-online/exhibitor/RXhoaWJpdG9yXzI5MDIwMQ=="
+        },
+        {
+          "type": "trailer",
+          "title": "Under the Skin (Na Pele) — Trailer (João Inada)",
+          "url": "https://youtu.be/LI-DKDksZUU",
+          "note": "Chaîne João Inada ; 50 s ; vérifié yt-dlp 2026-12-31."
+        }
+      ],
+      "awards": [
+        "IDFA DocLab Competition / Forum 2020",
+        "SXSW Virtual Cinema Spotlight 2021"
+      ],
+      "press_ids": [
+        "press:under-the-skin-idfa",
+        "press:under-the-skin-sxsw",
+        "press:under-the-skin-mit-docubase",
+        "press:immersia-casestudies-crowsnest",
+        "press:casestudy-under-the-skin"
+      ]
+    },
+    {
+      "id": "work:peugeot-citroen-innovation",
+      "title": "Innovation at Peugeot Citroën — 360° VR video",
+      "type": "vr_experience",
+      "client": "PSA Group / Peugeot Citroën",
+      "brand": "PSA Group / Peugeot Citroën",
+      "role": "Executive producer",
+      "start": "2015",
+      "end": "2015",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest"
+      ]
+    },
+    {
+      "id": "work:thomas-cook-thailand",
+      "title": "Visit Thailand with Thomas Cook — 360° VR film",
+      "type": "vr_experience",
+      "client": "Thomas Cook",
+      "brand": "Thomas Cook",
+      "role": "Executive producer",
+      "start": "2015",
+      "end": "2015",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest"
+      ]
+    },
+    {
+      "id": "work:thomas-cook-bhutan",
+      "title": "Bhutan: A Kingdom of Happiness",
+      "type": "vr_experience",
+      "client": "Thomas Cook",
+      "brand": "Thomas Cook",
+      "role": "Executive producer",
+      "start": "2016",
+      "end": "2016",
+      "location": "Bhutan",
+      "featured": true,
+      "links": [
+        {
+          "type": "watch",
+          "title": "Bhutan: A Kingdom of Happiness — film 360 (lien YouTube du dossier O-1)",
+          "url": "https://youtu.be/2Oy3NXFyMig",
+          "note": "Lien fourni par la liste média O-1 ; à ne pas confondre avec le documentaire HD homonyme de 2008 (Creative Strategies Media), œuvre distincte."
+        },
+        {
+          "type": "press",
+          "title": "Golden Duo Awards — Science and Technology Daily",
+          "url": "http://stdaily.com/zhuanti01/vr/2017-11/23/content_599464.shtml"
+        },
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "awards": [
+        "Best VR Travel Documentary — Golden Duo Awards (2nd China VR/AR Creation Competition, Beijing Normal University)"
+      ],
+      "press_ids": [
+        "press:bhutan-360-film",
+        "press:immersia-casestudies-crowsnest"
+      ]
+    },
+    {
+      "id": "work:panda",
+      "title": "Panda — 360° VR comedy",
+      "type": "vr_experience",
+      "client": "Thomas Cook",
+      "brand": "Thomas Cook",
+      "role": "Executive producer",
+      "start": "2016",
+      "end": "2016",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest",
+        "press:casestudy-panda"
+      ]
+    },
+    {
+      "id": "work:club-med-yabuli",
+      "title": "Destination Travel to Ski Resort — Club Med Yabuli",
+      "type": "vr_experience",
+      "client": "Club Med",
+      "brand": "Club Med",
+      "role": "Executive producer",
+      "start": "2016",
+      "end": "2016",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest"
+      ]
+    },
+    {
+      "id": "work:metro-20th-anniversary",
+      "title": "20th Anniversary of Metro in China — 360° VR film",
+      "type": "vr_experience",
+      "client": "Metro Cash & Carry",
+      "brand": "Metro Cash & Carry",
+      "role": "Executive producer",
+      "start": "2016",
+      "end": "2016",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest",
+        "press:casestudy-metro-20th"
+      ]
+    },
+    {
+      "id": "work:cache-cache",
+      "title": "New Concept Store of Cache Cache — 360° VR film",
+      "type": "vr_experience",
+      "client": "Cache Cache",
+      "brand": "Cache Cache",
+      "role": "Executive producer",
+      "start": "2016",
+      "end": "2016",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest",
+        "press:casestudy-cache-cache"
+      ]
+    },
+    {
+      "id": "work:fuzhou",
+      "title": "Fuzhou: A Travel Through Time",
+      "type": "vr_experience",
+      "client": "Fuzhou Museum",
+      "brand": "Fuzhou Museum",
+      "role": "Executive producer",
+      "start": "2016",
+      "end": "2016",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "watch",
+          "title": "Fuzhou: A Travel Through Time — film 360 avec crédits (YouTube)",
+          "url": "https://youtu.be/G8C4BMstRU4"
+        },
+        {
+          "type": "press",
+          "title": "Golden Duo Awards — Science and Technology Daily",
+          "url": "http://stdaily.com/zhuanti01/vr/2017-11/23/content_599464.shtml"
+        },
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "awards": [
+        "3rd Prize — Golden Duo Awards (2nd China VR/AR Creation Competition, Beijing Normal University)"
+      ],
+      "press_ids": [
+        "press:golden-duo-stdaily",
+        "press:fuzhou-360-film",
+        "press:immersia-casestudies-crowsnest"
+      ]
+    },
+    {
+      "id": "work:mei-com",
+      "title": "Mei.com — 360° VR film",
+      "type": "vr_experience",
+      "client": "Mei.com",
+      "brand": "Mei.com",
+      "role": "Executive producer",
+      "start": "2017",
+      "end": "2017",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest"
+      ]
+    },
+    {
+      "id": "work:miele",
+      "title": "Miele — 360° VR video",
+      "type": "vr_experience",
+      "client": "Miele",
+      "brand": "Miele",
+      "role": "Executive producer",
+      "start": "2017",
+      "end": "2017",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest"
+      ]
+    },
+    {
+      "id": "work:hyatt-romance",
+      "title": "Romance — Hyatt Weddings VR",
+      "type": "vr_experience",
+      "client": "Hyatt Hotels",
+      "brand": "Hyatt",
+      "role": "Executive producer",
+      "start": "2017",
+      "end": "2017",
+      "location": "Seoul",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest"
+      ]
+    },
+    {
+      "id": "work:milliken-boundaries",
+      "title": "Boundaries — Milliken",
+      "type": "vr_experience",
+      "client": "Milliken",
+      "brand": "Milliken",
+      "role": "Executive producer",
+      "start": "2019",
+      "end": "2019",
+      "location": "Shanghai",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "CrowsNest XR — VR Productions 2015–2021 (index officiel Immersia)",
+          "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+          "note": "Index officiel listant les 16 productions CrowsNest avec années ; vérifié le 22 déc. 2026."
+        },
+        {
+          "type": "trailer",
+          "title": "Boundaries by Milliken Flooring (MODULart &co)",
+          "url": "https://youtu.be/OgGZAQYG3lg",
+          "note": "Candidat teaser (129 s, 640×360, upload tiers mai 2021) — rattachement au projet VR Milliken non confirmé ; original Drive introuvable (404)."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest",
+        "press:casestudy-boundaries-milliken"
+      ]
+    },
+    {
+      "id": "work:ride-with-the-drift-king",
+      "title": "Ride with the Drift King",
+      "type": "vr_experience",
+      "client": "Logitech G",
+      "brand": "Logitech G",
+      "role": "Executive producer",
+      "start": "2017",
+      "end": "2017",
+      "location": "Japon",
+      "featured": false,
+      "links": [
+        {
+          "type": "watch",
+          "title": "Ride with the Drift King — YouTube",
+          "url": "https://www.youtube.com/watch?v=hbl2_QJcU4U",
+          "note": "URL imprimée dans le Portfolio 2026 ; embed confirmé sur la page campagne francoissoulignac.com."
+        },
+        {
+          "type": "festival",
+          "title": "Ride with the Drift King — FilmFreeway",
+          "url": "https://filmfreeway.com/1395646",
+          "note": "Fiche du film : 360 VR, réal. Rob Ellis, achevé le 1er nov. 2017."
+        }
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest",
+        "press:casestudy-ride-drift-king",
+        "press:logitech-jp-press-ride-drift-king",
+        "press:game-watch-impress-drift-king-event",
+        "press:filmfreeway-ride-drift-king",
+        "press:eloi-gerard-linkedin"
+      ]
+    },
+    {
+      "id": "work:drift-king-legend",
+      "title": "The Drift King: A Legend is Born",
+      "type": "film",
+      "client": "Logitech G",
+      "brand": "Logitech G",
+      "role": "Executive producer",
+      "start": "2018",
+      "end": "2018",
+      "location": "Karuizawa, Japon",
+      "featured": true,
+      "links": [
+        {
+          "type": "watch",
+          "title": "The Drift King: A Legend is Born — YouTube (Logitech G)",
+          "url": "https://www.youtube.com/watch?v=WLWKnOoIRys"
+        },
+        {
+          "type": "official",
+          "title": "Étude de cas officielle Immersia",
+          "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
+        },
+        {
+          "type": "press",
+          "title": "Campagne Logitech Chine — compte rendu MADJOR/Labbrand (francoissoulignac.com)",
+          "url": "https://www.francoissoulignac.com/blog/logitech-china-global-campaign-keiichi-tsuchiya-drift-king/"
+        }
+      ],
+      "awards": [
+        "Insta360 Legend Award Selection, févr. 2018 (snippet LinkedIn via recherche web du 22 déc. 2026 — à confirmer)"
+      ],
+      "press_ids": [
+        "press:immersia-casestudies-crowsnest",
+        "press:casestudy-drift-king-legend",
+        "press:soulignac-drift-king-campaign"
+      ]
+    },
+    {
+      "id": "work:anna",
+      "title": "Anna — the virtual concierge",
+      "type": "ar_experience",
+      "client": "Golden Tulip / Jin Jiang (hôtels pilotes)",
+      "brand": "Anna",
+      "role": "Co-founder / product lead",
+      "start": "2020",
+      "end": "2020",
+      "location": "Shanghai",
+      "featured": true,
+      "links": [
+        {
+          "type": "official",
+          "title": "Anna — étude de cas officielle Immersia",
+          "url": "https://getimmersia.com/case-studies/anna-virtual-concierge"
+        },
+        {
+          "type": "press",
+          "title": "The Ghost Howls — CrowsNest's Anna, AR hospitality",
+          "url": "https://skarredghost.com/2020/12/22/crowsnests-anna-ar-hospitality-hotels/"
+        },
+        {
+          "type": "press",
+          "title": "Nweon — CrowsNest releases AR concierge Anna",
+          "url": "https://news.nweon.com/79876"
+        },
+        {
+          "type": "press",
+          "title": "ISPR — republication du dossier Anna",
+          "url": "https://ispr.info/2020/12/23/crowsnest-xrs-virtual-concierge-anna-is-the-future-of-hospitality/"
+        },
+        {
+          "type": "press",
+          "title": "CGTN Français — interview vidéo Anna (lien du dossier O-1)",
+          "url": "https://francais.cgtn.com/n/BfJEA-BEA-FAA/EAFfIA/index.html"
+        }
+      ],
+      "press_ids": [
+        "press:nweon-anna-ar",
+        "press:skarredghost-anna-hotels",
+        "press:immersia-casestudies-crowsnest",
+        "press:casestudy-anna",
+        "press:ispr-anna-hospitality",
+        "press:eloi-gerard-entreprendre-2021"
+      ]
+    },
+    {
+      "id": "work:cannibal",
+      "title": "Cannibal",
+      "type": "film",
+      "client": "Plot Point Prod.",
+      "brand": "Cannibal",
+      "role": "Producer",
+      "start": "2010",
+      "end": "2010",
+      "location": "Bruxelles",
+      "featured": false,
+      "links": [
+        {
+          "type": "watch",
+          "title": "Cannibal — page Plex (crédite : produced by Eloi Gérard)",
+          "url": "https://watch.plex.tv/movie/cannibal-2010"
+        },
+        {
+          "type": "watch",
+          "title": "Cannibal — JustWatch (où regarder)",
+          "url": "https://www.justwatch.com/us/movie/cannibal-2010"
+        },
+        {
+          "type": "watch",
+          "title": "Cannibal — Prime Video (lien du dossier O-1)",
+          "url": "https://www.primevideo.com/gp/video/detail/Cannibal/0P564V6S58312IL8MQ8P69G3SH/ref=atv_nb_lcl_th_TH?language=th_TH&ie=UTF8"
+        },
+        {
+          "type": "trailer",
+          "title": "Cannibal — trailer YouTube (lien du dossier O-1)",
+          "url": "https://youtu.be/9N8BObhG-to"
+        },
+        {
+          "type": "official",
+          "title": "Cannibal — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cannibal_(2010_film)"
+        },
+        {
+          "type": "official",
+          "title": "Cannibal — IMDb",
+          "url": "https://www.imdb.com/title/tt1475531/"
+        },
+        {
+          "type": "review",
+          "title": "Cannibal — critique Dread Central",
+          "url": "https://www.dreadcentral.com/reviews/27249/cannibal-uk-dvd/"
+        },
+        {
+          "type": "review",
+          "title": "Cannibal — critique Screen Anarchy",
+          "url": "https://screenanarchy.com/2011/10/cannibal-benjamin-vire-review.html"
+        },
+        {
+          "type": "official",
+          "title": "Cannibal — Shoreline Entertainment",
+          "url": "http://www.shorelineentertainment.com/movies/Cannibal.html"
+        }
+      ],
+      "awards": [
+        "Best Foreign Feature Film — Indie Gathering",
+        "Best Film — Razor Reel",
+        "Award of Merit — Awareness Film Festival (selon liste média O-1)"
+      ],
+      "press_ids": [
+        "press:cannes-interview-video",
+        "press:cannibal-imdb",
+        "press:cannibal-wikipedia",
+        "press:cannibal-trailer",
+        "press:cannibal-la-libre",
+        "press:cannibal-screenanarchy",
+        "press:cannibal-dreadcentral"
+      ]
+    },
+    {
+      "id": "work:xr-story",
+      "title": "XR-Story — communauté XR",
+      "type": "community",
+      "client": "XR-Story",
+      "brand": "XR-Story",
+      "role": "Founder & host",
+      "start": "2018",
+      "location": "Shanghai · en ligne",
+      "featured": false,
+      "links": [
+        {
+          "type": "press",
+          "title": "The Ghost Howls — retour sur un événement XR-Story",
+          "url": "https://skarredghost.com/2018/12/21/11-cool-suggestions-to-follow-if-you-have-to-attend-or-speak-at-a-vr-event/"
+        }
+      ],
+      "press_ids": [
+        "press:xr-story-skarredghost-suggestions"
+      ]
+    },
+    {
+      "id": "work:podcasts",
+      "title": "Podcasts (agrégat)",
+      "type": "podcast",
+      "client": "Divers",
+      "brand": "Podcasts",
+      "role": "Invité / co-animateur",
+      "start": "2019",
+      "end": "2024",
+      "location": "Shanghai · Los Angeles · en ligne",
+      "featured": false,
+      "links": [
+        {
+          "type": "official",
+          "title": "China Paradigm ép. 90 — transcription Daxue Consulting",
+          "url": "https://daxueconsulting.com/podcasttranscript-vr-industry-bringing-new-revolution-china/"
+        },
+        {
+          "type": "official",
+          "title": "China Paradigm ép. 90 — SoundCloud (lien du dossier O-1)",
+          "url": "https://soundcloud.com/china-paradigms-daxue/90-fast-forward-to-the-future-of-xr-ar-vr-av-and-their-china-challenge"
+        },
+        {
+          "type": "official",
+          "title": "XR Rom Podcast — YouTube (lien du dossier O-1)",
+          "url": "https://youtu.be/fonUus2c-2o"
+        }
+      ],
+      "press_ids": [
+        "press:china-paradigm-90-soundcloud",
+        "press:china-paradigm-immersive-video",
+        "press:xr-rom-podcast",
+        "press:china-paradigm-crowsnest-repost"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "event:techcrunch",
+      "title": "TechCrunch Disrupt",
+      "type": "conference",
+      "start": "2015"
+    },
+    {
+      "id": "event:sif-2019",
+      "title": "SIF 2019 (Sandbox Immersive Festival)",
+      "type": "festival",
+      "start": "2019-06-24",
+      "city": "Qingdao",
+      "work_ids": [
+        "work:talks-speaking"
+      ]
+    },
+    {
+      "id": "event:itcm-china",
+      "title": "ITCM China",
+      "type": "conference",
+      "city": "Chine"
+    },
+    {
+      "id": "event:belwest-producers-network-2023-03",
+      "title": "Belwest Producers Network — Europeans in Hollywood",
+      "type": "event",
+      "start": "2023-03-10",
+      "city": "Los Angeles",
+      "role": "Organisateur & modérateur (Directeur Entertainment, Belwest) — 1er événement de la Entertainment Community"
+    },
+    {
+      "id": "event:frenchfounders-beverly-hills-2022-11",
+      "title": "FrenchFounders Beverly Hills — interview de Mathieu Nouzareth (CEO USA, The Sandbox)",
+      "type": "event",
+      "start": "2022-11-15",
+      "city": "Beverly Hills",
+      "role": "Interviewer",
+      "work_ids": [
+        "work:talks-speaking"
+      ]
+    },
+    {
+      "id": "event:stereopsia-2022-jury",
+      "title": "Stereopsia 2022 — Belgique",
+      "type": "event",
+      "start": "2022-10-25",
+      "city": "Belgique",
+      "role": "Membre du jury (awards) + jury des pitch competitions"
+    },
+    {
+      "id": "event:vrcore-awards-2019-11",
+      "title": "VRCore Awards 2019 — Shanghai",
+      "type": "event",
+      "start": "2019-11-07",
+      "city": "Shanghai",
+      "role": "Invité à parler",
+      "work_ids": [
+        "work:talks-speaking"
+      ]
+    },
+    {
+      "id": "event:startup-wise-guys-mentor-2023",
+      "title": "Startup Wise Guys XR — mentor du 2e programme",
+      "type": "event",
+      "start": "2023-01-04",
+      "role": "Mentor"
+    },
+    {
+      "id": "event:gamesbeat-2022",
+      "title": "GamesBeat Summit 2022 — avec Maria Consuelo Gonima",
+      "type": "event",
+      "start": "2022-04-26",
+      "role": "Participant / panel",
+      "work_ids": [
+        "work:talks-speaking"
+      ]
+    },
+    {
+      "id": "event:nft-music-conference-2021-09",
+      "title": "Conférence NFT for Music (Legal Hackers Paris / French Cluster)",
+      "type": "event",
+      "start": "2021-09-02",
+      "city": "Paris",
+      "role": "Modérateur",
+      "work_ids": [
+        "work:talks-speaking"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "person:eric-jan-van-haastrecht",
+      "name": "Eric Jan van Haastrecht",
+      "role": "General Manager",
+      "org": "Golden Tulip Shanghai Rainbow Hotel"
+    },
+    {
+      "id": "person:joao-inada",
+      "name": "Joao Inada",
+      "role": "director",
+      "org": "unknown"
+    }
+  ],
+  "media": [
+    {
+      "id": "media:immersia-platform-cover-immersia-hero",
+      "kind": "cover",
+      "dims": "1536x1024",
+      "role": "cover",
+      "credit": "getimmersia.com",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-cover-immersia-nyc-grand-central-photo",
+      "kind": "cover",
+      "dims": "1800x2250",
+      "role": "secondary",
+      "credit": "getimmersia.com",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform",
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-cover-immersia-nyc-glasses-film",
+      "kind": "cover",
+      "dims": "1280x714",
+      "role": "secondary",
+      "credit": "getimmersia.com",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-home-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-home",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-home-full",
+      "kind": "screenshot",
+      "dims": "1440x4168",
+      "role": "web-home-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-how-it-works-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-how-it-works",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-how-it-works-full",
+      "kind": "screenshot",
+      "dims": "1440x2350",
+      "role": "web-how-it-works-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-pricing-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-pricing",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-pricing-full",
+      "kind": "screenshot",
+      "dims": "1440x3162",
+      "role": "web-pricing-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-features-smart-glasses-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-smart-glasses",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-features-smart-glasses-full",
+      "kind": "screenshot",
+      "dims": "1440x4339",
+      "role": "web-smart-glasses-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-features-ai-translation-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-ai-translation",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-features-ai-translation-full",
+      "kind": "screenshot",
+      "dims": "1440x3581",
+      "role": "web-ai-translation-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-case-studies-crowsnest-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-case-studies",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-case-studies-crowsnest-full",
+      "kind": "screenshot",
+      "dims": "1440x3254",
+      "role": "web-case-studies-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-about-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-about",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-about-full",
+      "kind": "screenshot",
+      "dims": "1440x2320",
+      "role": "web-about-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-demo-new-york-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-demo",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-demo-new-york-full",
+      "kind": "screenshot",
+      "dims": "1440x3324",
+      "role": "web-demo-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-app-join",
+      "kind": "screenshot",
+      "dims": "780x1688",
+      "role": "app-join",
+      "credit": "capture Playwright mobile 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-app-signin",
+      "kind": "screenshot",
+      "dims": "780x1688",
+      "role": "app-signin",
+      "credit": "capture Playwright mobile 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-play-screenshot-1",
+      "kind": "screenshot",
+      "dims": "1080x1920",
+      "role": "play-store-1",
+      "credit": "Google Play (capture officielle)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-play-screenshot-2",
+      "kind": "screenshot",
+      "dims": "1080x1920",
+      "role": "play-store-2",
+      "credit": "Google Play (capture officielle)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-play-screenshot-3",
+      "kind": "screenshot",
+      "dims": "1080x1920",
+      "role": "play-store-3",
+      "credit": "Google Play (capture officielle)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-play-screenshot-4",
+      "kind": "screenshot",
+      "dims": "1600x1000",
+      "role": "play-store-4",
+      "credit": "Google Play (capture officielle)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-screenshot-play-screenshot-5",
+      "kind": "screenshot",
+      "dims": "1600x1000",
+      "role": "play-store-5",
+      "credit": "Google Play (capture officielle)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-logo-immersia-icon-1024",
+      "kind": "logo",
+      "dims": "1024x1024",
+      "role": "logo",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-cover-hero-home",
+      "kind": "cover",
+      "dims": "1024x1024",
+      "role": "hero",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-cover-hero-about",
+      "kind": "cover",
+      "dims": "1024x1024",
+      "role": "hero",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-cover-teaser-concept-palace-theater",
+      "kind": "cover",
+      "dims": "1024x1024",
+      "role": "concept",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-chinese-tiger-business-character-portrait",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-french-gallic-rooster-character-portrait",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-golden-eagle-tech-vlogger-smart-glasses",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-golden-eagle-travel-photographer-canyon-sunset",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-immersia-british-shorthair-cat-staff-tablet",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-korean-magpie-character-portrait",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-mexican-axolotl-character-portrait",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-russian-bear-character-portrait",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-spanish-bull-character-portrait",
+      "kind": "graphic",
+      "role": "characters",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-animal-characters-group-guided-city-tour",
+      "kind": "graphic",
+      "role": "scenes",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-animal-characters-harmony-peace-resolution",
+      "kind": "graphic",
+      "role": "scenes",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-animal-characters-magic-synchronization-scene",
+      "kind": "graphic",
+      "role": "scenes",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:immersia-platform-graphic-urban-jungle-tiger-eagle-cat-shibuya-crossing",
+      "kind": "graphic",
+      "role": "scenes",
+      "credit": "Assets immersia-platform (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-cover-clt-smart-glasses-grand-central",
+      "kind": "cover",
+      "dims": "1200x800",
+      "role": "cover",
+      "credit": "citylayertours.com",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-home-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-home",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-home-full",
+      "kind": "screenshot",
+      "dims": "1440x10687",
+      "role": "web-home-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-tour-nyc-smart-glasses-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-tour-nyc",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-tour-nyc-smart-glasses-full",
+      "kind": "screenshot",
+      "dims": "1440x19076",
+      "role": "web-tour-nyc-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-tours-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-tours",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-tours-full",
+      "kind": "screenshot",
+      "dims": "1440x5567",
+      "role": "web-tours-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-about-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-about",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-about-full",
+      "kind": "screenshot",
+      "dims": "1440x4254",
+      "role": "web-about-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-new-york-hero",
+      "kind": "screenshot",
+      "dims": "1440x900",
+      "role": "web-new-york",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-screenshot-new-york-full",
+      "kind": "screenshot",
+      "dims": "1440x3198",
+      "role": "web-new-york-full",
+      "credit": "capture Playwright 2026-12-31",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-logo-city-layer-tours-logo-nobg",
+      "kind": "logo",
+      "role": "logo",
+      "credit": "Assets city-layer-tours (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-logo-logo-city-layer",
+      "kind": "logo",
+      "role": "logo",
+      "credit": "Assets city-layer-tours (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "media:city-layer-tours-logo-glasses-icon-master-1080",
+      "kind": "logo",
+      "dims": "1080x1080",
+      "role": "icon",
+      "credit": "Assets city-layer-tours (propre)",
+      "rights": "own",
+      "publish": "ready",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    }
+  ],
+  "press": [
+    {
+      "id": "press:labbrand-leading-vr-agency",
+      "date": "2016-05-05",
+      "type": "press_article",
+      "outlet": "Labbrand",
+      "title": "Labbrand hosts event on applications of Virtual Reality (Crow's Nest = leading VR agency in China)",
+      "url": "https://labbrand.com/news/lab-news/labbrand-develops-brand-strategy-and-chinese-brand-identities-for-thomas-cook-group-and-its-brands.html",
+      "language": "en",
+      "work_ids": [
+        "work:talks-speaking"
+      ]
+    },
+    {
+      "id": "press:immersia-casestudies-crowsnest",
+      "date": "2026",
+      "type": "feature",
+      "outlet": "Immersia — getimmersia.com (officiel)",
+      "title": "CrowsNest XR — VR Productions 2015–2021 (index des 16 cas)",
+      "url": "https://getimmersia.com/case-studies/crowsnest-xr",
+      "language": "en",
+      "work_ids": [
+        "work:peugeot-citroen-innovation",
+        "work:thomas-cook-thailand",
+        "work:thomas-cook-bhutan",
+        "work:panda",
+        "work:ride-with-the-drift-king",
+        "work:drift-king-legend",
+        "work:miele",
+        "work:milliken-boundaries",
+        "work:club-med-yabuli",
+        "work:metro-20th-anniversary",
+        "work:cache-cache",
+        "work:fuzhou",
+        "work:mei-com",
+        "work:hyatt-romance",
+        "work:under-the-skin",
+        "work:anna"
+      ]
+    },
+    {
+      "id": "press:casestudy-drift-king-legend",
+      "date": "2018",
+      "type": "feature",
+      "outlet": "Immersia (officiel)",
+      "title": "The Drift King: A Legend Is Born — case study",
+      "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born",
+      "language": "en",
+      "work_ids": [
+        "work:drift-king-legend"
+      ]
+    },
+    {
+      "id": "press:casestudy-ride-drift-king",
+      "date": "2017",
+      "type": "feature",
+      "outlet": "Immersia (officiel)",
+      "title": "Ride with the Drift King 360° VR — case study",
+      "url": "https://getimmersia.com/case-studies/drift-king-ride-360",
+      "language": "en",
+      "work_ids": [
+        "work:ride-with-the-drift-king"
+      ]
+    },
+    {
+      "id": "press:casestudy-boundaries-milliken",
+      "date": "2019",
+      "type": "feature",
+      "outlet": "Immersia (officiel)",
+      "title": "Boundaries VR — Milliken (case study)",
+      "url": "https://getimmersia.com/case-studies/boundaries-milliken",
+      "language": "en",
+      "work_ids": [
+        "work:milliken-boundaries"
+      ]
+    },
+    {
+      "id": "press:casestudy-anna",
+      "date": "2020",
+      "type": "feature",
+      "outlet": "Immersia (officiel)",
+      "title": "Anna — the virtual concierge (case study)",
+      "url": "https://getimmersia.com/case-studies/anna-virtual-concierge",
+      "language": "en",
+      "work_ids": [
+        "work:anna"
+      ]
+    },
+    {
+      "id": "press:logitech-jp-press-ride-drift-king",
+      "date": "2017-10-19",
+      "type": "press_article",
+      "outlet": "Logitech Japan (press.logicool.co.jp)",
+      "title": "「Ride with the Drift King」— communiqué officiel Logitech G × Keiichi Tsuchiya",
+      "url": "https://press.logicool.co.jp/ja-jp/YuanreshingudoraibadorihutokingudorikinkotoTuWuGuiShitokoraboreshiyondorikinnoZhuShouXiniChengtsuteiruyounaTiYangadekiruvrDongHuaride-with-the-drift-kingwoGongKai",
+      "language": "ja",
+      "work_ids": [
+        "work:ride-with-the-drift-king"
+      ]
+    },
+    {
+      "id": "press:ispr-anna-hospitality",
+      "date": "2020-12-23",
+      "type": "blog_post",
+      "outlet": "ISPR (International Society for Presence Research)",
+      "title": "CrowsNest XR's virtual concierge Anna is the future of hospitality",
+      "url": "https://ispr.info/2020-12-23/crowsnest-xrs-virtual-concierge-anna-is-the-future-of-hospitality/",
+      "language": "en",
+      "work_ids": [
+        "work:anna"
+      ]
+    },
+    {
+      "id": "press:citylayertours-reviews",
+      "date": "2026-12-03",
+      "type": "feature",
+      "outlet": "City Layer Tours (officiel)",
+      "title": "Reviews — NYC smart glasses movie tour (4.8/5, 107 avis Viator/TripAdvisor/Google)",
+      "url": "https://citylayertours.com/reviews",
+      "language": "en",
+      "work_ids": [
+        "work:city-layer-tours"
+      ]
+    },
+    {
+      "id": "press:immersia-meta-quest",
+      "date": "2026",
+      "type": "sales_listing",
+      "outlet": "Meta Quest Store",
+      "title": "Immersia — fiche store (Events · Travel & exploration)",
+      "url": "https://www.meta.com/experiences/immersia/4505461089771613/",
+      "language": "en",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "press:immersia-google-play",
+      "date": "2026",
+      "type": "sales_listing",
+      "outlet": "Google Play",
+      "title": "Immersia — fiche store Android",
+      "url": "https://play.google.com/store/apps/details?id=com.getimmersia.app",
+      "language": "en",
+      "work_ids": [
+        "work:immersia-platform"
+      ]
+    },
+    {
+      "id": "press:eloi-gerard-linkedin",
+      "type": "database_profile",
+      "outlet": "LinkedIn",
+      "title": "Eloi Gerard — profil (Founder @ Immersia, Creative Technologist)",
+      "url": "https://www.linkedin.com/in/eloigerard",
+      "language": "en",
+      "work_ids": [
+        "work:immersia-platform",
+        "work:city-layer-tours",
+        "work:andys-world",
+        "work:ride-with-the-drift-king"
+      ]
+    },
+    {
+      "id": "press:eloi-gerard-entreprendre-2021",
+      "date": "2021-06-18",
+      "type": "interview",
+      "outlet": "Entreprendre.fr",
+      "title": "Je start-up mon rêve : Eloi Gerard, entrepreneur belge à Shanghai",
+      "url": "https://www.entreprendre.fr/article/international/2021/06/18/4767/je-start-up-mon-reve-eloi-gerard-entrepreneur-belge-a-shanghai/",
+      "language": "fr",
+      "work_ids": [
+        "work:anna"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "testimonial:joao-inada-under-the-skin",
+      "person_id": "person:joao-inada",
+      "role": "Réalisateur",
+      "org": "Coqueirão Pictures",
+      "quote": "There are few producers today as well versed in virtual reality production.",
+      "language": "en",
+      "work_ids": [
+        "work:under-the-skin"
+      ],
+      "kind": "press"
+    },
+    {
+      "id": "testimonial:eric-vanhaastrecht-anna",
+      "person_id": "person:eric-jan-van-haastrecht",
+      "role": "General Manager",
+      "org": "Golden Tulip Shanghai Rainbow Hotel",
+      "quote": "We are proud to be one of the first hotels using Anna as an upgraded service. It is a fantastic combination of delivering information instantly and with 100% accuracy, eliminating service failures that usually take place with human interaction. We are convinced that this is the way moving forward in meeting the guest's needs and delivering a consistent high level of service.",
+      "date": "2020",
+      "language": "en",
+      "work_ids": [
+        "work:anna"
+      ],
+      "kind": "press"
+    },
+    {
+      "id": "testimonial:clt-review-eloi-guide",
+      "role": "Client City Layer Tours",
+      "org": "TripAdvisor / Viator",
+      "quote": "Eloi is a wonderful guide - full of knowledge, energy, humour, and great stories! I really enjoyed the tour and would recommend it to anyone visiting NYC.",
+      "date": "2026-12-03",
+      "language": "en",
+      "work_ids": [
+        "work:city-layer-tours"
+      ],
+      "kind": "review"
+    }
+  ],
+  "positions": [
+    {
+      "id": "position:end-entertainment",
+      "name": "END Entertainment",
+      "position": "Founder",
+      "startDate": "2021-05",
+      "location": "Los Angeles · New York"
+    },
+    {
+      "id": "position:crowsnest-xr",
+      "name": "CrowsNest XR",
+      "position": "Co-founder, Creative Technologist & Executive Producer",
+      "startDate": "2015",
+      "endDate": "2021",
+      "location": "Shanghai"
+    },
+    {
+      "id": "position:happy-finish",
+      "name": "Happy Finish",
+      "position": "Chief Operating Officer, APAC",
+      "startDate": "2015-03",
+      "endDate": "2015-08",
+      "location": "Shanghai"
+    },
+    {
+      "id": "position:made-in-my-street",
+      "name": "Made in My Street",
+      "position": "Founder",
+      "startDate": "2014-05",
+      "endDate": "2015-03",
+      "location": "Hong Kong"
+    },
+    {
+      "id": "position:must-ltd",
+      "name": "Must Ltd",
+      "position": "COO, then Interim CEO",
+      "startDate": "2012-05",
+      "endDate": "2014-03",
+      "location": "Shanghai"
+    },
+    {
+      "id": "position:plot-point-prod",
+      "name": "Plot Point Prod.",
+      "position": "Founder & Executive Producer",
+      "startDate": "2008-10",
+      "endDate": "2012-02",
+      "location": "Brussels"
+    },
+    {
+      "id": "position:accenture",
+      "name": "Accenture",
+      "position": "Consultant",
+      "startDate": "2008-04",
+      "endDate": "2008-09",
+      "location": "Brussels"
+    },
+    {
+      "id": "position:deloitte",
+      "name": "Deloitte",
+      "position": "Consultant — IT & Human Capital",
+      "startDate": "2004-11",
+      "endDate": "2008-03",
+      "location": "Brussels"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill:creative-technology",
+      "name": "Creative technology",
+      "keywords": [
+        "Creative coding (Python, TypeScript, WebGL)",
+        "three.js",
+        "Unity",
+        "Unreal Engine",
+        "WebXR",
+        "VR/AR",
+        "Smart glasses",
+        "Real-time 3D",
+        "360 video",
+        "Projection mapping",
+        "3D scanning"
+      ]
+    },
+    {
+      "id": "skill:ai-product",
+      "name": "AI & product",
+      "keywords": [
+        "Generative AI",
+        "GenAI APIs",
+        "Generative prototyping",
+        "AI agents",
+        "Speech & AI translation",
+        "Product strategy",
+        "Roadmapping",
+        "Rapid prototyping",
+        "Go-to-market"
+      ]
+    },
+    {
+      "id": "skill:leadership-international",
+      "name": "Leadership & international",
+      "keywords": [
+        "Cross-functional team leadership",
+        "Cross-border program delivery",
+        "International market entry (China, APAC, Europe, US)",
+        "Vendor & partner management",
+        "Brand experience",
+        "Pitch & presentation tooling (Keynote, PowerPoint, Google Slides)"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "education:universite-de-namur",
+      "institution": "Université de Namur",
+      "area": "Business Administration and Management",
+      "studyType": "Master of Arts",
+      "startDate": "2002",
+      "endDate": "2004"
+    },
+    {
+      "id": "education:uclouvain-saint-louis-bruxelles-universite-saint-louis",
+      "institution": "UCLouvain Saint-Louis Bruxelles (Université Saint-Louis)",
+      "area": "Economics",
+      "studyType": "Bachelor of Arts",
+      "startDate": "2000",
+      "endDate": "2002"
+    },
+    {
+      "id": "education:insas",
+      "institution": "INSAS",
+      "area": "Sound engineering (attended, never completed)",
+      "studyType": "none — no degree"
+    },
+    {
+      "id": "education:the-groundlings-theatre-school-los-angeles",
+      "institution": "The Groundlings Theatre & School, Los Angeles",
+      "area": "Improv Workshop A — improvisational comedy",
+      "studyType": "Workshop",
+      "endDate": "2025-06"
+    }
+  ],
+  "awards": [
+    {
+      "id": "award:best-experience-design-fivars-los-angeles-2021-a",
+      "text": "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)"
+    },
+    {
+      "id": "award:under-the-skin-selected-sxsw-2021-and-idfa-docla",
+      "text": "Under the Skin — selected SXSW 2021 and IDFA DocLab"
+    },
+    {
+      "id": "award:best-vr-travel-documentary-golden-duo-awards-201",
+      "text": "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, Thomas Cook)"
+    },
+    {
+      "id": "award:fuzhou-museum-installation-3rd-prize-golden-duo-",
+      "text": "Fuzhou Museum installation, 3rd Prize, Golden Duo Awards"
+    },
+    {
+      "id": "award:deloitte-internal-best-work-life-balancer-award-",
+      "text": "Deloitte internal Best Work-Life Balancer Award (2005)"
+    }
+  ],
+  "logos": {
+    "citroen": {
+      "name": "Citroën",
+      "svg": "https://simpleicons.org/icons/citroen.svg",
+      "source": "Simple Icons, vérifié 2026-12-31"
+    },
+    "club-med": {
+      "name": "Club Med",
+      "svg": "https://www.clubmed.com/assets/_next/static/icons/04eb65e2f3bb4257667ae75d2857b5bb/ClubMed.svg",
+      "source": "site officiel clubmed.com (fichier icons Next.js, vérifié 2026-12-31), vérifié 2026-12-31"
+    },
+    "peugeot": {
+      "name": "Peugeot",
+      "svg": "https://simpleicons.org/icons/peugeot.svg",
+      "source": "Simple Icons, vérifié 2026-12-31"
+    },
+    "television-academy": {
+      "name": "Television Academy",
+      "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/TelevisionAcademyLogo.svg/500px-TelevisionAcademyLogo.svg.png",
+      "source": "Wikimedia (logo SVG rendu en PNG 500px), vérifié 2026-12-31"
+    },
+    "thomas-cook": {
+      "name": "Thomas Cook",
+      "image": "https://upload.wikimedia.org/wikipedia/en/b/b9/Thomas_Cook_heart_logo.png",
+      "source": "Wikimedia (logo cœur Thomas Cook), vérifié 2026-12-31"
+    },
+    "logitech": {
+      "name": "Logitech",
+      "svg": "https://upload.wikimedia.org/wikipedia/commons/1/17/Logitech_logo.svg",
+      "source": "Wikimedia Commons (logo actuel), vérifié 2026-12-31"
+    },
+    "miele": {
+      "name": "Miele",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Miele_Logo_M_Red_sRGB.svg/960px-Miele_Logo_M_Red_sRGB.svg.png",
+      "source": "Wikimedia (logo SVG rendu en PNG), vérifié 2026-12-31"
+    },
+    "hyatt": {
+      "name": "Hyatt",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hyatt_Logo.svg/500px-Hyatt_Logo.svg.png",
+      "source": "Wikimedia (logo SVG rendu en PNG), vérifié 2026-12-31"
+    }
+  }
+}

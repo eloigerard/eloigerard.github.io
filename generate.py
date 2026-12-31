@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Generate every public artifact from data.json — the single source.
+"""Generate every public artifact from data.json (site layer: design,
+stations, editorial copy) + canon/site.json (factual snapshot of the
+private canon, resolved by canon_ref; see refresh_canon.py).
 Outputs: index.html, profile.json, llms.txt, agent-card.json,
 README-profile.md, sitemap.xml, robots.txt, work/index.html,
 work/immersia/index.html, cv/index.html, profile/index.html (alias),
@@ -12,24 +14,95 @@ import json, html, pathlib
 HERE = pathlib.Path(__file__).parent
 D = json.loads((HERE / "data.json").read_text())
 E = html.escape
+
+# ---------- Canon wiring (v14) ----------
+# Facts live in the private canon (eloigerard/perso, career/build/site.json)
+# and reach this public repo only as the committed, filtered snapshot
+# canon/site.json (see refresh_canon.py). data.json keeps the site layer:
+# design tokens, menu/stations, editorial copy, illustrations, SEO and
+# display wording. Every canon_ref in data.json is resolved here against
+# the snapshot; a missing id fails the build loudly, never silently.
+SNAP = json.loads((HERE / "canon" / "site.json").read_text())
+CANON = {}
+for _section in ("works", "events", "people", "media", "press", "testimonials",
+                 "positions", "skills", "education", "awards"):
+    for _entity in SNAP[_section]:
+        CANON[_entity["id"]] = _entity
+for _key, _logo in SNAP["logos"].items():
+    CANON["logo:" + _key] = _logo
+
+def _collect_refs(o, acc):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k in ("canon_ref", "logo_ref") and isinstance(v, str):
+                acc.add(v)
+            elif k in ("canon_refs", "logo_refs") and isinstance(v, list):
+                acc.update(x for x in v if isinstance(x, str))
+            else:
+                _collect_refs(v, acc)
+    elif isinstance(o, list):
+        for x in o:
+            _collect_refs(x, acc)
+    return acc
+
+_missing = sorted(r for r in _collect_refs(D, set()) if r not in CANON)
+if _missing:
+    raise SystemExit("generate: canon_ref absent from canon/site.json: "
+                     + ", ".join(_missing)
+                     + " (refresh the snapshot: python3 refresh_canon.py)")
+_forbidden = [s for s in ("Puppedy", "ECRU", "AIIB", "46,xx", "US Ghost")
+              if s in json.dumps(SNAP, ensure_ascii=False)]
+if _forbidden:
+    raise SystemExit("generate: forbidden content in canon snapshot: "
+                     + ", ".join(_forbidden))
+
+def _period(entity):
+    start = str(entity.get("start") or entity.get("startDate") or "")[:4]
+    end = entity.get("end") or entity.get("endDate")
+    end = str(end)[:4] if end else None
+    if not end:
+        return f"{start}\u2013present"
+    return start if start == end else f"{start}\u2013{end}"
+
+# Portfolio: period and exact role come from the canon work, not data.json.
+for _project in D["portfolio"]["projects"]:
+    _work = CANON[_project["canon_ref"]]
+    _project["period"] = _period(_work)
+    _project["role"] = _work["role"]
+# Testimonials: the quote is the canon quote, verbatim.
+for _t in D["testimonials"]:
+    _quote = CANON[_t["canon_ref"]]["quote"]
+    if _t.get("quote_sentences"):  # verbatim excerpt, card never scrolls
+        _quote = ". ".join(_quote.split(". ")[:_t["quote_sentences"]]) + "."
+    _t["quote"] = _quote
+# Display lists resolved from their canon references.
+D["recognition"] = [r["display"] for r in D["recognition"]]
+D["talks"] = [t["display"] for t in D["talks"]]
+D["jury_mentoring"] = [j["display"] for j in D["jury_mentoring"]]
+D["clients"] = [c["display"] for c in D["clients"]]
+# Press entries the canon export already carries must not drift from it.
+for _p in D["press"]:
+    if not _p.get("canon_pending_export"):
+        _canon_press = CANON.get(_p["canon_id"])
+        if _canon_press is None or _canon_press["url"] != _p["url"]:
+            raise SystemExit("generate: press entry drifted from canon: "
+                             + _p["canon_id"])
+
 IMG = D["url"] + "eloi.jpg"
 
-# ---------- Analytics (Google Tag Manager) ----------
-# One GTM container shared with the other properties (data.json "analytics").
-# When gtm_id is set, the official snippet is injected on every generated page
-# (head + first child of body); the tags themselves live inside the container.
-GTM = D.get("analytics", {}).get("gtm_id", "")
-_gtm_head = """<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','%s');</script>
-<!-- End Google Tag Manager -->""" % GTM
-_gtm_body = """<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->""" % GTM
+# ---------- Analytics (dedicated GA4, v14) ----------
+# This personal site has its own GA4 property (data.json "analytics").
+# It must never reuse a product property: the previous shared GTM
+# container sent this site's traffic to the City Layer Tours property
+# and loaded a Meta Pixel. gtag.js loads async; one page_view per page
+# load, station navigation emits a sober station_view event, no
+# personal data is sent.
+GA4 = D.get("analytics", {}).get("ga4_id", "")
+_ga_head = """<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','%s');</script>""" % (GA4, GA4)
+_ga_body = ""
+
 DESC = (f"{D['name']} — {D['title']}. {D['headline']} "
         "Brussels, Shanghai, Los Angeles, New York.")
 
@@ -634,6 +707,8 @@ def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
     var pFrom = stations.length > 1 ? from / (stations.length - 1) : 0;
     var pTo = stations.length > 1 ? i / (stations.length - 1) : 0;
     current = i; syncNav(i);
+    if (window.gtag && i !== from) gtag('event', 'station_view',
+      { station: (stations[i].id || '').replace('station-', ''), page_path: location.pathname });
     inS.classList.add('is-entering'); inS.setAttribute('aria-hidden', 'false');
     outS.classList.add('is-leaving'); outS.classList.remove('is-current');
     if (outP) outP.style.transformOrigin = aFrom[0] + '% ' + aFrom[1] + '%';
@@ -1045,8 +1120,8 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
 
 def page_head(title, desc, canonical, prefix, ld_obj, og_type="website", body_class="", next_href="", page="home"):
     ld = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
-    head_gtm = _gtm_head if GTM else ""
-    body_gtm = _gtm_body if GTM else ""
+    head_gtm = _ga_head if GA4 else ""
+    body_gtm = _ga_body if GA4 else ""
     sc = D.get("analytics", {}).get("sc_verification", "")
     body_open = f'<body class="{body_class}">' if body_class else '<body>'
     if body_class.startswith('world') and 'world-solid' not in body_class and BG_SPRITE:
@@ -1171,7 +1246,7 @@ canon = {
 # ---------- A2A Agent Card (v0.3) ----------
 card = {
     "name": "Eloi Gerard",
-    "description": (f"Personal agent endpoint for {D['name']}, {D['title'].lower()}, "
+    "description": (f"Personal agent endpoint for {D['name']}, {D['title']}, "
                     f"based in New York. {D['summary']} This is an automated public "
                     "endpoint, not a live agent, and it does not store, forward or read "
                     "messages — discovery only. " + D["representative"]["role"] +
@@ -1334,6 +1409,20 @@ Disclosure: public — {D['disclosure']['public']} Qualified — {D['disclosure'
     "User-agent: *\nAllow: /\n\n"
     f"# For AI agents: {D['url']}llms.txt, {D['url']}profile.json, MCP {MCP_ENDPOINT}\n"
     f"Sitemap: {D['url']}sitemap.xml\n")
+(HERE / "404.html").write_text(f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — {E(D['name'])}</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/site.css">
+</head><body><main>
+<p class="eyebrow">{E(D['title'])} · New York</p>
+<h1>Page not found</h1>
+<p class="lede">This address does not exist on eloigerard.github.io.</p>
+<p><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/cv/">CV</a> · <a href="/contact/">Contact</a></p>
+</main></body></html>
+""")
+
 
 exp_html = "\n".join(
     f'<li><div class="when">{E(e["period"])}<span>{E(e["place"])}</span></div>'
@@ -1497,19 +1586,19 @@ _cv_periods = [
      [e for e in D["experience"] if e["place"] == "Brussels"]),
 ]
 cv_sections = []
-for _city, _sid, _span, _items in _cv_periods:
+for _n, (_city, _sid, _span, _items) in enumerate(_cv_periods):
     _rows = "\n".join(
         f'<li><div class="when">{E(e["period"])}<span>{E(e["place"])}</span></div>'
         f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(e["detail"].split(". ")[0].rstrip("."))}.</p></div></li>'
         for e in _items)
     cv_sections.append((_city, _sid, f"""
 <p class="eyebrow">CV · positions · {E(_span)}</p>
-<h2 class="station-title">{E(_city)}</h2>
+<{"h1" if _n == 0 else "h2"} class="station-title">{E(_city)}</{"h1" if _n == 0 else "h2"}>
 <ol class="index">{_rows}</ol>""", True, "Positions"))
 cv_sections.append(("Print CV", "print", f"""
 <section class="page-hero page-hero--interior">
 <p class="eyebrow">Curriculum vitae · print</p>
-<h1>{E(D['name'])}</h1>
+<h2 class="station-title">{E(D['name'])}</h2>
 <p class="lede">{E(D['title'])}.</p>
 <p class="place">New York · Brussels, Shanghai, Los Angeles, New York</p>
 <p class="detail">{E(D['languages'])}</p>

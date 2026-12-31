@@ -1,6 +1,8 @@
 {
  "analytics": {
-  "gtm_id": "GTM-KVK3MP8W"
+  "ga4_id": "G-6PGHF6NS15",
+  "ga4_property": "properties/572089381",
+  "note": "Dedicated GA4 property 'Eloi Gerard' for eloigerard.github.io (created 2026-12-31). The shared product GTM container GTM-KVK3MP8W was removed: it sent personal-site traffic to the City Layer Tours property G-SLJ084JS9Q and loaded a Meta Pixel."
  },
  "motion": {
   "view_transitions": true,
@@ -12,12 +14,14 @@
  },
  "affiliations": [
   {
-   "detail": "Voting member, Interactive Media peer group",
-   "name": "Television Academy"
+   "canon_ref": "logo:television-academy",
+   "name": "Television Academy",
+   "detail": "Voting member, Interactive Media peer group"
   },
   {
-   "detail": "Founder (2018), community of 500 XR professionals",
-   "name": "XR-Story"
+   "canon_ref": "work:xr-story",
+   "name": "XR-Story",
+   "detail": "Founder (2018), community of 500 XR professionals"
   }
  ],
  "disclosure": {
@@ -27,86 +31,111 @@
  },
  "education": [
   {
+   "canon_ref": "education:universite-de-namur",
    "name": "Université de Namur",
    "detail": "Master of Arts, Business Administration and Management (2002-2004)"
   },
   {
+   "canon_ref": "education:uclouvain-saint-louis-bruxelles-universite-saint-louis",
    "name": "UCLouvain Saint-Louis Bruxelles",
    "detail": "Bachelor of Arts, Economics (2000-2002)"
   },
   {
+   "canon_ref": "education:insas",
    "name": "INSAS",
    "detail": "Sound engineering at the Brussels film school: attended, never completed, no degree"
   },
   {
+   "canon_ref": "education:the-groundlings-theatre-school-los-angeles",
    "name": "The Groundlings, Los Angeles",
    "detail": "Improv Workshop A, improvisational comedy (2025)"
   }
  ],
  "experience": [
   {
-   "detail": "Live guided-tour platform for co-present group experiences, in development since 2024, field testing since 2025, experimental (0→1). A guide syncs slides, film clips and narration to every guest in real time; smart-glasses early access; an MCP server in production lets an authorized AI assistant list, read, search and edit tours. Android app on Google Play, Meta Horizon app, PWA; iOS in testing. City Layer Tours is the New York field brand inside Immersia.",
-   "period": "2024–present",
+   "canon_ref": "work:immersia-platform",
+   "role": "Founder and creator/designer, Immersia",
    "place": "New York",
-   "role": "Founder and creator/designer, Immersia"
+   "period": "2024–present",
+   "detail": "Live guided-tour platform for co-present group experiences, in development since 2024, field testing since 2025, experimental (0→1). A guide syncs slides, film clips and narration to every guest in real time; smart-glasses early access; an MCP server in production lets an authorized AI assistant list, read, search and edit tours. Android app on Google Play, Meta Horizon app, PWA; iOS in testing. City Layer Tours is the New York field brand inside Immersia."
   },
   {
-   "detail": "Published VR titles on Meta Quest (Pipe Dream Co, Arabian Heroes, Andy's World — Best Experience Design, FIVARS Los Angeles 2021); testing, marketing and storytelling consulting.",
-   "period": "2021–2024",
+   "canon_ref": "position:end-entertainment",
+   "role": "VR publishing and consulting",
    "place": "Los Angeles",
-   "role": "VR publishing and consulting"
+   "period": "2021–2024",
+   "detail": "Published VR titles on Meta Quest (Pipe Dream Co, Arabian Heroes, Andy's World — Best Experience Design, FIVARS Los Angeles 2021); testing, marketing and storytelling consulting."
   },
   {
-   "detail": "Co-founded with Rob Ellis. Immersive studio called by Labbrand in 2016 the leading VR agency in China. Campaigns for Peugeot Citroën, Thomas Cook, Hyatt, Club Med, Miele, Logitech and Milliken. Executive producer of Under the Skin (SXSW 2021, IDFA DocLab). Speaker at TechCrunch Disrupt, Sandbox and VRCORE.",
+   "canon_ref": "position:crowsnest-xr",
+   "role": "Co-founder, Creative Technologist and Executive Producer, CrowsNest XR",
+   "place": "Shanghai",
    "period": "2015–2021",
-   "place": "Shanghai",
-   "role": "Co-founder, Creative Technologist and Executive Producer, CrowsNest XR"
+   "detail": "Co-founded with Rob Ellis. Immersive studio called by Labbrand in 2016 the leading VR agency in China. Campaigns for Peugeot Citroën, Thomas Cook, Hyatt, Club Med, Miele, Logitech and Milliken. Executive producer of Under the Skin (SXSW 2021, IDFA DocLab). Speaker at TechCrunch Disrupt, Sandbox and VRCORE."
   },
   {
-   "detail": "Led the Asia-Pacific expansion of a global immersive-technology studio.",
+   "canon_ref": "position:happy-finish",
+   "role": "Chief Operating Officer APAC, Happy Finish",
+   "place": "Shanghai",
    "period": "2015",
-   "place": "Shanghai",
-   "role": "Chief Operating Officer APAC, Happy Finish"
+   "detail": "Led the Asia-Pacific expansion of a global immersive-technology studio."
   },
   {
-   "detail": "E-commerce venture for 3D-printed products from sustainable materials.",
-   "period": "2014–2015",
+   "canon_ref": "position:made-in-my-street",
+   "role": "Founder, Made in My Street",
    "place": "Hong Kong",
-   "role": "Founder, Made in My Street"
+   "period": "2014–2015",
+   "detail": "E-commerce venture for 3D-printed products from sustainable materials."
   },
   {
-   "detail": "Joined as COO, then Interim CEO for one year, team of 20. Clients included Google, Porsche, Adidas, Hilton, Pepsi and Evisu.",
-   "period": "2012–2014",
+   "canon_ref": "position:must-ltd",
+   "role": "COO, then Interim CEO, Must Ltd",
    "place": "Shanghai",
-   "role": "COO, then Interim CEO, Must Ltd"
+   "period": "2012–2014",
+   "detail": "Joined as COO, then Interim CEO for one year, team of 20. Clients included Google, Porsche, Adidas, Hilton, Pepsi and Evisu."
   },
   {
-   "detail": "Audiovisual and branded-entertainment production; feature Cannibal premiered at Raindance, nominated Best Debut Feature.",
+   "canon_ref": "position:plot-point-prod",
+   "role": "Founder and Executive Producer, Plot Point Prod.",
+   "place": "Brussels",
    "period": "2008–2012",
-   "place": "Brussels",
-   "role": "Founder and Executive Producer, Plot Point Prod."
+   "detail": "Audiovisual and branded-entertainment production; feature Cannibal premiered at Raindance, nominated Best Debut Feature."
   },
   {
-   "detail": "Banking-industry consulting: internet strategies and roadmaps.",
+   "canon_ref": "position:accenture",
+   "role": "Consultant, Accenture",
+   "place": "Brussels",
    "period": "2008",
-   "place": "Brussels",
-   "role": "Consultant, Accenture"
+   "detail": "Banking-industry consulting: internet strategies and roadmaps."
   },
   {
-   "detail": "Project management, strategy and design; collaboration system for Bridgestone Europe (3,000 employees); post-merger SAP Portal integration, team of 10.",
-   "period": "2004–2008",
+   "canon_ref": "position:deloitte",
+   "role": "Consultant IT and Human Capital, Deloitte",
    "place": "Brussels",
-   "role": "Consultant IT and Human Capital, Deloitte"
+   "period": "2004–2008",
+   "detail": "Project management, strategy and design; collaboration system for Bridgestone Europe (3,000 employees); post-merger SAP Portal integration, team of 10."
   }
  ],
  "languages": "French native, English fluent. Mandarin Chinese and Dutch: passive knowledge only.",
  "location": "New York, NY, US",
  "name": "Eloi Gerard",
  "recognition": [
-  "Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)",
-  "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)",
-  "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)",
-  "Fuzhou Museum installation, 3rd Prize, Golden Duo Awards"
+  {
+   "canon_ref": "award:under-the-skin-selected-sxsw-2021-and-idfa-docla",
+   "display": "Under the Skin — SXSW 2021 and IDFA DocLab selection (executive producer)"
+  },
+  {
+   "canon_ref": "award:best-experience-design-fivars-los-angeles-2021-a",
+   "display": "Best Experience Design, FIVARS Los Angeles 2021 (Andy's World)"
+  },
+  {
+   "canon_ref": "award:best-vr-travel-documentary-golden-duo-awards-201",
+   "display": "Best VR Travel Documentary, Golden Duo Awards 2016 (Bhutan, for Thomas Cook)"
+  },
+  {
+   "canon_ref": "award:fuzhou-museum-installation-3rd-prize-golden-duo-",
+   "display": "Fuzhou Museum installation, 3rd Prize, Golden Duo Awards"
+  }
  ],
  "representative": {
   "name": "Muse",
@@ -124,6 +153,9 @@
  ],
  "skills": [
   {
+   "canon_refs": [
+    "skill:ai-product"
+   ],
    "id": "co-present-experiences",
    "name": "Co-present experiences and shared attention",
    "description": "Product and interaction design for people physically together: a human host, a real place, and media anchored to that place. The interface supports the shared moment instead of replacing it.",
@@ -137,6 +169,9 @@
    ]
   },
   {
+   "canon_refs": [
+    "skill:creative-technology"
+   ],
    "id": "smart-glasses-spatial",
    "name": "Smart glasses and spatial interfaces",
    "description": "Glanceable spatial interfaces designed for attention in the real world: what appears, when it disappears, and what the host controls.",
@@ -150,6 +185,9 @@
    ]
   },
   {
+   "canon_refs": [
+    "skill:ai-product"
+   ],
    "id": "ai-agents-mcp",
    "name": "AI agents and agent interfaces",
    "description": "Agent interfaces for live experiences: an authorised AI assistant can operate the product through structured tools, with disclosure levels set by the human.",
@@ -163,6 +201,9 @@
    ]
   },
   {
+   "canon_refs": [
+    "skill:creative-technology"
+   ],
    "id": "creative-technology",
    "name": "Creative technology",
    "description": "Creative coding and prototyping in production, from real-time engines to generative pipelines, delivered with engineers and designers rather than handed over.",
@@ -178,6 +219,10 @@
    ]
   },
   {
+   "canon_refs": [
+    "skill:leadership-international",
+    "skill:ai-product"
+   ],
    "id": "product-international",
    "name": "Product and international delivery",
    "description": "0 to 1 product work across borders: strategy, roadmapping, multicultural teams, clients and vendors in China, APAC, Europe and the US.",
@@ -391,13 +436,15 @@
   "note": "Immersia is the flagship case study and carries the product-design proof. Supporting roles are stated exactly; executive-producer credits are not presented as interface design.",
   "projects": [
    {
+    "canon_ref": "work:immersia-platform",
+    "canon_refs": [
+     "work:city-layer-tours"
+    ],
     "id": "immersia",
     "index": "01",
     "title": "Immersia",
     "subtitle": "A live presence system for guided groups",
-    "period": "2024–present",
     "place": "New York",
-    "role": "Founder and creator/designer",
     "kind": "Product system · smart glasses · AI agents",
     "motif": "rings",
     "summary": "A guide leads people who are physically together. Slides, film clips, narration, live captions and AI translation arrive on every guest's phone — and in smart-glasses early access — at the exact moment and place they belong.",
@@ -461,13 +508,12 @@
     "tier": "flagship"
    },
    {
+    "canon_ref": "work:anna",
     "id": "anna",
     "index": "02",
     "title": "Anna",
     "subtitle": "The virtual concierge",
-    "period": "2020",
     "place": "Shanghai",
-    "role": "Co-founder / product lead",
     "kind": "Virtual agent · WebXR · hospitality",
     "motif": "qr",
     "summary": "After check-in, a hotel guest scans a QR code and Anna appears on their phone — a multilingual AR concierge answering questions about services, upgrades and the neighbourhood.",
@@ -492,13 +538,12 @@
     "tier": "supporting"
    },
    {
+    "canon_ref": "work:thomas-cook-bhutan",
     "id": "bhutan",
     "index": "03",
     "title": "Bhutan: A Kingdom of Happiness",
     "subtitle": "A country you cannot visit, in 360°",
-    "period": "2016",
     "place": "Bhutan",
-    "role": "Executive producer",
     "kind": "360° documentary · Thomas Cook",
     "motif": "contours",
     "summary": "A travel documentary shot entirely in 360° in Bhutan — a country that strictly limits access and filming — for Thomas Cook. Directed by Robert Ellis.",
@@ -522,13 +567,12 @@
     }
    },
    {
+    "canon_ref": "work:drift-king-legend",
     "id": "drift-king",
     "index": "04",
     "title": "The Drift King: A Legend Is Born",
     "subtitle": "A brand film people actually watched",
-    "period": "2018",
     "place": "Karuizawa, Japan",
-    "role": "Executive producer",
     "kind": "Brand film · Logitech G",
     "motif": "track",
     "summary": "Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa and directed by Robert Ellis. The second phase of a campaign that began in 360° in 2017.",
@@ -556,13 +600,12 @@
     }
    },
    {
+    "canon_ref": "work:under-the-skin",
     "id": "under-the-skin",
     "index": "05",
     "title": "Under the Skin",
     "subtitle": "Documentary VR, Rio de Janeiro",
-    "period": "2020–2021",
     "place": "Rio de Janeiro",
-    "role": "Executive producer & creative consultant",
     "kind": "Documentary VR",
     "motif": "waves",
     "summary": "A VR documentary directed by João Inada, shot in Rio de Janeiro. World premiere at IDFA DocLab; selected for SXSW Virtual Cinema.",
@@ -738,7 +781,8 @@
    "kind": "Podcast interview",
    "url": "https://soundcloud.com/china-paradigms-daxue/90-fast-forward-to-the-future-of-xr-ar-vr-av-and-their-china-challenge",
    "text": "A long interview on China's XR ecosystem and immersive content for brands, recorded in Shanghai.",
-   "canon_id": "press:china-paradigm-90-soundcloud"
+   "canon_id": "press:china-paradigm-90-soundcloud",
+   "canon_pending_export": true
   },
   {
    "group": "Interviews and podcasts",
@@ -748,7 +792,8 @@
    "kind": "Podcast interview",
    "url": "https://youtu.be/fonUus2c-2o",
    "text": "Guest on an Indian AR/VR podcast, on the Shanghai XR scene.",
-   "canon_id": "press:xr-roam-podcast"
+   "canon_id": "press:xr-roam-podcast",
+   "canon_pending_export": true
   },
   {
    "group": "Interviews and podcasts",
@@ -758,7 +803,8 @@
    "kind": "TV interview",
    "url": "https://francais.cgtn.com/n/BfJEA-BEA-FAA/EAFfIA/index.html",
    "text": "Interview on Chinese national television in French, about Anna and XR in China.",
-   "canon_id": "press:cgtn-francais-anna"
+   "canon_id": "press:cgtn-francais-anna",
+   "canon_pending_export": true
   },
   {
    "group": "Interviews and podcasts",
@@ -768,7 +814,8 @@
    "kind": "Video interview",
    "url": "https://youtu.be/M2ZD0znZ4z4",
    "text": "Plateau interview at Cannes, with the Cannibal poster on the Carlton.",
-   "canon_id": "press:cannes-interview-video"
+   "canon_id": "press:cannes-interview-video",
+   "canon_pending_export": true
   },
   {
    "group": "Coverage by work",
@@ -778,7 +825,8 @@
    "kind": "Article",
    "url": "https://news.nweon.com/79876",
    "text": "Korean XR coverage of Anna, the virtual concierge.",
-   "canon_id": "press:nweon-anna-ar"
+   "canon_id": "press:nweon-anna-ar",
+   "canon_pending_export": true
   },
   {
    "group": "Coverage by work",
@@ -788,7 +836,8 @@
    "kind": "Article",
    "url": "https://skarredghost.com/2020-12-22/crowsnests-anna-ar-hospitality-hotels/",
    "text": "Antony Vitillo on Anna and AR hospitality.",
-   "canon_id": "press:skarredghost-anna-hotels"
+   "canon_id": "press:skarredghost-anna-hotels",
+   "canon_pending_export": true
   },
   {
    "group": "Coverage by work",
@@ -798,7 +847,8 @@
    "kind": "Event report",
    "url": "https://game.watch.impress.co.jp/docs/news/1091595.html",
    "text": "Japanese coverage of the Logitech G Drift King event.",
-   "canon_id": "press:game-watch-impress-drift-king-event"
+   "canon_id": "press:game-watch-impress-drift-king-event",
+   "canon_pending_export": true
   },
   {
    "group": "Coverage by work",
@@ -808,7 +858,8 @@
    "kind": "Festival selection",
    "url": "https://www.idfa.nl/en/film/6f6cf0e9-5953-4ad5-a230-15c1853ec712/under-the-skin",
    "text": "IDFA DocLab selection for the VR documentary, executive producer.",
-   "canon_id": "press:under-the-skin-idfa"
+   "canon_id": "press:under-the-skin-idfa",
+   "canon_pending_export": true
   },
   {
    "group": "Coverage by work",
@@ -818,7 +869,8 @@
    "kind": "Article",
    "url": "http://www.lalibre.be/regions/brabant/cannibal-en-terres-castelbrainoises-51b8ad79e4b0de6db9b777db",
    "text": "Belgian press on the Cannibal shoot, Plot Point era.",
-   "canon_id": "press:cannibal-la-libre"
+   "canon_id": "press:cannibal-la-libre",
+   "canon_pending_export": true
   }
  ],
  "background": {
@@ -1246,38 +1298,78 @@
   "I design for the host and the group first. The device comes last, and it earns its place only if the shared moment gets stronger."
  ],
  "jury_mentoring": [
-  "Jury member, Stereopsia Awards competition and pitch jury, Belgium (2022)",
-  "Mentor and jury member, Startup Wise Guys XR programs (2022-2025)",
-  "Jury member and mentor, USC Games Summer Bridge (2021)",
-  "Mentor and master class, European Creators Lab; mentor, XR4Heritage; jury, XR4Europe",
-  "Led the VR section of La French Tech in Shanghai for several years"
+  {
+   "canon_ref": "event:stereopsia-2022-jury",
+   "display": "Jury member, Stereopsia Awards competition and pitch jury, Belgium (2022)"
+  },
+  {
+   "canon_ref": "event:startup-wise-guys-mentor-2023",
+   "display": "Mentor and jury member, Startup Wise Guys XR programs (2022-2025)"
+  },
+  {
+   "display": "Jury member and mentor, USC Games Summer Bridge (2021)",
+   "editorial_only": true
+  },
+  {
+   "display": "Mentor and master class, European Creators Lab; mentor, XR4Heritage; jury, XR4Europe",
+   "editorial_only": true
+  },
+  {
+   "display": "Led the VR section of La French Tech in Shanghai for several years",
+   "editorial_only": true
+  }
  ],
  "testimonials": [
   {
-   "quote": "There are few producers today as well versed in virtual reality production.",
+   "canon_ref": "testimonial:joao-inada-under-the-skin",
    "author": "João Inada, director of Under the Skin",
    "url": "https://getimmersia.com/case-studies/under-the-skin-vr"
   },
   {
-   "quote": "We are proud to be one of the first hotels using Anna as an upgraded service, delivering information instantly and with 100% accuracy.",
+   "canon_ref": "testimonial:eric-vanhaastrecht-anna",
    "author": "Eric Jan van Haastrecht, General Manager, Golden Tulip Shanghai Rainbow Hotel (2020)",
-   "url": "https://getimmersia.com/case-studies/anna-virtual-concierge"
+   "url": "https://getimmersia.com/case-studies/anna-virtual-concierge",
+   "quote_sentences": 1
   },
   {
-   "quote": "Eloi is a wonderful guide, full of knowledge, energy, humour, and great stories! I really enjoyed the tour and would recommend it to anyone visiting NYC.",
+   "canon_ref": "testimonial:clt-review-eloi-guide",
    "author": "City Layer Tours guest review, TripAdvisor / Viator (3 December 2026)",
    "url": "https://citylayertours.com/reviews"
   }
  ],
  "talks": [
-  "TechCrunch Disrupt, Shanghai (2015): VR/AR summit panel",
-  "Sandbox Immersive Festival, Qingdao (2019): panel moderator",
-  "VRCORE Awards, Shanghai (2019): invited speaker",
-  "ITCM China (2019): innovation themes in travel technology",
-  "NFT for Music, Paris (2021): moderator",
-  "GamesBeat Summit (2022): participant and panel",
-  "Belwest Producers Network, Los Angeles (2023): organiser and moderator",
-  "FrenchFounders, Beverly Hills (2022): interviewer"
+  {
+   "canon_ref": "event:techcrunch",
+   "display": "TechCrunch Disrupt, Shanghai (2015): VR/AR summit panel"
+  },
+  {
+   "canon_ref": "event:sif-2019",
+   "display": "Sandbox Immersive Festival, Qingdao (2019): panel moderator"
+  },
+  {
+   "canon_ref": "event:vrcore-awards-2019-11",
+   "display": "VRCORE Awards, Shanghai (2019): invited speaker"
+  },
+  {
+   "canon_ref": "event:itcm-china",
+   "display": "ITCM China (2019): innovation themes in travel technology"
+  },
+  {
+   "canon_ref": "event:nft-music-conference-2021-09",
+   "display": "NFT for Music, Paris (2021): moderator"
+  },
+  {
+   "canon_ref": "event:gamesbeat-2022",
+   "display": "GamesBeat Summit (2022): participant and panel"
+  },
+  {
+   "canon_ref": "event:belwest-producers-network-2023-03",
+   "display": "Belwest Producers Network, Los Angeles (2023): organiser and moderator"
+  },
+  {
+   "canon_ref": "event:frenchfounders-beverly-hills-2022-11",
+   "display": "FrenchFounders, Beverly Hills (2022): interviewer"
+  }
  ],
  "archive": [
   {
@@ -1287,81 +1379,97 @@
    "note": "The 16 CrowsNest XR case studies. Executive producer unless stated. Hyatt and Milliken live here, in the archive, below the five selected projects.",
    "items": [
     {
+     "canon_ref": "work:anna",
      "title": "Anna, virtual concierge",
      "meta": "Golden Tulip / Jin Jiang, 2020",
      "url": "https://getimmersia.com/case-studies/anna-virtual-concierge"
     },
     {
+     "canon_ref": "work:thomas-cook-bhutan",
      "title": "Bhutan: A Kingdom of Happiness",
      "meta": "Thomas Cook, 2016",
      "url": "https://getimmersia.com/case-studies/bhutan-vr-documentary"
     },
     {
+     "canon_ref": "work:milliken-boundaries",
      "title": "Boundaries",
      "meta": "Milliken, 2019",
      "url": "https://getimmersia.com/case-studies/boundaries-milliken"
     },
     {
+     "canon_ref": "work:hyatt-romance",
      "title": "Romance, Hyatt Weddings VR",
      "meta": "Hyatt, 2017",
      "url": "https://getimmersia.com/case-studies/hyatt-romance-vr"
     },
     {
+     "canon_ref": "work:drift-king-legend",
      "title": "The Drift King: A Legend Is Born",
      "meta": "Logitech G, 2018",
      "url": "https://getimmersia.com/case-studies/drift-king-a-legend-is-born"
     },
     {
+     "canon_ref": "work:ride-with-the-drift-king",
      "title": "Ride with the Drift King 360",
      "meta": "Logitech G, 2017",
      "url": "https://getimmersia.com/case-studies/drift-king-ride-360"
     },
     {
+     "canon_ref": "work:under-the-skin",
      "title": "Under the Skin",
      "meta": "VR documentary, 2018-2021",
      "url": "https://getimmersia.com/case-studies/under-the-skin-vr"
     },
     {
+     "canon_ref": "work:fuzhou",
      "title": "Fuzhou: A Travel Through Time",
      "meta": "Fuzhou Museum, 2016",
      "url": "https://getimmersia.com/case-studies/fuzhou-museum-vr"
     },
     {
+     "canon_ref": "work:thomas-cook-thailand",
      "title": "Visit Thailand",
      "meta": "Thomas Cook, 2015",
      "url": "https://getimmersia.com/case-studies/thomas-cook-visit-thailand"
     },
     {
+     "canon_ref": "work:panda",
      "title": "Panda, 360 comedy",
      "meta": "Thomas Cook, 2016",
      "url": "https://getimmersia.com/case-studies/panda-360-vr"
     },
     {
+     "canon_ref": "work:club-med-yabuli",
      "title": "Club Med Yabuli ski VR",
      "meta": "Club Med, 2016",
      "url": "https://getimmersia.com/case-studies/club-med-yabuli"
     },
     {
+     "canon_ref": "work:metro-20th-anniversary",
      "title": "Metro 20th Anniversary",
      "meta": "Metro Cash & Carry, 2016",
      "url": "https://getimmersia.com/case-studies/metro-20th-anniversary"
     },
     {
+     "canon_ref": "work:cache-cache",
      "title": "Cache Cache new concept store",
      "meta": "Cache Cache, 2016",
      "url": "https://getimmersia.com/case-studies/cache-cache-new-concept-store"
     },
     {
+     "canon_ref": "work:mei-com",
      "title": "Mei.com 360 film",
      "meta": "Mei.com, 2017",
      "url": "https://getimmersia.com/case-studies/mei-com-vr"
     },
     {
+     "canon_ref": "work:miele",
      "title": "Miele 360 VR",
      "meta": "Miele, 2017",
      "url": "https://getimmersia.com/case-studies/miele-360-vr"
     },
     {
+     "canon_ref": "work:peugeot-citroen-innovation",
      "title": "Peugeot Citroën innovation 360",
      "meta": "PSA Group, 2015",
      "url": "https://getimmersia.com/case-studies/peugeot-citroen-360-vr"
@@ -1375,6 +1483,7 @@
    "note": "Plot Point Prod., founded in Brussels. Feature production before XR.",
    "items": [
     {
+     "canon_ref": "work:cannibal",
      "title": "Cannibal",
      "meta": "Producer, 2010, Raindance premiere",
      "url": "https://www.imdb.com/title/tt1475531/"
@@ -1382,12 +1491,14 @@
     {
      "title": "Cannibal on Wikipedia",
      "meta": "Feature film, 2010",
-     "url": "https://en.wikipedia.org/wiki/Cannibal_(2010_film)"
+     "url": "https://en.wikipedia.org/wiki/Cannibal_(2010_film)",
+     "editorial_only": true
     },
     {
      "title": "Eloi Gerard on IMDb",
      "meta": "Producer credits, Plot Point era",
-     "url": "https://www.imdb.com/name/nm3538645/"
+     "url": "https://www.imdb.com/name/nm3538645/",
+     "editorial_only": true
     }
    ]
   },
@@ -1398,16 +1509,19 @@
    "note": "VR publishing on Meta Quest, 2021. Publisher, not developer.",
    "items": [
     {
+     "canon_ref": "work:andys-world",
      "title": "Andy's World",
      "meta": "Publisher, Best Experience Design, FIVARS Los Angeles 2021",
      "url": ""
     },
     {
+     "canon_ref": "work:pipe-dream-co",
      "title": "Pipe Dream Co",
      "meta": "Publisher, Meta Quest, 2021",
      "url": "https://meta.com/experiences/pipe-dream-co/4954434134626713"
     },
     {
+     "canon_ref": "work:arabian-heroes",
      "title": "Arabian Heroes",
      "meta": "Publisher, Meta Quest VR, 2021",
      "url": "https://meta.com/experiences/4435179176537680"
@@ -1421,11 +1535,13 @@
    "note": "XR-Story, conferences and podcasts, connecting China's XR scene with the rest of the world.",
    "items": [
     {
+     "canon_ref": "work:xr-story",
      "title": "XR-Story",
      "meta": "Founder, 2018, 500 members",
      "url": "https://skarredghost.com/2018-12-21/11-cool-suggestions-to-follow-if-you-have-to-attend-or-speak-at-a-vr-event/"
     },
     {
+     "canon_ref": "work:podcasts",
      "title": "China Paradigm podcast",
      "meta": "Interview, 2020",
      "url": "https://soundcloud.com/china-paradigms-daxue/90-fast-forward-to-the-future-of-xr-ar-vr-av-and-their-china-challenge"
@@ -1433,35 +1549,65 @@
     {
      "title": "CrowsNest XR on YouTube",
      "meta": "Showreels and 360 films, 2015-2021",
-     "url": "https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg"
+     "url": "https://www.youtube.com/channel/UCGIgtEnrK23xqvjnI5FSKUg",
+     "editorial_only": true
     }
    ]
   }
  ],
  "clients": [
-  "Peugeot Citroën",
-  "Thomas Cook",
-  "Hyatt",
-  "Club Med",
-  "Miele",
-  "Logitech G"
+  {
+   "logo_refs": [
+    "logo:peugeot",
+    "logo:citroen"
+   ],
+   "display": "Peugeot Citroën"
+  },
+  {
+   "logo_refs": [
+    "logo:thomas-cook"
+   ],
+   "display": "Thomas Cook"
+  },
+  {
+   "logo_refs": [
+    "logo:hyatt"
+   ],
+   "display": "Hyatt"
+  },
+  {
+   "logo_refs": [
+    "logo:club-med"
+   ],
+   "display": "Club Med"
+  },
+  {
+   "logo_refs": [
+    "logo:miele"
+   ],
+   "display": "Miele"
+  },
+  {
+   "logo_refs": [
+    "logo:logitech"
+   ],
+   "display": "Logitech G"
+  }
  ],
- "canon_source": {
-  "repo": "eloigerard/perso",
-  "head": "11aafc6",
-  "date": "2026-12-31",
-  "note": "v13 content selected from career/model + career/build/site.json + canon.yaml. data.json remains the site source; canon ids below trace each block. Positions/skills/education are not yet exported by site.json, see validator note.",
-  "works": [
-   "work:immersia-platform",
-   "work:anna",
-   "work:thomas-cook-bhutan",
-   "work:drift-king-legend",
-   "work:under-the-skin"
-  ],
-  "testimonials": [
-   "testimonial:joao-inada-under-the-skin",
-   "testimonial:eric-vanhaastrecht-anna",
-   "testimonial:clt-review-eloi-guide"
+ "canon": {
+  "snapshot": "canon/site.json",
+  "refresh": "python3 refresh_canon.py (reads ~/Developer/perso), then generate.py + validate.py",
+  "note": "Facts live in the canon (eloigerard/perso, career/build/site.json) and reach this site only through the committed snapshot canon/site.json, filtered to public fields. data.json keeps the site layer: design tokens D9, menu and stations, editorial copy, configured illustrations, SEO, and display wording. canon_ref entries are resolved at build time; a missing id fails the build.",
+  "pending_press_ids": [
+   "press:china-paradigm-90-soundcloud",
+   "press:xr-roam-podcast",
+   "press:cgtn-francais-anna",
+   "press:cannes-interview-video",
+   "press:nweon-anna-ar",
+   "press:skarredghost-anna-hotels",
+   "press:game-watch-impress-drift-king-event",
+   "press:under-the-skin-idfa",
+   "press:cannibal-la-libre"
   ]
  }
 }

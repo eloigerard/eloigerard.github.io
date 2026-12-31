@@ -1,8 +1,24 @@
 # eloigerard.github.io — canonical public profile
 
-One data file, generated artifacts. Edit `data.json`, run `python3 generate.py`,
-commit the regenerated files (including `sitemap.xml` and `robots.txt`).
-Do not hand-edit generated artifacts or the profile README mirror.
+Two layers, generated artifacts. Facts live in the private career canon
+(`eloigerard/perso`, `career/build/site.json`) and reach this public repo only
+as the committed, filtered snapshot `canon/site.json` (public fields only,
+provenance with source commit and hash; never a runtime fetch of the private
+repo, never a token). `data.json` is the site layer: design tokens, menu and
+stations, editorial copy, configured illustrations, SEO and display wording.
+Entries carrying a `canon_ref` are resolved against the snapshot at build
+time; a missing id fails the build. To refresh after a canon change, on the
+Mac where both clones live:
+
+    python3 refresh_canon.py   # reads ~/Developer/perso, rewrites canon/site.json
+    python3 generate.py
+    python3 validate.py
+
+`refresh_canon.py` is idempotent: an unchanged canon leaves the snapshot
+byte-identical. Forbidden or internal material (unverified works, Puppedy,
+US Ghost Adventures, internal notes, prices, private data) is dropped by the
+filter and checked again by the validator. Do not hand-edit generated
+artifacts, the snapshot, or the profile README mirror.
 No email address is published in plain text: humans reveal it on the page
 (assembled in the browser on click); agents use the MCP endpoint
 (https://eloi-mcp.citylayertours-site.workers.dev/, read-only) for structured
