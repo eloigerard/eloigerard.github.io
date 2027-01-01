@@ -693,6 +693,7 @@ padding:clamp(1.6rem,5vh,2.6rem) var(--space-lg);text-align:center;
 color:var(--color-muted);letter-spacing:var(--tracking-wide);
 text-transform:uppercase;font-size:var(--text-eyebrow);line-height:2}
 .illustration img[data-canon-media="media:anna-cover-anna-virtual-concierge-video"]{transform:scale(1.16)}
+.logo-row img.logo--mono{filter:grayscale(1) brightness(1.15)}
 .logo-caption{font-size:.72rem;color:var(--color-muted);margin:.55rem 0 0}
 .degree{margin:0 0 var(--space-lg)}
 .degree img{height:3.3rem;width:auto;max-width:13rem;object-fit:contain;
@@ -1311,7 +1312,7 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
             _imgs = ""
             for _ref in _logos.get("logo_refs", []):
                 _l = CANON[_ref]
-                _treat = {"logo:miele": "natural"}.get(_ref, _l.get("treatment", "silhouette"))
+                _treat = {"logo:miele": "mono"}.get(_ref, _l.get("treatment", "silhouette"))
                 _imgs += (f'<img class="logo--{_treat}" '
                           f'src="{E(prefix + _l["file"])}" alt="{E(_l.get("name", "Logo"))} logo" '
                           f'loading="lazy" decoding="async" data-canon-logo="{E(_ref)}">')
