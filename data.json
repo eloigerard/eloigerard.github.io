@@ -957,7 +957,7 @@
   }
  },
  "illustrations": {
-  "note": "v15 (Eloi 2026-12-31): real canon media per station, publish ready/candidate, rights own only. Honest placeholders, no gallery: recognition:tv-academy and education x3 (no own canon image; institution logos pending perso diff validation). Generic place strips retired.",
+  "note": "v15+ (Eloi 2027-01-01): canon media per station, publish ready (43 of 45 candidate promoted, 2 guide portraits kept candidate under reserve), rights own only. Institution logos added Education. Reserved logos not displayed: SXSW (written approval), Pepsi (redrawn), La French Tech and IDFA (dark versions, white official pending), LinkedIn (official ZIP pending). Generic place strips retired.",
   "stations": {
    "home:now": {
     "media_refs": [
@@ -1707,7 +1707,10 @@
     "logo:citroen",
     "logo:thomas-cook",
     "logo:hyatt",
-    "logo:club-med"
+    "logo:club-med",
+    "logo:google",
+    "logo:hilton",
+    "logo:evisu"
    ],
    "small": true
   },
@@ -1750,7 +1753,8 @@
   },
   "press:featured": {
    "logo_refs": [
-    "logo:logitech"
+    "logo:logitech",
+    "logo:techcrunch"
    ],
    "small": true
   },
@@ -1764,9 +1768,21 @@
   "contact:elsewhere": {
    "logo_refs": [
     "media:immersia-platform-logo-immersia-icon-1024",
-    "media:city-layer-tours-logo-city-layer-tours-logo-nobg"
+    "media:city-layer-tours-logo-city-layer-tours-logo-nobg",
+    "logo:github"
    ],
    "small": true
+  },
+  "education:degrees": {
+   "logo_refs": [
+    "logo:universite-de-namur",
+    "logo:uclouvain-saint-louis-bruxelles"
+   ]
+  },
+  "education:film-improv": {
+   "logo_refs": [
+    "logo:insas"
+   ]
   }
  }
 }

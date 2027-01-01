@@ -2,15 +2,15 @@
   "provenance": {
     "source_repo": "eloigerard/perso",
     "source_path": "career/build/site.json",
-    "source_commit": "582e19458de2a868a26b8e88ac0504cddea7fc50",
+    "source_commit": "1100baa839e873f8562f7b332a1b47ac7d6e1793",
     "source_generated": "2026-12-31",
-    "source_sha256": "95494fff19f5d48efa9529e8af6311cf02be400f954906c2339270fb0521060e",
-    "imported_at": "2026-12-31",
+    "source_sha256": "61b18626bd0d4cda8b3f3b71b40ef5346d8a018ca666d115de2803252ab00c71",
+    "imported_at": "2027-01-01",
     "filter": "public subset rendered by this site; media ready/candidate rights own only (Eloi 2026-12-31), files optimised into assets/canon + assets/logos; forbidden/internal material dropped (see refresh_canon.py)",
     "counts": {
       "works": 24,
       "events": 10,
-      "people": 2,
+      "people": 11,
       "media": 64,
       "press": 13,
       "testimonials": 3,
@@ -18,7 +18,7 @@
       "skills": 3,
       "education": 4,
       "awards": 5,
-      "logos": 25
+      "logos": 33
     }
   },
   "works": [
@@ -951,16 +951,58 @@
   ],
   "people": [
     {
+      "id": "person:cyrus-lum",
+      "name": "Cyrus Lum"
+    },
+    {
+      "id": "person:cyrus-neshvad",
+      "name": "Cyrus Neshvad"
+    },
+    {
+      "id": "person:danielle-wolff",
+      "name": "Danielle Wolff (Dani)",
+      "role": "unknown",
+      "org": "unknown"
+    },
+    {
+      "id": "person:eloi-gerard",
+      "name": "Eloi Gerard",
+      "role": "Founder — Creative Technologist & Product Lead",
+      "org": "END Entertainment / Immersia / City Layer Tours"
+    },
+    {
       "id": "person:eric-jan-van-haastrecht",
       "name": "Eric Jan van Haastrecht",
       "role": "General Manager",
       "org": "Golden Tulip Shanghai Rainbow Hotel"
     },
     {
+      "id": "person:gerard-raiti",
+      "name": "Gerard Raiti"
+    },
+    {
       "id": "person:joao-inada",
       "name": "Joao Inada",
       "role": "director",
       "org": "unknown"
+    },
+    {
+      "id": "person:lukas-dhont",
+      "name": "Lukas Dhont"
+    },
+    {
+      "id": "person:patrick-bauchau",
+      "name": "Patrick Bauchau"
+    },
+    {
+      "id": "person:robert-ellis",
+      "name": "Robert Ellis (Rob Ellis)",
+      "role": "unknown",
+      "org": "unknown"
+    },
+    {
+      "id": "person:tim-rittmann",
+      "name": "Tim Rittmann"
     }
   ],
   "media": [
@@ -970,7 +1012,7 @@
       "role": "keyart-store",
       "credit": "Configreality Studio",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:andys-world"
       ],
@@ -984,7 +1026,7 @@
       "role": "cover",
       "credit": "Nweon (presse)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:anna"
       ],
@@ -998,7 +1040,7 @@
       "role": "video-cover",
       "credit": "chaîne Immersia (Eloi)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:anna"
       ],
@@ -1012,7 +1054,7 @@
       "role": "product-shot",
       "credit": "Drive — CrowsNest/Internal Projects/Anna/Pictures + Media Kit",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:anna"
       ],
@@ -1026,7 +1068,7 @@
       "role": "product-shot",
       "credit": "Drive — CrowsNest/Internal Projects/Anna/Pictures + Media Kit",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:anna"
       ],
@@ -1040,7 +1082,7 @@
       "role": "keyart-store",
       "credit": "AltLab / Meta Store (Pixelhunters)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:arabian-heroes"
       ],
@@ -1054,7 +1096,7 @@
       "role": "cover",
       "credit": "Assets cannibal (propre)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:cannibal"
       ],
@@ -1068,7 +1110,7 @@
       "role": "cover",
       "credit": "Assets city-layer-tours (propre)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
       ],
@@ -1112,7 +1154,7 @@
       "role": "marketing-photo",
       "credit": "Drive endxr — CLT/Hollywood/Marketing (Victor Photo Shoot 2026 + Amaury)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
       ],
@@ -1126,7 +1168,7 @@
       "role": "marketing-photo",
       "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
       ],
@@ -1140,7 +1182,7 @@
       "role": "marketing-photo",
       "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
       ],
@@ -1154,7 +1196,7 @@
       "role": "marketing-photo",
       "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
       ],
@@ -1168,7 +1210,7 @@
       "role": "marketing-photo",
       "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
       ],
@@ -1182,7 +1224,7 @@
       "role": "marketing-photo",
       "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
       ],
@@ -1196,7 +1238,7 @@
       "role": "marketing-photo",
       "credit": "Drive endxr — CLT/DTLA/Marketing/Curated",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:city-layer-tours"
       ],
@@ -1238,7 +1280,7 @@
       "role": "cover",
       "credit": "YouTube (chaîne Logitech G — à confirmer pour usage commercial)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:drift-king-legend"
       ],
@@ -1252,7 +1294,7 @@
       "role": "production-photo",
       "credit": "Drive Eloi — Assets/Logitech/Production Photo",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:drift-king-legend"
       ],
@@ -1266,7 +1308,7 @@
       "role": "production-photo",
       "credit": "Drive Eloi — Assets/Logitech/Production Photo",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:drift-king-legend"
       ],
@@ -1308,7 +1350,7 @@
       "role": "landscape",
       "credit": "Drive — Marketing/Assets/Eloi/Photo Eloi",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "dims": "1200x800",
       "file": "assets/canon/eloi-vr-eloi-vr-1009.webp",
       "alt": "landscape"
@@ -1319,7 +1361,7 @@
       "role": "landscape",
       "credit": "Drive — Marketing/Assets/Eloi/Photo Eloi",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "dims": "1200x800",
       "file": "assets/canon/eloi-vr-eloi-vr-1013.webp",
       "alt": "landscape"
@@ -1330,7 +1372,7 @@
       "role": "cover",
       "credit": "Assets fuzhou (propre)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:fuzhou"
       ],
@@ -1344,7 +1386,7 @@
       "role": "cover",
       "credit": "Drive Eloi (production)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:fuzhou"
       ],
@@ -1358,7 +1400,7 @@
       "role": "event-photo",
       "credit": "Drive Eloi — Marketing/Assets/Events Assets/Photo Seoul Hyatt Event",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:hyatt-romance"
       ],
@@ -1415,7 +1457,7 @@
       "role": "cover",
       "credit": "Assets immersia-platform (propre)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:immersia-platform"
       ],
@@ -1599,7 +1641,7 @@
       "role": "production-photo",
       "credit": "Drive — Clients/Service Plan/Metro/VR Storyboard/PICTS FROM ROB",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:metro-20th-anniversary"
       ],
@@ -1613,7 +1655,7 @@
       "role": "cover",
       "credit": "chaîne Immersia (Eloi)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:miele"
       ],
@@ -1627,7 +1669,7 @@
       "role": "portrait",
       "credit": "Photo Eloi & Rob by Elsa (Drive)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "dims": "1200x1800",
       "file": "assets/canon/misc-cover-eloi-rob-portrait-1.webp",
       "alt": "portrait"
@@ -1638,7 +1680,7 @@
       "role": "crowsnest_logo",
       "credit": "logos CrowsNest (horizontal PNG + transparent + SVG texte/image/full).",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "dims": "",
       "file": "assets/logos/misc-logo-crowsnest-full-logo.svg",
       "alt": "crowsnest logo",
@@ -1651,7 +1693,7 @@
       "role": "still",
       "credit": "Drive / Marketing/Assets/Thomas Cook Panda pics (2017)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:panda"
       ],
@@ -1665,7 +1707,7 @@
       "role": "keyart-store",
       "credit": "AltLab / Meta Store (Field Of Vision)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:pipe-dream-co"
       ],
@@ -1679,7 +1721,7 @@
       "role": "cover",
       "credit": "Assets plot-point-filmography (propre)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:plot-point-filmography"
       ],
@@ -1693,7 +1735,7 @@
       "role": "drive_media",
       "credit": "Drive Eloi — Assets/Events Assets/Photo from Conference",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:talks-speaking"
       ],
@@ -1707,7 +1749,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — posts 2023-03-10 (Belwest Producers Network)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "event_ids": [
         "event:belwest-producers-network-2023-03"
       ],
@@ -1721,7 +1763,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post 2023-01-04 (Startup Wise Guys)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "event_ids": [
         "event:startup-wise-guys-mentor-2023"
       ],
@@ -1735,7 +1777,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post 2022-10-25 (Stereopsia 2022)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "event_ids": [
         "event:stereopsia-2022-jury"
       ],
@@ -1749,7 +1791,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post 2021-02-25 (XR-Story)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:xr-story"
       ],
@@ -1766,7 +1808,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post 2019-11-07 (VRCore)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:talks-speaking"
       ],
@@ -1783,7 +1825,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post déc. 2019–févr. 2020 (tournage Under the Skin)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:talks-speaking"
       ],
@@ -1800,7 +1842,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post 2021-02-25 (XR-Story)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:xr-story"
       ],
@@ -1817,7 +1859,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post déc. 2019–févr. 2020 (tournage Under the Skin)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:talks-speaking"
       ],
@@ -1834,7 +1876,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post 2021-02-25 (XR-Story)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:xr-story"
       ],
@@ -1851,7 +1893,7 @@
       "role": "events_gallery",
       "credit": "LinkedIn — post déc. 2019–févr. 2020 (tournage Under the Skin)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:talks-speaking"
       ],
@@ -1868,7 +1910,7 @@
       "role": "cover",
       "credit": "Assets thomas-cook-bhutan (propre)",
       "rights": "own",
-      "publish": "candidate",
+      "publish": "ready",
       "work_ids": [
         "work:thomas-cook-bhutan"
       ],
@@ -2404,6 +2446,54 @@
       "name": "Happy Finish",
       "source": "site officiel happyfinish.com — icône app 152px (monogramme HF sur fond noir), faute de logo propre, vérifié 2026-12-31",
       "file": "assets/logos/happy-finish.png",
+      "treatment": "silhouette"
+    },
+    "google": {
+      "name": "Google",
+      "source": "Wikimedia Commons, logo depuis le 19 mai 2026, uploadé depuis google.com, vérifié 2026-12-31, diff validé par Eloi 2027-01-01. Lisible sur noir. Client Must. Usage nominatif factuel uniquement, pas d'endorsement.",
+      "file": "assets/logos/google.svg",
+      "treatment": "silhouette"
+    },
+    "hilton": {
+      "name": "Hilton",
+      "source": "Wikimedia Commons, image fournie par Hilton, vérifié 2026-12-31, diff validé par Eloi 2027-01-01. Noir pur : inversion blanc à valider avant affichage sur noir. Client Must. Usage nominatif factuel uniquement, pas d'endorsement.",
+      "file": "assets/logos/hilton.svg",
+      "treatment": "silhouette"
+    },
+    "evisu": {
+      "name": "Evisu",
+      "source": "Wikimedia Commons, source déclarée Evisu, vérifié 2026-12-31, diff validé par Eloi 2027-01-01. Quasi-noir : inversion à valider avant affichage sur noir. Client Must. Usage nominatif factuel uniquement, pas d'endorsement.",
+      "file": "assets/logos/evisu.svg",
+      "treatment": "silhouette"
+    },
+    "techcrunch": {
+      "name": "TechCrunch",
+      "source": "Wikimedia Commons, vert lisible sur noir, vérifié 2026-12-31, diff validé par Eloi 2027-01-01. Presse tracée. Usage nominatif factuel uniquement, pas d'endorsement.",
+      "file": "assets/logos/techcrunch.svg",
+      "treatment": "silhouette"
+    },
+    "universite-de-namur": {
+      "name": "Université de Namur",
+      "source": "Wikipédia EN non-free, source unamur.be, vérifié 2026-12-31, diff validé par Eloi 2027-01-01. Texte gris foncé illisible sur noir : chip clair ou version blanche à l'affichage. Usage nominatif factuel uniquement, pas d'endorsement.",
+      "file": "assets/logos/universite-de-namur.svg",
+      "treatment": "silhouette"
+    },
+    "uclouvain-saint-louis-bruxelles": {
+      "name": "UCLouvain Saint-Louis Bruxelles",
+      "source": "Wikimedia Commons, logo de transition 2018, vérifié 2026-12-31, diff validé par Eloi 2027-01-01. Bleu foncé faible sur noir : chip clair recommandé à l'affichage. Usage nominatif factuel uniquement, pas d'endorsement.",
+      "file": "assets/logos/uclouvain-saint-louis-bruxelles.png",
+      "treatment": "silhouette"
+    },
+    "insas": {
+      "name": "INSAS",
+      "source": "Site officiel insas.be, version blanche fond foncé, repéré 2026-12-31 non téléchargé alors, diff validé par Eloi 2027-01-01, à vérifier au fetch avant affichage. Usage nominatif factuel uniquement, pas d'endorsement.",
+      "file": "assets/logos/insas.png",
+      "treatment": "silhouette"
+    },
+    "github": {
+      "name": "GitHub",
+      "source": "Simple Icons CC0, blanc, vérifié 2026-12-31, diff validé par Eloi 2027-01-01. Usage lien profil permis par brand.github.com. Usage nominatif factuel uniquement, pas d'endorsement.",
+      "file": "assets/logos/github.svg",
       "treatment": "silhouette"
     }
   }
