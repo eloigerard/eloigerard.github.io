@@ -2,29 +2,29 @@
 
 ## Designing for shared attention.
 
-One flagship case study and four supporting projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear, and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.
+One flagship case study, four supporting projects, one through-line: people in the same place, a story anchored there, technology that knows when to appear and when to disappear.
 
-Immersia is the flagship case study and carries the product-design proof. Supporting roles are stated exactly; executive-producer credits are not presented as interface design.
+Immersia carries the product-design proof. Supporting roles are stated exactly, executive-producer credits included.
 
 ## 01 · Immersia — A live presence system for guided groups
 
 2024–present · New York · Founder — Creative Technologist & Product Lead · Product system · smart glasses · AI agents
 
-A guide leads people who are physically together. Slides, film clips, narration, live captions and AI translation arrive on every guest's phone — and in smart-glasses early access — at the exact moment and place they belong.
+A guide leads people who are physically together. Slides, film, narration, live captions and AI translation reach every guest's phone, and smart-glasses early access, at the exact moment and place they belong.
 
-**The problem.** A guided group already has the best interface: a human host, a real place and shared attention. Most tour technology breaks that triangle by sending each guest into a private screen.
+**The problem.** A guided group already has the best interface: a human host, a real place, shared attention. Most tour technology breaks that triangle, sending each guest into a private screen.
 
-**The decision.** Design around the host, not around the device. The guide controls the rhythm; media stays glanceable and place-anchored; the phone or glasses support the moment instead of replacing it.
+**The decision.** Design around the host. The guide controls the rhythm; media stays glanceable and place-anchored; phone and glasses support the moment.
 
 Built:
-- Real-time synchronisation from guide to guests, joined by QR code
-- Live voice, captions and AI translation for co-present groups
-- Smart-glasses early access, designed for glances rather than immersion
-- An MCP server in production: an authorised AI assistant can list, read, search and edit tours
-- Android app on Google Play, Meta Horizon app and PWA; iOS in testing
-- City Layer Tours, the New York field brand inside Immersia, as the live test bed
+- Guide-to-guests synchronisation, joined by QR code
+- Live voice, captions and AI translation
+- Smart-glasses early access, designed for glances
+- MCP server in production: list, read, search, edit tours
+- Android app on Google Play, Meta Horizon app, PWA; iOS in testing
+- City Layer Tours, the field brand inside Immersia, as test bed
 
-Status: In development since 2024, field testing since 2025. Experimental, 0→1 — presented as such, not as a mature platform.
+Status: In development since 2024, field testing since 2025: an experimental 0→1 product, presented at that stage.
 
 - [Immersia](https://getimmersia.com/)
 - [City Layer Tours](https://www.citylayertours.com/)
@@ -33,11 +33,11 @@ Status: In development since 2024, field testing since 2025. Experimental, 0→1
 
 2020 · Shanghai · Co-founder / product lead · Virtual agent · WebXR · hospitality
 
-After check-in, a hotel guest scans a QR code and Anna appears on their phone — a multilingual AR concierge answering questions about services, upgrades and the neighbourhood.
+After check-in, a guest scans a QR code and Anna appears on their phone: a multilingual AR concierge answering questions about services, upgrades and the neighbourhood.
 
-**The problem.** In 2020, hotels had to serve international guests with fewer staff, less contact and persistent language barriers.
+**The problem.** In 2020, Shanghai hotels served international guests with leaner teams and persistent language barriers.
 
-**The decision.** No app install, no new hardware: a QR code, the guest's own phone, and a character who is present in the room. The pattern Immersia later rebuilt for tours.
+**The decision.** A QR code and the guest's own phone: a character present in the room, a pattern Immersia later rebuilt for tours.
 
 Built:
 - Multilingual AR concierge built on Amazon Sumerian, with Amazon China's support
@@ -49,21 +49,21 @@ Status: Piloted in two Shanghai hotels; covered by CGTN, Nweon and The Ghost How
 - [Case study](https://getimmersia.com/case-studies/anna-virtual-concierge)
 - [The Ghost Howls](https://skarredghost.com/2020/12/22/crowsnests-anna-ar-hospitality-hotels/)
 
-## 03 · Bhutan: A Kingdom of Happiness — A country you cannot visit, in 360°
+## 03 · Bhutan: A Kingdom of Happiness — A rarely accessible country, in 360°
 
 2016 · Bhutan · Executive producer · 360° documentary · Thomas Cook
 
-A travel documentary shot entirely in 360° in Bhutan — a country that strictly limits access and filming — for Thomas Cook. Directed by Robert Ellis.
+A travel documentary shot entirely in 360° in Bhutan, where access and filming are strictly limited, for Thomas Cook. Directed by Robert Ellis.
 
-**The problem.** Thomas Cook had to sell one of the world's least accessible destinations without reducing it to a brochure.
+**The problem.** Thomas Cook presented one of the world's least accessible destinations, at full presence.
 
-**The decision.** Not an advertisement: a documentary. Presence first, product second — the format itself carried the rarity of the place.
+**The decision.** A documentary, presence first: the format itself carried the rarity of the place.
 
 Built:
 - Full 360° documentary production in Bhutan
 - Produced by CrowsNest XR, Shanghai
 
-Status: Best VR Travel Documentary — Golden Duo Awards, Beijing Normal University.
+Status: Best VR Travel Documentary, Golden Duo Awards (2016).
 
 - [Watch the 360° film](https://youtu.be/2Oy3NXFyMig)
 
@@ -71,17 +71,17 @@ Status: Best VR Travel Documentary — Golden Duo Awards, Beijing Normal Univers
 
 2018 · Karuizawa, Japan · Executive producer · Brand film · Logitech G
 
-Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa and directed by Robert Ellis. The second phase of a campaign that began in 360° in 2017.
+Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa, directed by Robert Ellis; phase two of a campaign begun in 360° in 2017.
 
-**The problem.** Launch a gaming brand in China with a legend — without making a demo reel nobody finishes.
+**The problem.** Launch a gaming brand in China with a legend, in a film people finish.
 
-**The decision.** Treat it as cinema, not content. If nobody watches, the technology does not matter.
+**The decision.** Cinema first: if nobody watches, the technology does not matter.
 
 Built:
 - Two-phase campaign: 360° film (2017), then brand film (2018)
 - Production in Karuizawa, Japan, with Keiichi Tsuchiya
 
-Status: CrowsNest XR's most-watched production: over 340,000 views on YouTube.
+Status: CrowsNest XR's most-watched production: over 340,000 YouTube views (reported 2026).
 
 - [Watch on YouTube](https://www.youtube.com/watch?v=WLWKnOoIRys)
 - [Case study](https://getimmersia.com/case-studies/drift-king-a-legend-is-born)
@@ -92,9 +92,9 @@ Status: CrowsNest XR's most-watched production: over 340,000 views on YouTube.
 
 A VR documentary directed by João Inada, shot in Rio de Janeiro. World premiere at IDFA DocLab; selected for SXSW Virtual Cinema.
 
-**The problem.** Documentary in VR fails when the headset becomes the subject. The story has to survive the medium.
+**The problem.** Documentary in VR works when the story, not the headset, holds attention.
 
-**The decision.** Creative consulting in service of the director's film — presence as a documentary tool, not an effect.
+**The decision.** Creative consulting in service of the director's film: presence as a documentary tool.
 
 Built:
 - Executive production and creative consulting

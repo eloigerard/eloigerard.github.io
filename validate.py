@@ -33,7 +33,7 @@ check("Flagship case study" in home, "home missing flagship label")
 contact = (HERE / "contact/index.html").read_text()
 check("Get in touch." in contact, "contact heading drift")
 check('aria-current="page">Contact' in contact, "contact not in main menu")
-check(home.count('class="station"') == 6, "v13: home must have 6 stations")
+check(home.count('class="station"') == 5, "v16: home must have 5 stations (Highlights merged)")
 for rel in ["index.html", "work/index.html", "press/index.html", "cv/index.html",
             "expertise/index.html", "recognition/index.html", "education/index.html",
             "contact/index.html"]:
@@ -104,7 +104,7 @@ for rel, label in [("press/index.html","Press"),("expertise/index.html","Experti
                    ("recognition/index.html","Recognition"),("education/index.html","Education")]:
     t = (HERE / rel).read_text()
     check(f'aria-current="page">{label}' in t, f"v5: {label} not current in main menu")
-    check(t.count('class="station"') >= 3, f"v5: {label} stations too few")
+    check(t.count('class="station"') >= 2, f"v16: {label} stations too few")
 check('data-group="Immersia"' in work and "nav-subsub" in work, "v5: Work 3-level menu missing")
 check(len(D.get("press", [])) >= 5, "v5: press items missing in data.json")
 check(all(p["url"].startswith("http") for p in D.get("press", [])), "v5: press urls must be real external")
@@ -186,7 +186,7 @@ _css_hexes = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{3,8}\b", css)}
 check(_css_hexes <= _token_hexes,
       f"v9: non-token colours in site.css: {_css_hexes - _token_hexes}")
 check(css.count("media-card") >= 5, "v9: canon media card system missing")
-for rel in ["press/index.html", "contact/index.html"]:  # v13: home/work use index lists, not media cards
+for rel in ["contact/index.html"]:  # v16: press uses named lists, not media cards
     t = (HERE / rel).read_text()
     check(t.count("media-card") >= 3, f"v9: too few canon media cards on {rel}")
 if errors:
@@ -240,9 +240,9 @@ print("validator OK v11 type additions")
 
 # v12 (Eloi 2026-12-31): canon illustrations per station, config-driven.
 _ill = D.get("illustrations", {}).get("stations", {})
-check(len(_ill) >= 38, f"v12: illustrations shrank to {len(_ill)}")
+check(len(_ill) >= 28, f"v16: illustrations shrank to {len(_ill)}")
 for _k, _v in _ill.items():
-    check(bool(_v.get("media_refs") or _v.get("image")) and bool(_v.get("relevance")),
+    check(bool(_v.get("media_refs") or _v.get("image") or _v.get("placeholder")) and bool(_v.get("relevance")),
           f"v12/v15: {_k} missing media_refs/image/relevance")
     if _v.get("image") and not _v["image"].startswith("http"):
         check((HERE / _v["image"]).exists(), f"v12: {_k} image missing on disk {_v['image']}")
@@ -250,7 +250,7 @@ check(".illustration" in css and "grayscale(1)" in css, "v12: illustration D9 gr
 _all = "".join((HERE / r).read_text() for r in
                ["index.html","work/index.html","work/immersia/index.html","press/index.html","cv/index.html",
                 "expertise/index.html","recognition/index.html","education/index.html","contact/index.html"])
-check(_all.count('class="illustration') >= 38, "v12: illustrations not rendered")
+check(_all.count('class="illustration') >= 28, "v16: illustrations not rendered")
 if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print("validator OK v12 illustrations")
@@ -259,18 +259,18 @@ print("validator OK v12 illustrations")
 check([n["label"] for n in D["site"]["nav"]] ==
       ["Home", "Work", "Expertise", "CV", "Recognition", "Press", "Education", "Contact"],
       "v13: menu order drift")
-_counts = {"index.html": 6, "work/index.html": 14, "expertise/index.html": 5,
+_counts = {"index.html": 5, "work/index.html": 14, "expertise/index.html": 5,
            "cv/index.html": 4, "recognition/index.html": 5, "press/index.html": 5,
-           "education/index.html": 3, "contact/index.html": 2}
+           "education/index.html": 2, "contact/index.html": 2}
 for _rel, _n in _counts.items():
     check((HERE / _rel).read_text().count('class="station"') == _n,
           f"v13: {_rel} must have {_n} stations")
-check(sum(_counts.values()) == 44, "v13: total stations must be 44")
+check(sum(_counts.values()) == 42, "v16: total stations must be 42")
 check(len(D["skills"]) == 5 and all(s.get("proof") and s.get("tools") for s in D["skills"]),
       "v13: expertise must be 5 areas with proof and tools")
 check(len(D.get("archive", [])) == 4, "v13: work archive must have 4 eras")
 check(len(D["archive"][0]["items"]) == 16, "v13: Shanghai archive must list 16 cases")
-check(len(D.get("testimonials", [])) == 3, "v13: only the 3 ready testimonials")
+check(len(D.get("testimonials", [])) == 2, "v16: 2 product testimonials (CLT guest review removed)")
 check(all(p.get("canon_id") for p in D.get("press", [])), "v13: press must trace to canon ids")
 _all13 = "".join((HERE / r).read_text() for r in _pages)
 for _b in ["Puppedy", "US Ghost Adventures", "Reuters", "San Francisco Tribune",
@@ -334,9 +334,9 @@ check([p["canon_ref"] for p in D["portfolio"]["projects"]] ==
       ["work:immersia-platform", "work:anna", "work:thomas-cook-bhutan",
        "work:drift-king-legend", "work:under-the-skin"],
       "v14: portfolio order must be flagship + 4 supporting (D3)")
-check({t["id"] for t in _snap["testimonials"]} ==
-      {t["canon_ref"] for t in D["testimonials"]} and len(_snap["testimonials"]) == 3,
-      "v14: only the 3 ready testimonials, all referenced")
+check({t["canon_ref"] for t in D["testimonials"]} <=
+      {t["id"] for t in _snap["testimonials"]} and len(D["testimonials"]) == 2,
+      "v16: shown testimonials traced to canon, CLT guest review not shown")
 check(all(m.get("publish") in ("ready", "candidate") and m.get("rights") == "own"
           for m in _snap["media"]),
       "v15: snapshot media must be own ready/candidate (Eloi 2026-12-31)")
@@ -459,15 +459,15 @@ if _wk.exists():
     check(_wk.read_text() == (HERE / "agent-card.json").read_text(),
           "v15: .well-known card must be identical to agent-card.json")
     _card = json.loads(_wk.read_text())
-    check(_card.get("version") == "2.5.0" and "not store, forward or read" in
+    check(_card.get("version") == "2.6.0" and "not store, forward or read" in
           _card.get("description", ""), "v15: agent card version/mute wording drift")
 check(".well-known/agent-card.json" in _llms, "v15: llms.txt must announce .well-known")
 check((HERE / ".nojekyll").exists(), "v15: .nojekyll missing (Pages must serve .well-known)")
 _media_shown = re.findall(r'data-canon-media="([^"]+)"', _html_all)
 _logos_shown = re.findall(r'data-canon-logo="([^"]+)"', _html_all)
-check(len(_media_shown) >= 60, f"v15: too few canon media shown: {len(_media_shown)}")
-check(len(set(_media_shown)) >= 45, f"v15: canon media not diverse: {len(set(_media_shown))}")
-check(len(_logos_shown) >= 25, f"v15: too few logos shown: {len(_logos_shown)}")
+check(len(_media_shown) >= 34, f"v16: too few canon media shown: {len(_media_shown)}")
+check(len(set(_media_shown)) >= 30, f"v16: canon media not diverse: {len(set(_media_shown))}")
+check(len(_logos_shown) >= 30, f"v16: too few logos shown: {len(_logos_shown)}")
 check(all(r in _canon for r in _media_shown + _logos_shown),
       "v15: shown media/logo not traced to canon snapshot")
 for _generic in ("assets/work-shanghai.webp", "assets/education-shanghai.webp",
@@ -479,3 +479,89 @@ if errors:
     print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
 print(f"validator OK v15 media/logos: {len(_media_shown)} canon media, "
       f"{len(_logos_shown)} logos shown")
+
+
+# v16 (Eloi 2027-01-01, passes 1+2 of the site review).
+# Overflow rule (documented exit control): every station panel must fit
+# its viewport at 1920x1080, 1280x800 and 430x932 with zero vertical or
+# horizontal excess and zero cut text, measured in real Chrome on the
+# Mac (CDP, panel height vs station available height, element right
+# edges vs viewport, scrollWidth vs clientWidth). The CSS density scale
+# (max-height / portrait blocks) is the mechanism; this validator pins
+# the textual invariants that keep stations short enough to fit.
+import html as _html
+_pages16 = ["index.html", "work/index.html", "work/immersia/index.html",
+            "expertise/index.html", "cv/index.html", "recognition/index.html",
+            "press/index.html", "education/index.html", "contact/index.html"]
+for _rel in _pages16:
+    _t = (HERE / _rel).read_text()
+    _txt = _html.unescape(re.sub(r"<[^>]+>", " ",
+        re.sub(r"<script.*?</script>", "", _t, flags=re.S)))
+    _txt = re.sub(r"\s+", " ", _txt)
+    check(".." not in _txt.replace("...", ""), f"v16: double point in visible text on {_rel}")
+    check(" ." not in _txt, f"v16: space before point on {_rel}")
+    for _alt in re.findall(r'alt="([^"]*)"', _t):
+        for _bad in ("tours guid", "marque d", "agrégat", "filmographie",
+                     "conférences", "communauté", "keyart store", "events gallery",
+                     "drive media", "landscape", "portrait\""):
+            check(_bad not in _alt, f"v16: internal/French alt on {_rel}: {_alt}")
+    check("END Entertainment" not in _txt, f"v16: internal brand name visible on {_rel}")
+# Galleries: 1-2 images per station, placeholder allowed, no Panda still
+# on Bhutan, no generic speaking photos on Under the Skin.
+for _k, _v in D["illustrations"]["stations"].items():
+    check(len(_v.get("media_refs", [])) <= 2, f"v16: gallery over 2 images: {_k}")
+check("media:panda-photo-panda-thomas-cook-still" not in
+      D["illustrations"]["stations"]["work:bhutan"].get("media_refs", []),
+      "v16: Panda still back on Bhutan")
+check(bool(D["illustrations"]["stations"]["work:under-the-skin"].get("placeholder")),
+      "v16: Under the Skin must keep its typographic placeholder")
+check(D["illustrations"]["stations"]["home:identity"]["media_refs"] ==
+      ["media:immersia-platform-cover-immersia-hero"],
+      "v16: Home Identity image drift (Immersia in situation)")
+# Press lists: Featured 4 named, Interviews 4, Talks 5, Jury 4.
+_groups = {}
+for _p in D["press"]:
+    _groups[_p["group"]] = _groups.get(_p["group"], 0) + 1
+check(_groups.get("Featured") == 4 and _groups.get("Interviews and podcasts") == 4,
+      f"v16: press groups drift {_groups}")
+check(all(_p.get("source") and _p.get("date") and _p.get("text") and _p.get("work")
+          for _p in D["press"]), "v16: press rows need outlet, date, why, work")
+check(len(D["talks"]) == 5 and len(D["jury_mentoring"]) == 4,
+      "v16: Talks 5, Jury 4")
+_press16 = (HERE / "press/index.html").read_text()
+check(_press16.count('class="press-list"') >= 5 and "All press, by work" in _press16,
+      "v16: press lists / All press grouped by work missing")
+# Contact: email reveal first and large, LinkedIn second, GitHub once.
+_contact16 = (HERE / "contact/index.html").read_text()
+check(_contact16.index('id="reveal"') < _contact16.index("LinkedIn:"),
+      "v16: email reveal must come before LinkedIn")
+check(_contact16.count('href="https://github.com/eloigerard"') == 1,
+      "v16: GitHub must appear exactly once on Contact")
+check("contact-reveal" in css and "overflow-wrap:break-word" in css
+      and "@media(max-height:850px)" in css,
+      "v16: density / reveal CSS missing")
+# Positive phrasing for the four reviewed negations; honesty kept.
+_all16 = "".join((HERE / r).read_text() for r in _pages16)
+for _bad in ("not a separate employer", "not as a mature platform",
+             "Publisher, not developer", "live here, in the archive, below"):
+    check(_bad not in _all16, f"v16: reviewed negation back: {_bad}")
+check("field brand inside Immersia" in _all16, "v16: CLT inside Immersia wording missing")
+# Logo rows captioned; XR-Story logos removed.
+check(all(v.get("caption") for v in D["logo_rows"].values()),
+      "v16: every logo row needs a caption")
+check("recognition:xr-story" not in D["logo_rows"],
+      "v16: unexplained XR-Story logos back")
+# Print CV: white, portfolio + contact in print head.
+_cv16 = (HERE / "cv/index.html").read_text()
+check("print-head" in _cv16 and "eloigerard.github.io/work/" in _cv16
+      and "eloigerard.github.io/contact/" in _cv16,
+      "v16: print CV head (portfolio + contact) missing")
+check("background:#fff" in css, "v16: print white background missing")
+# Point of view untouched, word for word.
+check(D["point_of_view"] == [
+  "People gathered in the same place. A story anchored in that place. Technology that knows when to appear and when to disappear.",
+  "I design for the host and the group first. The device comes last, and it earns its place only if the shared moment gets stronger."],
+  "v16: Point of view must stay word for word")
+if errors:
+    print("VALIDATOR FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+print("validator OK v16 passes 1+2")

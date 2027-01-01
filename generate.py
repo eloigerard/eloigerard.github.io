@@ -91,6 +91,54 @@ for _p in D["press"]:
 
 IMG = D["url"] + "eloi.jpg"
 
+# v16 (Eloi 2027-01-01): public alt text is short English, traced to the
+# canon media id. Internal canon labels (French, aggregate names) never
+# reach the page; the canon itself is unchanged (see report: canon facts
+# to validate).
+ALT_OVERRIDES = {
+ "media:immersia-platform-cover-immersia-hero": "A guide and guests with phones at a historic building, New York",
+ "media:city-layer-tours-cover-clt-smart-glasses-grand-central": "A guest wearing smart glasses in Grand Central Terminal",
+ "media:immersia-platform-cover-immersia-nyc-glasses-film": "A crowd in Grand Central Terminal, film still",
+ "media:drift-king-legend-cover-drift-king-legend-maxres": "The Drift King brand film cover",
+ "media:drift-king-legend-photo-drift-king-prod-03": "The Drift King production in Karuizawa",
+ "media:city-layer-tours-cover-clt-reel-grand-central-cover": "Grand Central Terminal main concourse",
+ "media:misc-cover-eloi-rob-portrait-1": "Eloi Gerard and Rob Ellis in Shanghai",
+ "media:city-layer-tours-photo-030-hollywood-film-tour-group": "A guided film tour group in Hollywood",
+ "media:city-layer-tours-photo-dtla-walking-tour-guide-storytelling-moment-with-guests-in-shaded-plaza": "A guide telling a story to guests in a shaded plaza",
+ "media:anna-cover-anna-virtual-concierge-video": "Anna, the virtual concierge, on a hotel guest phone",
+ "media:thomas-cook-bhutan-cover-bhutan-kingdom-happiness": "Bhutan: A Kingdom of Happiness, 360 film cover",
+ "media:city-layer-tours-photo-dtla-walking-tour-tour-group-at-grand-central-market-exterior-arcade": "A tour group at Grand Central Market, Los Angeles",
+ "media:immersia-platform-screenshot-play-screenshot-1": "Immersia app screenshot",
+ "media:immersia-platform-screenshot-app-join": "Joining an Immersia tour by QR code",
+ "media:immersia-platform-screenshot-features-ai-translation-hero": "Immersia live captions and AI translation",
+ "media:immersia-platform-cover-immersia-nyc-grand-central-photo": "Grand Central Terminal, New York",
+ "media:immersia-platform-cover-immersia-teaser-final-cover": "Immersia teaser cover",
+ "media:metro-20th-anniversary-photo-072": "Metro 20th anniversary 360 film, Shanghai",
+ "media:miele-cover-miele-house-shanghai": "Miele House Shanghai, 360 video cover",
+ "media:cannibal-cover-cannibal-trailer": "Cannibal feature film cover",
+ "media:andys-world-cover-end-andys-world-keyart": "Andy's World key art",
+ "media:pipe-dream-co-cover-end-pipe-dream-keyart": "Pipe Dream Co key art",
+ "media:talks-speaking-photo-photo-01-4": "XR-Story community event",
+ "media:talks-speaking-photo-photo-02-4": "XR-Story community event in Shanghai",
+ "media:talks-speaking-photo-photo-01-3": "Speaking at an XR event",
+ "media:talks-speaking-photo-photo-01-5": "Speaking at a conference panel",
+ "media:city-layer-tours-photo-dtla-walking-tour-tour-group-circle-discussion-in-urban-plaza": "A tour group in a circle discussion, Los Angeles",
+ "media:city-layer-tours-photo-xreal-air-glasses": "Smart glasses on a guided tour",
+ "media:immersia-platform-screenshot-demo-new-york-hero": "Immersia New York demo",
+ "media:eloi-vr-eloi-vr-1013": "Eloi Gerard wearing a VR headset",
+ "media:city-layer-tours-photo-angels-flight-downtown-los-angeles-walking-tour": "Angels Flight, downtown Los Angeles walking tour",
+ "media:hyatt-romance-photo-wechatimg2951": "Romance, Hyatt Weddings VR event",
+ "media:plot-point-filmography-cover-cannes-interview-eloi": "Eloi Gerard interviewed at Cannes",
+ "media:fuzhou-cover-fuzhou-360vr": "Fuzhou: A Travel Through Time, 360 cover",
+}
+def alt_for(ref, entity):
+    return ALT_OVERRIDES.get(ref, entity.get("alt", ""))
+
+def first_sentence(text):
+    """First sentence, exactly one final period (v16: no double points)."""
+    head = text.split(". ")[0].rstrip(".")
+    return head + "."
+
 # ---------- Analytics (dedicated GA4, v14) ----------
 # This personal site has its own GA4 property (data.json "analytics").
 # It must never reuse a product property: the previous shared GTM
@@ -629,6 +677,108 @@ body.world main{position:static}
 .panel{opacity:1!important;transform:none!important;max-height:none;overflow:visible;background:transparent;border:0;box-shadow:none;
 backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);max-width:none}
 .print-only{display:block}}
+/* v16 (Eloi 2027-01-01, passes 1+2): zero overflow at 1920x1080,
+   1280x800 and 430x932 on every station; 1-2 strong images; density
+   scale; captioned logos; press lists; contact reveal first and large;
+   print CV on real white. Measured station by station in Chrome. */
+.panel{overflow-wrap:break-word;hyphens:auto}
+.panel img{max-width:100%}
+.eyebrow .eyebrow-line{display:block}
+.illustration--gallery[data-count="1"] .ill-grid{grid-template-columns:1fr;
+height:clamp(7rem,17vh,10.5rem)}
+.illustration--placeholder{border:.5px solid var(--color-line);
+padding:clamp(1.6rem,5vh,2.6rem) var(--space-lg);text-align:center;
+color:var(--color-muted);letter-spacing:var(--tracking-wide);
+text-transform:uppercase;font-size:var(--text-eyebrow);line-height:2}
+.logo-caption{font-size:.72rem;color:var(--color-muted);margin:.55rem 0 0}
+.degree{margin:0 0 var(--space-lg)}
+.degree img{height:2.7rem;width:auto;max-width:12rem;object-fit:contain;
+display:block;margin-top:.7rem;filter:grayscale(1) brightness(0) invert(1);opacity:.9}
+.press-list{list-style:none;padding:0;margin:0}
+.press-list li{padding:.5rem 0}
+.press-list a{color:var(--color-text);text-decoration:none;font-size:1.02rem;line-height:1.35}
+.press-list a:hover{color:var(--color-accent)}
+.press-meta{display:block;color:var(--color-accent);font-size:.72rem;
+letter-spacing:var(--tracking-meta);text-transform:uppercase;margin-top:.15rem}
+.press-why{display:block;color:var(--color-muted);font-size:var(--text-small);line-height:1.45}
+.press-list--index{columns:2;column-gap:2.2rem}
+.press-list--index li{break-inside:avoid;padding:.34rem 0}
+.press-list--index a{font-size:.94rem}
+.press-list--index .press-meta{display:inline;margin-left:.55rem}
+.press-group{font-size:.8rem;letter-spacing:var(--tracking-wide);
+text-transform:uppercase;color:var(--color-accent);margin:var(--space-md) 0 .2rem}
+.contact-reveal{margin:var(--space-lg) 0}
+.contact-reveal button{font-size:1.35rem;padding:.95rem 2.1rem}
+.contact-reveal #addr a{font-size:1.35rem}
+.contact-second{font-size:1.1rem;margin:0 0 var(--space-md)}
+.lang-lines p{font-size:1.55rem;font-weight:var(--weight-light);margin:.35rem 0;line-height:1.3}
+.lang-lines .passive{color:var(--color-muted);font-size:1.05rem}
+.panel:has(.archive-index) .station-title,
+.panel:has(.press-list) .station-title{font-size:clamp(1.5rem,2.4vw,1.9rem)}
+@media(max-height:850px){
+.station{padding-top:clamp(.8rem,2.5vh,1.6rem);padding-bottom:clamp(.8rem,2.5vh,1.6rem)}
+.panel{padding:clamp(1.05rem,3vh,1.7rem) clamp(1.6rem,3.5vw,3rem)}
+.panel .station-title{font-size:1.68rem;margin:0 0 .8rem}
+.panel h1{font-size:2.3rem;margin:0 0 .9rem}
+.panel .eyebrow{margin:0 0 .7rem}
+.panel .lede{font-size:1.07rem;line-height:1.45;margin:0 0 .8rem}
+.panel p{margin:0 0 .6rem}
+.panel .facts li,.panel .skill-list li,.panel .journey li{padding:.3rem 0}
+.panel .illustration{margin-bottom:.9rem}
+.illustration--gallery .ill-grid{height:5.3rem}
+.illustration--gallery[data-count="1"] .ill-grid{height:6.1rem}
+.illustration--placeholder{padding:1.2rem var(--space-lg)}
+.logo-row{margin-top:.8rem;gap:.7rem 1.4rem}
+.logo-row img{height:1.05rem}
+.degree{margin-bottom:.9rem}.degree img{height:2.1rem;margin-top:.45rem}
+.press-list li{padding:.32rem 0}
+.press-list--index li{padding:.11rem 0}
+.press-list--index a{font-size:.85rem;line-height:1.28}
+.press-group{margin:.42rem 0 .02rem}
+.archive-index{margin-top:.8rem;gap:.35rem 1.6rem}
+.archive-index li{font-size:.87rem}
+.panel .site-footer{margin-top:1rem}
+.contact-reveal{margin:.9rem 0}
+.lang-lines p{font-size:1.3rem}}
+@media(orientation:portrait){
+.station{padding:var(--space-sm) var(--space-sm) var(--space-sm) calc(var(--space-sm) + 6.55rem)}
+.panel{padding:1.05rem 1.1rem}
+.panel .station-title{font-size:1.5rem;margin:0 0 .8rem}
+.panel h1{font-size:2.25rem;margin:0 0 .8rem}
+.panel .eyebrow{margin:0 0 .7rem;font-size:.68rem}
+.panel .lede{font-size:1rem;margin:0 0 .8rem}
+.panel .illustration{margin-bottom:.85rem}
+.illustration--gallery .ill-grid{height:5.4rem}
+.illustration--gallery[data-count="1"] .ill-grid{height:6.4rem}
+.illustration figcaption{display:block;font-size:.68rem}
+.press-list a{font-size:.94rem}
+.press-list li{padding:.36rem 0}
+.press-list--index{columns:2;column-gap:1.1rem}
+.press-list--index li{padding:.11rem 0}
+.press-list--index a{font-size:.72rem;line-height:1.22}
+.press-list--index .press-meta{display:none}
+.press-group{margin:.3rem 0 .02rem;font-size:.66rem}
+.panel{padding:.92rem 1rem}
+.panel .site-footer{margin-top:.65rem}
+.contact-reveal button{font-size:1.12rem;padding:.8rem 1.4rem}
+.contact-reveal #addr a{font-size:1.05rem;overflow-wrap:anywhere}
+.lang-lines p{font-size:1.25rem}
+.degree img{height:2.2rem}
+.hero-grid{gap:1rem}
+.panel .hero-grid img{width:5.4rem;height:5.4rem}}
+@media print{
+body,body.world{background:#fff;color:#000}
+.panel{color:#000;padding:0 0 1.1rem}
+.panel .station-title,.panel h1,.panel h2,.panel h3{color:#000}
+.panel .detail,.panel .note,.panel .muted,.panel .meta,.panel .place,
+.panel .when,.panel .timeline p{color:#000}
+.panel .eyebrow{color:var(--color-accent)}
+.panel a{color:#000;text-decoration:none}
+.illustration,.logo-row,.logo-caption,.media-grid,.degree img{display:none!important}
+.station{padding:0}
+.print-only{display:block}
+.print-only h2{font-size:1.15rem;margin:1.2rem 0 .4rem}
+.print-head{border-bottom:1px solid #000;padding-bottom:.8rem;margin-bottom:1rem}}
 """.replace("__GRADE__", _grade).replace("__PRINT_GOLD__", DSN.get("accent_print", ""))) if WORLD else ""
 
 def world_js(prefix="", next_url="", prev_url="", solid=False, page="home"):
@@ -1063,7 +1213,7 @@ def site_footer(prefix, extra_script=""):
 # items without a real source URL are filtered automatically. Eloi curates
 # the content properly later; this is the clean default (data.json-driven).
 def media_card(url, kind, title, meta="", thumb="", prefix=""):
-    img = (f'<div class="media-thumb"><img src="{E(thumb)}" alt="" loading="lazy" '
+    img = (f'<div class="media-thumb"><img src="{E(thumb)}" alt="{E(title)}" loading="lazy" '
            f'decoding="async"></div>') if thumb else ""
     return (f'<a class="media-card" href="{E(url)}" target="_blank" '
             f'rel="noopener noreferrer">{img}<div class="media-body">'
@@ -1128,12 +1278,15 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
         cls = "panel panel--wide" if wide else "panel"
         foot = footer_html(prefix, page=page) if i == len(sections) - 1 else ""
         _ill = D.get("illustrations", {}).get("stations", {}).get(page + ":" + sid)
-        if _ill and _ill.get("media_refs"):
+        if _ill and _ill.get("placeholder"):
+            html = (f'<figure class="illustration illustration--placeholder">'
+                    f'{E(_ill["placeholder"])}</figure>') + html
+        elif _ill and _ill.get("media_refs"):
             _frames = ""
             for _ref in _ill["media_refs"]:
                 _m = CANON[_ref]
                 _frames += (f'<div class="ill-frame"><img src="{E(prefix + _m["file"])}" '
-                            f'alt="{E(_m.get("alt", ""))}" loading="lazy" decoding="async" '
+                            f'alt="{E(alt_for(_ref, _m))}" loading="lazy" decoding="async" '
                             f'data-canon-media="{E(_ref)}"></div>')
             _cap = _ill.get("caption", "")
             html = (f'<figure class="illustration illustration--gallery" '
@@ -1155,10 +1308,12 @@ def assemble_world(prefix, page, head, sections, next_url="", prev_url="", extra
             for _ref in _logos.get("logo_refs", []):
                 _l = CANON[_ref]
                 _imgs += (f'<img class="logo--{_l.get("treatment", "silhouette")}" '
-                          f'src="{E(prefix + _l["file"])}" alt="{E(_l["name"])} logo" '
+                          f'src="{E(prefix + _l["file"])}" alt="{E(_l.get("name", "Logo"))} logo" '
                           f'loading="lazy" decoding="async" data-canon-logo="{E(_ref)}">')
             _cls = "logo-row logo-row--small" if _logos.get("small") else "logo-row"
-            html = html + f'<div class="{_cls}" aria-label="Logos">{_imgs}</div>'
+            _cap = _logos.get("caption", "")
+            html = html + (f'<div class="{_cls}" aria-label="{E(_cap or "Logos")}">{_imgs}</div>'
+                           + (f'<p class="logo-caption">{E(_cap)}</p>' if _cap else ""))
         gattr = f' data-group="{E(grp)}"' if grp else ""
         body += (f'<section class="station" id="station-{sid}" aria-label="{E(label)}"{gattr}>'
                  f'<div class="{cls}">{html}{foot}</div></section>\n')
@@ -1300,7 +1455,7 @@ card = {
                     "messages — discovery only. " + D["representative"]["role"] +
                     " Reach the full structured career + portfolio detail through the "
                     "MCP server or the canon resource below."),
-    "url": D["contact"]["a2a"], "version": "2.5.0", "protocolVersion": "0.3",
+    "url": D["contact"]["a2a"], "version": "2.6.0", "protocolVersion": "0.3",
     "preferredTransport": "JSONRPC", "iconUrl": IMG,
     "provider": {"organization": D["name"], "url": D["url"]},
     "capabilities": {"streaming": False, "pushNotifications": False,
@@ -1574,10 +1729,10 @@ home_sections = [
     ("Identity", "identity", f"""
 <section class="page-hero hero-grid">
 <div>
-<p class="eyebrow">{E(D['title'])} · New York</p>
+<p class="eyebrow"><span class="eyebrow-line">{E(D['title'])}</span><span class="eyebrow-line">New York</span></p>
 <h1>{E(D['name'])}</h1>
 <p class="lede">{E(D["portfolio"]["headline"])}</p>
-<p class="detail">{E(D['headline'])}</p>
+<p class="detail">Experiences for people in the same place, augmented by place-anchored media, live voice and personal AI agents.</p>
 </div>
 <img src="eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
 </section>""", False),
@@ -1591,7 +1746,7 @@ home_sections = [
 </ul>""", False),
     ("Selected proof", "selected-proof", f"""
 <p class="eyebrow">Selected proof</p>
-<h2 class="station-title">Three numbers, dated</h2>
+<h2 class="station-title">Proof, dated</h2>
 <ul class="facts">
 {proof_html}
 </ul>""", False),
@@ -1607,12 +1762,6 @@ home_sections = [
 <div class="lede">
 {pov_html}
 </div>""", False),
-    ("Highlights", "highlights", f"""
-<p class="eyebrow">Highlights</p>
-<h2 class="station-title">Five facts</h2>
-<ul class="facts">
-{highlights_html}
-</ul>""", False),
 ]
 world_index = assemble_world("", "home",
     page_head(f"{D['name']} — {D['title']}", D["seo"]["home"], D["url"], "", person, "profile",
@@ -1625,7 +1774,7 @@ cv_head_flat = page_head(f"{D['name']} — CV", DESC, D["url"] + "cv/", "../", p
 def exp_station(items):
     return "\n".join(
         f'<li><div class="when">{E(e["period"])}<span>{E(e["place"])}</span></div>'
-        f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(e["detail"].split(". ")[0].rstrip("."))}.</p></div></li>'
+        f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(first_sentence(e["detail"]))}</p></div></li>'
         for e in items)
 # v13: CV = positions only, 3 city-period stations + print station.
 # Hong Kong is not a period: Made in My Street sits inside the Asia period.
@@ -1633,7 +1782,7 @@ _cv_periods = [
     ("New York / Los Angeles", "period-new-york-los-angeles", "2021 to today",
      [e for e in D["experience"] if e["place"] in ("New York", "Los Angeles")]),
     ("Shanghai", "period-shanghai", "2012 to 2021",
-     [e for e in D["experience"] if e["place"] in ("Shanghai", "Hong Kong")]),
+     [e for e in D["experience"] if e["place"] in ("Shanghai", "Asia")]),
     ("Brussels", "period-brussels", "2004 to 2012",
      [e for e in D["experience"] if e["place"] == "Brussels"]),
 ]
@@ -1641,7 +1790,7 @@ cv_sections = []
 for _n, (_city, _sid, _span, _items) in enumerate(_cv_periods):
     _rows = "\n".join(
         f'<li><div class="when">{E(e["period"])}<span>{E(e["place"])}</span></div>'
-        f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(e["detail"].split(". ")[0].rstrip("."))}.</p></div></li>'
+        f'<div><h3>{E(e["role"])}</h3><p class="detail">{E(first_sentence(e["detail"]))}</p></div></li>'
         for e in _items)
     cv_sections.append((_city, _sid, f"""
 <p class="eyebrow">CV · positions · {E(_span)}</p>
@@ -1654,12 +1803,16 @@ cv_sections.append(("Print CV", "print", f"""
 <p class="lede">{E(D['title'])}.</p>
 <p class="place">New York · Brussels, Shanghai, Los Angeles, New York</p>
 <p class="detail">{E(D['languages'])}</p>
-<p class="detail">Print this page for the complete CV on white. LinkedIn is the
-canonical professional profile.</p>
+<p class="detail">Print this page for the complete CV on white, portfolio and
+contact included. LinkedIn is the canonical professional profile.</p>
 <p class="links"><a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">LinkedIn, eloigerard ↗</a></p>
 </section>""", False, "Positions"))
 _print_extra = f"""
 <div class="print-only">
+<div class="print-head">
+<h2>{E(D['name'])} — {E(D['title'])}</h2>
+<p>New York · Portfolio: eloigerard.github.io/work/ · Contact: eloigerard.github.io/contact/ (email reveal) · LinkedIn: linkedin.com/in/eloigerard</p>
+</div>
 <h2>Expertise</h2>
 <ul>{''.join(f"<li><strong>{E(s['name'])}</strong> — {E(s['description'])}</li>" for s in D['skills'])}</ul>
 <h2>Affiliations &amp; recognition</h2>
@@ -1796,7 +1949,7 @@ for p in PF["projects"]:
 </article>"""
     if tier == "flagship":
         _surfaces = "\n".join(f'<li><h3>{E(x["name"])}</h3><p>{E(x["detail"])}</p></li>' for x in p["surfaces"])
-        _principles = "\n".join(f'<li><h3>{E(x["name"])}</h3><p>{E(x["detail"].split(". ")[0])}.</p></li>' for x in p["principles"])
+        _principles = "\n".join(f'<li><h3>{E(x["name"])}</h3><p>{E(first_sentence(x["detail"]))}</p></li>' for x in p["principles"])
         project_sections += [
             ("Problem", "immersia-problem", f"""
 <article class="project project--flagship" id="{p['id']}">
@@ -1819,8 +1972,8 @@ for p in PF["projects"]:
 <p class="eyebrow">Immersia · in the field</p>
 <h2 class="station-title">City Layer Tours is the test bed</h2>
 <p class="lede">Real guided groups on real streets in New York, classic and
-smart-glasses versions. City Layer Tours runs inside Immersia, it is not a
-separate employer.</p>
+smart-glasses versions. City Layer Tours is the field brand inside Immersia,
+where the product meets its public.</p>
 <ul class="facts">
 <li>4.8/5 from 107 reviews as of 3 December 2026</li>
 <li>33 stops, 33 synchronised scenes, calibrated to the exact filming locations</li>
@@ -1841,8 +1994,8 @@ separate employer.</p>
 <h2 class="station-title">{E(p['title'])}</h2>
 <p class="subtitle">{E(p['subtitle'])}</p>
 <p class="role">My role: {E(p['role'])}</p>
-<p><strong>Problem.</strong> {E(p['problem'].split(". ")[0])}.</p>
-<p><strong>Decision.</strong> {E(p['decision'].split(". ")[0])}.</p>
+<p><strong>Problem.</strong> {E(first_sentence(p['problem']))}</p>
+<p><strong>Decision.</strong> {E(first_sentence(p['decision']))}</p>
 <p><strong>Proof.</strong> {E(p['status'])}</p>
 <p class="links">{links}</p>
 </article>""", False, "Supporting work"))
@@ -1866,7 +2019,6 @@ work_sections = [
 <ol class="plain-index">
 {work_plain_index}
 </ol>
-<p class="meta">Clients and brands: {E(_clients)}</p>
 </section>""", True),
 ] + project_sections
 if WORLD:
@@ -1933,9 +2085,9 @@ im_sections = [
 <p class="eyebrow">Immersia · status</p>
 <h2 class="station-title">Status, honestly</h2>
 <p class="lede">{E(im['status'])}</p>
-<p class="detail">City Layer Tours is the New York field brand inside Immersia — real guided
-groups on real streets are the test bed, including smart-glasses early access, which stays
-very experimental.</p>
+<p class="detail">City Layer Tours is the New York field brand inside Immersia: real guided
+groups on real streets are the test bed, smart-glasses early access included, at a very
+experimental stage.</p>
 <p class="links">{links_html}</p>""", False, "Immersia"),
     ("Media", "media", f"""
 <p class="eyebrow">Immersia · media</p>
@@ -1979,51 +2131,52 @@ def simple_page(key, title, desc, sections, next_url, prev_url, ld_extra=None):
     (HERE / key / "index.html").write_text(html)
     return html
 
-def _press_cards_for(group):
-    return "".join(
-        media_card(_p["url"], _p["kind"], _p["title"], _p["source"] + " · " + _p["date"],
-                   {"Entreprendre.fr": "../assets/canon/talks-speaking-photo-conference-01.webp",
-                    "ISPR, International Society for Presence Research": "../assets/canon/anna-cover-anna-virtual-concierge-video.webp",
-                    "Labbrand": "../assets/canon/anna-cover-anna-virtual-concierge-video.webp",
-                    "China Paradigm podcast, Daxue Consulting": "../assets/canon/talks-speaking-photo-photo-01-4.webp",
-                    "XR Roam Podcast": "../assets/canon/talks-speaking-photo-photo-01-4.webp",
-                    "Logitech Japan": "../assets/canon/drift-king-legend-cover-drift-king-legend-maxres.webp",
-                    "CGTN Français": "../assets/canon/anna-cover-anna-virtual-concierge.webp",
-                    "YouTube": "../assets/canon/plot-point-filmography-cover-cannes-interview-eloi.webp"}.get(_p["source"], "../" + place_thumb("work")))
-        for _p in D.get("press", []) if _p["group"] == group)
+def _press_row(_p, why=True):
+    _meta = _p["source"] + (" \u00b7 " + _p["date"] if why else "")
+    return (f'<li><a href="{E(_p["url"])}" target="_blank" rel="noopener noreferrer">'
+            f'{E(_p["title"])} \u2197</a>'
+            f'<span class="press-meta">{E(_meta)}</span>'
+            + (f'<span class="press-why">{E(_p["text"])}</span>' if why else "")
+            + '</li>')
 def _press_station(label, sid, title, intro, group):
     _tag = "h1" if sid == "featured" else "h2"
+    _items = [_p for _p in D.get("press", []) if _p["group"] == group]
     if sid == "coverage":
-        _body = '<ul class="archive-index">' + "".join(
-            f'<li><a href="{E(_p["url"])}" target="_blank" rel="noopener noreferrer">{E(_p["title"])} ↗</a>'
-            f'<span class="s">{E(_p["source"])} · {E(_p["date"])}</span></li>'
-            for _p in D.get("press", []) if _p["group"] == group) + '</ul>'
+        _body, _seen = "", []
+        for _p in _items:
+            if _p["work"] not in _seen:
+                _seen.append(_p["work"])
+                _body += f'<h3 class="press-group">{E(_p["work"])}</h3>'
+            _body += f'<ul class="press-list">{_press_row(_p)}</ul>'
     else:
-        _body = f'<div class="media-grid">{_press_cards_for(group)}</div>'
+        _body = '<ul class="press-list">' + "".join(_press_row(_p) for _p in _items) + '</ul>'
     return (label, sid, f"""
-<p class="eyebrow">Press · {E(label.lower())}</p>
+<p class="eyebrow">Press \u00b7 {E(label.lower())}</p>
 <{_tag} class="station-title">{E(title)}</{_tag}>
-<p class="detail">{E(intro)}</p>
 {_body}""", True)
+def _all_press_body():
+    _body, _seen = "", []
+    for _p in D.get("press", []):
+        if _p["work"] not in _seen:
+            _seen.append(_p["work"])
+            _body += f'<h3 class="press-group">{E(_p["work"])}</h3><ul class="press-list press-list--index">'
+            _body += "".join(_press_row(_q, why=False) for _q in D["press"] if _q["work"] == _p["work"])
+            _body += '</ul>'
+    return _body
 press_sections = [
-    _press_station("Featured", "featured", "Featured press",
-                   "Four pieces that carry the story: Shanghai, Anna, the Drift King, and the agency Labbrand named in 2016.", "Featured"),
-    _press_station("Interviews", "interviews", "Interviews and podcasts",
-                   "Long-form conversations, from Cannes in 2010 to CGTN in 2021.", "Interviews and podcasts"),
-    _press_station("Coverage", "coverage", "Coverage by work",
-                   "What was written about Anna, the Drift King, Under the Skin and Cannibal.", "Coverage by work"),
+    _press_station("Featured", "featured", "Featured press", "", "Featured"),
+    _press_station("Interviews", "interviews", "Interviews and podcasts", "", "Interviews and podcasts"),
+    _press_station("Coverage", "coverage", "Coverage by work", "", "Coverage by work"),
     ("Talks", "talks", f"""
-<p class="eyebrow">Press · talks and panels</p>
+<p class="eyebrow">Press \u00b7 talks and panels</p>
 <h2 class="station-title">Talks and panels</h2>
 <ul class="facts">
 {''.join(f"<li>{E(t)}</li>" for t in D.get("talks", []))}
 </ul>""", False),
     ("All press", "all-press", f"""
-<p class="eyebrow">Press · index</p>
-<h2 class="station-title">All press, at the source</h2>
-<ul class="archive-index">
-{''.join(f'<li><a href="{E(_p["url"])}" target="_blank" rel="noopener noreferrer">{E(_p["title"])} ↗</a><span class="s">{E(_p["source"])} · {E(_p["date"])}</span></li>' for _p in D.get("press", []))}
-</ul>""", True),
+<p class="eyebrow">Press \u00b7 index</p>
+<h2 class="station-title">All press, by work</h2>
+{_all_press_body()}""", True),
 ]
 press_ld = {"@context": "https://schema.org", "@type": "ItemList",
             "name": f"{D['name']} — Press", "url": D["url"] + "press/",
@@ -2052,13 +2205,13 @@ recognition_sections = [
     ("Television Academy", "tv-academy", """
 <p class="eyebrow">Recognition · affiliation</p>
 <h1 class="station-title">Television Academy</h1>
-<p class="lede">Voting member, Interactive Media peer group. The Emmys' home for
+<p class="lede">Voting member, Interactive Media peer group: the Emmys' home for
 interactive and immersive work.</p>""", False),
     ("XR-Story", "xr-story", """
 <p class="eyebrow">Recognition · affiliation</p>
 <h2 class="station-title">XR-Story</h2>
-<p class="lede">Founder (2018) of a community of 500 XR professionals, connecting
-China's XR scene with the rest of the world, animated largely on WeChat.</p>""", False),
+<p class="lede">Founder (2018) of a community of 500 XR professionals (count seen
+23 December 2026), connecting China's XR scene with the world, largely on WeChat.</p>""", False),
     ("Awards", "awards", f"""
 <p class="eyebrow">Recognition · awards and selections</p>
 <h2 class="station-title">Awards and selections</h2>
@@ -2080,28 +2233,28 @@ China's XR scene with the rest of the world, animated largely on WeChat.</p>""",
 simple_page("recognition", "Recognition", D["seo"]["recognition"], recognition_sections,
             "../press/", "../cv/#last")
 
-# v13: Education = 3 stations.
+# v16: Education = 2 stations; institution logos large, under each degree;
+# Languages merged as a typographic station half.
 education_sections = [
     ("Degrees", "degrees", f"""
-<p class="eyebrow">Education · degrees</p>
-<h1>Business and economics, Belgium</h1>
-<ul class="facts">
-<li><strong>Université de Namur.</strong> Master of Arts, Business Administration and Management (2002-2004)</li>
-<li><strong>UCLouvain Saint-Louis Bruxelles.</strong> Bachelor of Arts, Economics (2000-2002)</li>
-</ul>""", False),
-    ("Film and improv", "film-improv", """
-<p class="eyebrow">Education · film and improv</p>
+<p class="eyebrow">Education \u00b7 degrees</p>
+<h1 class="station-title">Business and economics, Belgium</h1>
+<div class="degree"><p><strong>Universit\u00e9 de Namur.</strong> Master of Arts, Business Administration and Management (2002-2004)</p>
+<img src="../assets/logos/universite-de-namur.svg" alt="Universit\u00e9 de Namur logo" loading="lazy" decoding="async" data-canon-logo="logo:universite-de-namur"></div>
+<div class="degree"><p><strong>UCLouvain Saint-Louis Bruxelles.</strong> Bachelor of Arts, Economics (2000-2002)</p>
+<img src="../assets/logos/uclouvain-saint-louis-bruxelles.png" alt="UCLouvain Saint-Louis Bruxelles logo" loading="lazy" decoding="async" data-canon-logo="logo:uclouvain-saint-louis-bruxelles"></div>""", False),
+    ("Film, improv, languages", "film-improv", f"""
+<p class="eyebrow">Education \u00b7 film, improv, languages</p>
 <h2 class="station-title">Sound, film, improv</h2>
 <ul class="facts">
 <li><strong>INSAS, Brussels.</strong> Sound engineering studies: attended, never completed, no degree.</li>
-<li><strong>The Groundlings, Los Angeles.</strong> Improv Workshop A, improvisational comedy (2025).</li>
+<li><strong>The Groundlings, Los Angeles.</strong> Improv Workshop A (2025).</li>
 </ul>
-<p class="detail">Film and XR were learned by producing, across Brussels,
-Shanghai, Los Angeles and New York.</p>""", False),
-    ("Languages", "languages", f"""
-<p class="eyebrow">Education · languages</p>
-<h2 class="station-title">Languages</h2>
-<p class="lede">{E(D['languages'])}</p>""", False),
+<div class="lang-lines">
+<p>French, native</p>
+<p>English, fluent</p>
+<p class="passive">Mandarin Chinese and Dutch: passive knowledge only</p>
+</div>""", False),
 ]
 simple_page("education", "Education", D["seo"]["education"], education_sections,
             "../contact/", "../press/#last")
@@ -2112,14 +2265,13 @@ contact_sections = [
     ("Contact", "contact", f"""
 <section class="page-hero hero-grid">
 <div>
-<p class="eyebrow">Contact · New York</p>
+<p class="eyebrow">Contact \u00b7 New York</p>
 <h1>{E(D['contact_page']['title'])}</h1>
-<p class="lede">{E(SC.get('contact_intro_short', D['contact_page']['intro']))}</p>
-<p><button type="button" id="reveal">Show my email address</button>
+<p class="contact-reveal"><button type="button" id="reveal">Show my email address</button>
 <span id="addr" aria-live="polite"></span></p>
-<noscript><p><a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">LinkedIn</a></p></noscript>
-<p class="muted">LinkedIn: <a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">eloigerard</a>
-· GitHub: <a href="https://github.com/eloigerard" target="_blank" rel="me noopener noreferrer">eloigerard</a></p>
+<noscript><p class="contact-second"><a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">LinkedIn</a></p></noscript>
+<p class="contact-second">LinkedIn: <a href="{E(D['contact']['linkedin'])}" target="_blank" rel="me noopener noreferrer">eloigerard</a></p>
+<p class="detail">Muse, my personal agent, helps prepare replies; I approve anything sent. Replies are deferred.</p>
 </div>
 <img src="../eloi.jpg" alt="Portrait of Eloi Gerard" width="160" height="160">
 </section>""", False),
@@ -2127,7 +2279,10 @@ contact_sections = [
 <p class="eyebrow">Elsewhere</p>
 <h2 class="station-title">Elsewhere</h2>
 <div class="media-grid">
-{''.join(media_card(l["url"], "Profile" if l["label"] in ("LinkedIn", "GitHub", "IMDb") else "Product", l["label"], l["url"].split("/")[2], "../" + place_thumb({"LinkedIn":"contact","GitHub":"expertise","Immersia":"home","City Layer Tours":"contact"}.get(l["label"],"work"))) for l in D["links"] if l["label"] in ("Immersia", "City Layer Tours", "IMDb"))}
+{media_card("https://getimmersia.com", "Product", "Immersia", "getimmersia.com", "../assets/canon/immersia-platform-cover-immersia-hero.webp")}
+{media_card("https://www.citylayertours.com/", "Field brand", "City Layer Tours", "citylayertours.com", "../assets/canon/city-layer-tours-cover-clt-reel-grand-central-cover.webp")}
+{media_card("https://github.com/eloigerard", "Profile", "GitHub", "github.com/eloigerard", "../assets/canon/immersia-platform-screenshot-demo-new-york-hero.webp")}
+{media_card("https://www.imdb.com/name/nm3538645/", "Profile", "IMDb", "imdb.com", "../assets/canon/cannibal-cover-cannibal-trailer.webp")}
 </div>""", True),
 ]
 if WORLD:

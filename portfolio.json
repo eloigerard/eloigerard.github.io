@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Eloi Gerard — Selected work",
-  "description": "One flagship case study and four supporting projects, one through-line: people in the same place, a story anchored to that place, and technology that knows when to appear, and when to disappear. Product systems, virtual agents, documentary VR and brand film, from Shanghai to New York.",
+  "description": "One flagship case study, four supporting projects, one through-line: people in the same place, a story anchored there, technology that knows when to appear and when to disappear.",
   "url": "https://eloigerard.github.io/work/",
   "itemListElement": [
     {
@@ -12,7 +12,7 @@
         "@type": "CreativeWork",
         "name": "Immersia",
         "headline": "A live presence system for guided groups",
-        "description": "A guide leads people who are physically together. Slides, film clips, narration, live captions and AI translation arrive on every guest's phone — and in smart-glasses early access — at the exact moment and place they belong.",
+        "description": "A guide leads people who are physically together. Slides, film, narration, live captions and AI translation reach every guest's phone, and smart-glasses early access, at the exact moment and place they belong.",
         "creator": {
           "@type": "Person",
           "name": "Eloi Gerard",
@@ -36,7 +36,7 @@
         "@type": "CreativeWork",
         "name": "Anna",
         "headline": "The virtual concierge",
-        "description": "After check-in, a hotel guest scans a QR code and Anna appears on their phone — a multilingual AR concierge answering questions about services, upgrades and the neighbourhood.",
+        "description": "After check-in, a guest scans a QR code and Anna appears on their phone: a multilingual AR concierge answering questions about services, upgrades and the neighbourhood.",
         "creator": {
           "@type": "Person",
           "name": "Eloi Gerard",
@@ -59,8 +59,8 @@
       "item": {
         "@type": "CreativeWork",
         "name": "Bhutan: A Kingdom of Happiness",
-        "headline": "A country you cannot visit, in 360°",
-        "description": "A travel documentary shot entirely in 360° in Bhutan — a country that strictly limits access and filming — for Thomas Cook. Directed by Robert Ellis.",
+        "headline": "A rarely accessible country, in 360°",
+        "description": "A travel documentary shot entirely in 360° in Bhutan, where access and filming are strictly limited, for Thomas Cook. Directed by Robert Ellis.",
         "creator": {
           "@type": "Person",
           "name": "Eloi Gerard",
@@ -83,7 +83,7 @@
         "@type": "CreativeWork",
         "name": "The Drift King: A Legend Is Born",
         "headline": "A brand film people actually watched",
-        "description": "Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa and directed by Robert Ellis. The second phase of a campaign that began in 360° in 2017.",
+        "description": "Logitech G's brand film with drift legend Keiichi Tsuchiya, shot in Karuizawa, directed by Robert Ellis; phase two of a campaign begun in 360° in 2017.",
         "creator": {
           "@type": "Person",
           "name": "Eloi Gerard",
