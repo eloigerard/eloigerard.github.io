@@ -681,7 +681,9 @@ backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 var(--space-xl);ma
    1280x800 and 430x932 on every station; 1-2 strong images; density
    scale; captioned logos; press lists; contact reveal first and large;
    print CV on real white. Measured station by station in Chrome. */
-.panel{overflow-wrap:break-word;hyphens:auto}
+.panel{overflow-wrap:break-word}
+.panel p,.panel li{hyphens:auto}
+.illustration--gallery[data-count="1"] img{object-position:50% 26%}
 .panel img{max-width:100%}
 .eyebrow .eyebrow-line{display:block}
 .illustration--gallery[data-count="1"] .ill-grid{grid-template-columns:1fr;
@@ -692,8 +694,9 @@ color:var(--color-muted);letter-spacing:var(--tracking-wide);
 text-transform:uppercase;font-size:var(--text-eyebrow);line-height:2}
 .logo-caption{font-size:.72rem;color:var(--color-muted);margin:.55rem 0 0}
 .degree{margin:0 0 var(--space-lg)}
-.degree img{height:2.7rem;width:auto;max-width:12rem;object-fit:contain;
-display:block;margin-top:.7rem;filter:grayscale(1) brightness(0) invert(1);opacity:.9}
+.degree img{height:3.3rem;width:auto;max-width:13rem;object-fit:contain;
+display:block;margin-top:.7rem;background:var(--color-text);
+padding:.55rem .85rem;border-radius:2px;filter:grayscale(1)}
 .press-list{list-style:none;padding:0;margin:0}
 .press-list li{padding:.5rem 0}
 .press-list a{color:var(--color-text);text-decoration:none;font-size:1.02rem;line-height:1.35}
@@ -1729,7 +1732,7 @@ home_sections = [
     ("Identity", "identity", f"""
 <section class="page-hero hero-grid">
 <div>
-<p class="eyebrow"><span class="eyebrow-line">{E(D['title'])}</span><span class="eyebrow-line">New York</span></p>
+<p class="eyebrow"><span class="eyebrow-line">Creative Technologist — XR, smart glasses</span><span class="eyebrow-line">&amp; AI agents · New York</span></p>
 <h1>{E(D['name'])}</h1>
 <p class="lede">{E(D["portfolio"]["headline"])}</p>
 <p class="detail">Experiences for people in the same place, augmented by place-anchored media, live voice and personal AI agents.</p>
