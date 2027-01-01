@@ -476,6 +476,7 @@ height:clamp(7rem,17vh,10.5rem)}
 padding:clamp(1.6rem,5vh,2.6rem) var(--space-lg);text-align:center;
 color:var(--color-muted);letter-spacing:var(--tracking-wide);
 text-transform:uppercase;font-size:var(--text-eyebrow);line-height:2}
+.illustration img[data-canon-media="media:anna-cover-anna-virtual-concierge-video"]{transform:scale(1.16)}
 .logo-caption{font-size:.72rem;color:var(--color-muted);margin:.55rem 0 0}
 .degree{margin:0 0 var(--space-lg)}
 .degree img{height:3.3rem;width:auto;max-width:13rem;object-fit:contain;
